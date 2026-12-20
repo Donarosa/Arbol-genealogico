@@ -256,9 +256,10 @@ body.is-fullscreen-tree { overflow: hidden; height: 100dvh; }
 .pedigree-viewport {
   width: 100%;
   height: 100%;
-  overflow: auto;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-x pan-y pinch-zoom;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
   cursor: grab;
   background:
     radial-gradient(circle at 1px 1px, rgba(28, 27, 24, 0.08) 1px, transparent 0);
@@ -267,11 +268,10 @@ body.is-fullscreen-tree { overflow: hidden; height: 100dvh; }
 .pedigree-viewport:active { cursor: grabbing; }
 .pedigree-svg {
   display: block;
-  width: 2400px;
-  height: auto;
-  padding: 64px 40px 80px;
+  width: 3920px;
+  height: 2690px;
   transform-origin: 0 0;
-  transition: width 0.16s ease;
+  will-change: transform;
 }
 
 /* Floating mobile-friendly controls */
@@ -324,6 +324,9 @@ body.is-fullscreen-tree { overflow: hidden; height: 100dvh; }
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
+}
+@media (max-width: 768px) {
+  #zoom-in, #zoom-out { display: none; }
 }
 .float-icon {
   width: 42px;
