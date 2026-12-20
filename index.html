@@ -1,1108 +1,162 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-text-size="normal">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mapa Ancestral - Villarruel Palladino</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500&display=swap');
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'Inter', sans-serif;
-    background: #0a0f1a;
-    color: #e8e6e1;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  .hero {
-    text-align: center;
-    padding: 60px 20px 40px;
-    position: relative;
-  }
-
-  .hero::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 120px;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, #c9a96e, transparent);
-  }
-
-  .hero h1 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 2.8rem;
-    font-weight: 800;
-    letter-spacing: -1px;
-    background: linear-gradient(135deg, #e8e6e1, #c9a96e);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 8px;
-  }
-
-  .hero .subtitle {
-    font-size: 1rem;
-    color: #8a8578;
-    font-weight: 300;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-  }
-
-  /* === PERCENTAGE OVERVIEW === */
-  .overview {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    padding: 50px 20px 30px;
-    flex-wrap: wrap;
-  }
-
-  .origin-card {
-    text-align: center;
-    position: relative;
-  }
-
-  .donut-ring {
-    width: 180px;
-    height: 180px;
-    position: relative;
-  }
-
-  .donut-ring svg {
-    width: 100%;
-    height: 100%;
-    transform: rotate(-90deg);
-  }
-
-  .donut-ring .percentage {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-family: 'Manrope', sans-serif;
-    font-size: 2.2rem;
-    font-weight: 800;
-  }
-
-  .origin-card .label {
-    margin-top: 12px;
-    font-family: 'Manrope', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 600;
-    letter-spacing: 1px;
-  }
-
-  .origin-card .detail {
-    font-size: 0.8rem;
-    color: #8a8578;
-    margin-top: 4px;
-  }
-
-  /* === REGION BREAKDOWN === */
-  .section-title {
-    font-family: 'Manrope', sans-serif;
-    font-size: 1.4rem;
-    font-weight: 700;
-    text-align: center;
-    margin: 50px 0 30px;
-    color: #c9a96e;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-  }
-
-  .region-breakdown {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
-
-  .region-bar {
-    margin-bottom: 20px;
-  }
-
-  .region-bar .bar-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 6px;
-  }
-
-  .region-bar .region-name {
-    font-family: 'Manrope', sans-serif;
-    font-weight: 600;
-    font-size: 0.95rem;
-  }
-
-  .region-bar .region-pct {
-    font-family: 'Manrope', sans-serif;
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: #c9a96e;
-  }
-
-  .region-bar .bar-track {
-    width: 100%;
-    height: 10px;
-    background: rgba(255,255,255,0.06);
-    border-radius: 5px;
-    overflow: hidden;
-  }
-
-  .region-bar .bar-fill {
-    height: 100%;
-    border-radius: 5px;
-    transition: width 1.5s ease;
-  }
-
-  .region-bar .surnames {
-    font-size: 0.78rem;
-    color: #8a8578;
-    margin-top: 4px;
-  }
-
-  /* === FAMILY TREE SVG === */
-  .tree-svg-container {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 20px;
-    overflow-x: auto;
-  }
-
-  .tree-svg {
-    width: 100%;
-    height: auto;
-    min-width: 700px;
-  }
-
-  /* === MAP SECTION === */
-  .map-section {
-    max-width: 800px;
-    margin: 40px auto;
-    padding: 0 20px;
-  }
-
-  .map-card {
-    background: rgba(255,255,255,0.03);
-    border-radius: 20px;
-    padding: 40px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .map-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 20px;
-    border: 1px solid rgba(201,169,110,0.1);
-    pointer-events: none;
-  }
-
-  .map-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    margin-top: 20px;
-  }
-
-  .map-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 16px;
-    background: rgba(255,255,255,0.02);
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.04);
-  }
-
-  .map-item .emoji { font-size: 1.8rem; }
-
-  .map-item .info h4 {
-    font-family: 'Manrope', sans-serif;
-    font-weight: 700;
-    font-size: 0.9rem;
-    margin-bottom: 2px;
-  }
-
-  .map-item .info p {
-    font-size: 0.78rem;
-    color: #8a8578;
-    line-height: 1.4;
-  }
-
-  /* === SUMMARY === */
-  .summary {
-    max-width: 700px;
-    margin: 40px auto 60px;
-    padding: 30px;
-    text-align: center;
-    background: rgba(201,169,110,0.05);
-    border-radius: 20px;
-    border: 1px solid rgba(201,169,110,0.1);
-  }
-
-  .summary p {
-    font-size: 0.95rem;
-    line-height: 1.7;
-    color: #b0a898;
-  }
-
-  .summary strong {
-    color: #c9a96e;
-  }
-
-  .footer {
-    text-align: center;
-    padding: 30px;
-    font-size: 0.7rem;
-    color: #3a3530;
-    letter-spacing: 1px;
-  }
-
-  /* === EUROPE MAP (SVG) === */
-  .europe-map-section {
-    max-width: 950px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
-
-  .europe-map-card {
-    background: rgba(255,255,255,0.02);
-    border-radius: 24px;
-    border: 1px solid rgba(255,255,255,0.06);
-    padding: 0;
-    overflow: hidden;
-    position: relative;
-  }
-
-
-
-  /* Map info cards */
-  .map-info-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-top: 40px;
-  }
-
-  .map-info-card {
-    padding: 16px 16px 16px 20px;
-    background: rgba(255,255,255,0.02);
-    border-radius: 12px;
-  }
-
-  .map-info-title {
-    font-family: 'Manrope', sans-serif;
-    font-weight: 700;
-    font-size: 0.85rem;
-    margin-bottom: 4px;
-  }
-
-  .map-info-body {
-    font-size: 0.76rem;
-    color: #8a8578;
-    line-height: 1.5;
-  }
-
-  /* === DEEP ORIGINS === */
-  .deep-origins {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 0 20px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-
-  .origin-deep-card {
-    background: rgba(255,255,255,0.02);
-    border-radius: 14px;
-    padding: 18px;
-    border: 1px solid rgba(255,255,255,0.04);
-    transition: transform 0.2s;
-  }
-
-  .origin-deep-card:hover { transform: translateY(-2px); }
-
-  .od-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 6px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid;
-    border-color: rgba(255,255,255,0.06);
-  }
-
-  .od-surname {
-    font-family: 'Manrope', sans-serif;
-    font-weight: 800;
-    font-size: 1.05rem;
-  }
-
-  .od-region {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.72rem;
-    color: #6a6560;
-  }
-
-  .od-etymology {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.72rem;
-    color: #c9a96e;
-    margin-bottom: 8px;
-    font-style: italic;
-  }
-
-  .od-body {
-    font-size: 0.78rem;
-    color: #8a8578;
-    line-height: 1.55;
-  }
-
-  .od-body strong { color: #b0a898; }
-
-  /* === TIMELINE === */
-  .timeline-container {
-    max-width: 750px;
-    margin: 0 auto;
-    padding: 0 20px 40px;
-    position: relative;
-  }
-
-  .timeline-line {
-    position: absolute;
-    left: 42px;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: linear-gradient(to bottom, rgba(201,169,110,0.05), rgba(201,169,110,0.2), rgba(201,169,110,0.05));
-  }
-
-  .timeline-item {
-    display: flex;
-    gap: 16px;
-    margin-bottom: 20px;
-    position: relative;
-  }
-
-  .tl-era {
-    flex-shrink: 0;
-    width: 72px;
-    padding: 8px 6px;
-    border-radius: 10px;
-    border: 1px solid;
-    text-align: center;
-  }
-
-  .tl-date {
-    font-family: 'Manrope', sans-serif;
-    font-size: 0.65rem;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-  }
-
-  .tl-title {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.6rem;
-    color: #8a8578;
-    margin-top: 2px;
-  }
-
-  .tl-body {
-    flex: 1;
-    padding-top: 4px;
-  }
-
-  .tl-surnames {
-    font-family: 'Manrope', sans-serif;
-    font-size: 0.82rem;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-
-  .tl-desc {
-    font-size: 0.76rem;
-    color: #8a8578;
-    line-height: 1.5;
-  }
-
-  .tl-desc strong { color: #b0a898; }
-
-  @media (max-width: 600px) {
-    .hero h1 { font-size: 1.8rem; }
-    .overview { gap: 20px; }
-    .donut-ring { width: 140px; height: 140px; }
-    .donut-ring .percentage { font-size: 1.6rem; }
-    .map-grid { grid-template-columns: 1fr; }
-    .person { font-size: 0.72rem; padding: 8px 12px; }
-    .map-info-row { grid-template-columns: 1fr; }
-    .europe-map-card { padding: 12px; }
-    .deep-origins { grid-template-columns: 1fr; }
-    .tl-era { width: 60px; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inicio — Archivo Familiar Villarruel Palladino</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="speculationrules">
+    {
+      "prerender": [{ "where": { "href_matches": "./*.html" }, "eagerness": "moderate" }]
+    }
+  </script>
 </head>
 <body>
-
-<div class="hero">
-  <h1>Villarruel Palladino</h1>
-  <div class="subtitle">Mapa Ancestral Genetico</div>
-</div>
-
-<!-- FAMILY TREE SVG -->
-<div class="section-title">Arbol Genealogico</div>
-<div class="tree-svg-container">
-  <svg viewBox="0 0 960 720" xmlns="http://www.w3.org/2000/svg" class="tree-svg">
-    <style>
-      .box { rx: 10; ry: 10; stroke-width: 1.5; }
-      .box-green { fill: rgba(34,139,34,0.08); stroke: rgba(34,139,34,0.35); }
-      .box-blue { fill: rgba(70,130,220,0.08); stroke: rgba(70,130,220,0.35); }
-      .box-red { fill: rgba(200,80,80,0.08); stroke: rgba(200,80,80,0.35); }
-      .box-orange { fill: rgba(200,150,60,0.08); stroke: rgba(200,150,60,0.35); }
-      .box-gold { fill: rgba(201,169,110,0.1); stroke: rgba(201,169,110,0.4); }
-      .name-text { font-family: Manrope,sans-serif; font-weight: 700; font-size: 15px; }
-      .sub-text { font-family: Inter,sans-serif; font-weight: 400; font-size: 11px; fill: #8a8578; }
-      .gen-text { font-family: Manrope,sans-serif; font-weight: 600; font-size: 13px; fill: #5a5549; letter-spacing: 1px; }
-      .conn { stroke: #3a3a3a; stroke-width: 1.5; fill: none; }
-      .dot { fill: #555; }
-    </style>
-
-    <!-- Generation labels -->
-    <text x="30" y="68" class="gen-text">IV</text>
-    <text x="30" y="208" class="gen-text">III</text>
-    <text x="30" y="388" class="gen-text">II</text>
-    <text x="30" y="538" class="gen-text">I</text>
-    <text x="30" y="678" class="gen-text">Yo</text>
-
-    <!-- =========== GEN IV - Tatarabuelos =========== -->
-    <!-- Cena -->
-    <rect x="130" y="40" width="150" height="55" class="box box-green"/>
-    <text x="205" y="65" text-anchor="middle" class="name-text" fill="#6fbf6f">Cena</text>
-    <text x="205" y="82" text-anchor="middle" class="sub-text">Piamonte</text>
-
-    <!-- =========== GEN III - Bisabuelos =========== -->
-    <!-- Pogliano + Daniele (paternal-paternal) -->
-    <rect x="80" y="180" width="140" height="55" class="box box-green"/>
-    <text x="150" y="205" text-anchor="middle" class="name-text" fill="#6fbf6f">Pogliano</text>
-    <text x="150" y="222" text-anchor="middle" class="sub-text">Lombardia</text>
-
-    <rect x="260" y="180" width="130" height="55" class="box box-green"/>
-    <text x="325" y="205" text-anchor="middle" class="name-text" fill="#6fbf6f">Daniele</text>
-    <text x="325" y="222" text-anchor="middle" class="sub-text">Sur Italia</text>
-
-    <!-- Villarruel x Geremia (paternal-maternal) -->
-    <rect x="430" y="180" width="150" height="55" class="box box-blue"/>
-    <text x="505" y="205" text-anchor="middle" class="name-text" fill="#70a8dc">Villarruel</text>
-    <text x="505" y="222" text-anchor="middle" class="sub-text">x Geremia</text>
-
-    <!-- Palladino + Raimondo (maternal-paternal) -->
-    <rect x="630" y="180" width="140" height="55" class="box box-red"/>
-    <text x="700" y="205" text-anchor="middle" class="name-text" fill="#d07070">Palladino</text>
-    <text x="700" y="222" text-anchor="middle" class="sub-text">Raimondo</text>
-
-    <!-- Rossi + Cado (maternal-maternal) -->
-    <rect x="810" y="180" width="130" height="55" class="box box-orange"/>
-    <text x="875" y="205" text-anchor="middle" class="name-text" fill="#c9a060">Rossi Cado</text>
-    <text x="875" y="222" text-anchor="middle" class="sub-text">Pan-italiano</text>
-
-    <!-- =========== GEN II - Abuelos =========== -->
-    <!-- Pogliano (daughter) -->
-    <rect x="100" y="360" width="150" height="55" class="box box-green"/>
-    <text x="175" y="385" text-anchor="middle" class="name-text" fill="#6fbf6f">Pogliano</text>
-    <text x="175" y="402" text-anchor="middle" class="sub-text">abuela paterna</text>
-
-    <!-- Villarruel (son) -->
-    <rect x="320" y="360" width="160" height="55" class="box box-blue"/>
-    <text x="400" y="385" text-anchor="middle" class="name-text" fill="#70a8dc">Villarruel</text>
-    <text x="400" y="402" text-anchor="middle" class="sub-text">abuelo paterno</text>
-
-    <!-- Palladino Orso -->
-    <rect x="570" y="360" width="170" height="55" class="box box-red"/>
-    <text x="655" y="385" text-anchor="middle" class="name-text" fill="#d07070">Palladino Orso</text>
-    <text x="655" y="402" text-anchor="middle" class="sub-text">abuelo materno</text>
-
-    <!-- Rossi -->
-    <rect x="790" y="360" width="130" height="55" class="box box-orange"/>
-    <text x="855" y="385" text-anchor="middle" class="name-text" fill="#c9a060">Rossi</text>
-    <text x="855" y="402" text-anchor="middle" class="sub-text">abuela materna</text>
-
-    <!-- =========== GEN I - Padres =========== -->
-    <!-- Villarruel padre -->
-    <rect x="200" y="510" width="170" height="55" class="box box-blue"/>
-    <text x="285" y="535" text-anchor="middle" class="name-text" fill="#70a8dc">Villarruel</text>
-    <text x="285" y="552" text-anchor="middle" class="sub-text">padre</text>
-
-    <!-- Palladino madre -->
-    <rect x="590" y="510" width="170" height="55" class="box box-red"/>
-    <text x="675" y="535" text-anchor="middle" class="name-text" fill="#d07070">Palladino</text>
-    <text x="675" y="552" text-anchor="middle" class="sub-text">madre</text>
-
-    <!-- =========== YO =========== -->
-    <rect x="370" y="650" width="200" height="55" class="box box-gold"/>
-    <text x="470" y="673" text-anchor="middle" class="name-text" fill="#c9a96e" font-size="17">Villarruel Palladino</text>
-    <text x="470" y="692" text-anchor="middle" class="sub-text">yo</text>
-
-    <!-- ============================================ -->
-    <!-- ===== CONNECTION LINES ===================== -->
-    <!-- ============================================ -->
-
-    <!-- Cena -> Pogliano (IV to III) -->
-    <path d="M 205,95 L 205,140 L 150,140 L 150,180" class="conn"/>
-
-    <!-- Pogliano -- dot -- Daniele (marriage III) -->
-    <line x1="220" y1="207" x2="260" y2="207" class="conn"/>
-    <circle cx="240" cy="207" r="4" class="dot"/>
-
-    <!-- Pogliano+Daniele -> Pogliano daughter (III to II) -->
-    <path d="M 240,211 L 240,320 L 175,320 L 175,360" class="conn"/>
-
-    <!-- Villarruel x Geremia -> Villarruel son (III to II) -->
-    <path d="M 505,235 L 505,320 L 400,320 L 400,360" class="conn"/>
-
-    <!-- Pogliano -- dot -- Villarruel (marriage II paternal) -->
-    <line x1="250" y1="387" x2="320" y2="387" class="conn"/>
-    <circle cx="285" cy="387" r="4" class="dot"/>
-
-    <!-- Palladino+Raimondo -> Palladino Orso (III to II) -->
-    <path d="M 700,235 L 700,320 L 655,320 L 655,360" class="conn"/>
-
-    <!-- Rossi Cado -> Rossi (III to II) -->
-    <path d="M 875,235 L 875,320 L 855,320 L 855,360" class="conn"/>
-
-    <!-- Palladino Orso -- dot -- Rossi (marriage II maternal) -->
-    <line x1="740" y1="387" x2="790" y2="387" class="conn"/>
-    <circle cx="765" cy="387" r="4" class="dot"/>
-
-    <!-- Paternal couple -> Villarruel padre (II to I) -->
-    <path d="M 285,391 L 285,470 L 285,510" class="conn"/>
-
-    <!-- Maternal couple -> Palladino madre (II to I) -->
-    <path d="M 765,391 L 765,470 L 675,470 L 675,510" class="conn"/>
-
-    <!-- Villarruel padre -- long line -- dot -- Palladino madre (marriage I) -->
-    <line x1="370" y1="537" x2="590" y2="537" class="conn"/>
-    <circle cx="480" cy="537" r="4" class="dot"/>
-
-    <!-- Parents -> Yo -->
-    <path d="M 480,541 L 480,610 L 470,610 L 470,650" class="conn"/>
-
-  </svg>
-</div>
-
-<!-- PERCENTAGE DONUTS -->
-<div class="overview">
-  <div class="origin-card">
-    <div class="donut-ring">
-      <svg viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="6"/>
-        <circle cx="50" cy="50" r="42" fill="none" stroke="#4CAF50" stroke-width="6"
-          stroke-dasharray="230.9 263.9" stroke-linecap="round"/>
-      </svg>
-      <div class="percentage" style="color:#4CAF50">87.5%</div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">❦</span>
+        <span>Archivo Villarruel Palladino</span>
+      </a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="index.html" class="nav-link is-active">Inicio</a><a href="personas.html" class="nav-link">Personas</a><a href="arbol.html" class="nav-link">Árbol familiar</a><a href="galeria.html" class="nav-link">Galería</a><a href="linea-de-tiempo.html" class="nav-link">Línea de tiempo</a>
+      </nav>
+      <div class="header-tools">
+        <button type="button" id="text-size-btn" class="tool-btn" aria-label="Cambiar tamaño de letra" title="Cambiar tamaño de letra">Aa</button>
+      </div>
     </div>
-    <div class="label" style="color:#4CAF50">Italiano</div>
-    <div class="detail">7 de 8 lineas ancestrales</div>
-  </div>
+  </header>
 
-  <div class="origin-card">
-    <div class="donut-ring">
-      <svg viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="6"/>
-        <circle cx="50" cy="50" r="42" fill="none" stroke="#CC5500" stroke-width="6"
-          stroke-dasharray="33 263.9" stroke-linecap="round"/>
-      </svg>
-      <div class="percentage" style="color:#CC5500">12.5%</div>
-    </div>
-    <div class="label" style="color:#CC5500">Espanol</div>
-    <div class="detail">1 de 8 lineas ancestrales</div>
-  </div>
-</div>
-
-<!-- REGION BREAKDOWN -->
-<div class="section-title">Desglose por Region Italiana</div>
-<div class="region-breakdown">
-  <div class="region-bar">
-    <div class="bar-header">
-      <span class="region-name">Norte - Piamonte / Lombardia</span>
-      <span class="region-pct">37.5%</span>
-    </div>
-    <div class="bar-track">
-      <div class="bar-fill" style="width:37.5%; background: linear-gradient(90deg, #2E7D32, #4CAF50);"></div>
-    </div>
-    <div class="surnames">Pogliano (Lombardia) / Cena (Piamonte) / Cado (Piamonte)</div>
-  </div>
-
-  <div class="region-bar">
-    <div class="bar-header">
-      <span class="region-name">Sur - Campania / Sicilia / Calabria</span>
-      <span class="region-pct">25%</span>
-    </div>
-    <div class="bar-track">
-      <div class="bar-fill" style="width:25%; background: linear-gradient(90deg, #C62828, #EF5350);"></div>
-    </div>
-    <div class="surnames">Palladino (Campania) / Raimondo (Sicilia)</div>
-  </div>
-
-  <div class="region-bar">
-    <div class="bar-header">
-      <span class="region-name">Noreste - Veneto / Friuli</span>
-      <span class="region-pct">12.5%</span>
-    </div>
-    <div class="bar-track">
-      <div class="bar-fill" style="width:12.5%; background: linear-gradient(90deg, #1565C0, #42A5F5);"></div>
-    </div>
-    <div class="surnames">Geremia (Veneto)</div>
-  </div>
-
-  <div class="region-bar">
-    <div class="bar-header">
-      <span class="region-name">Pan-italiano (disperso)</span>
-      <span class="region-pct">12.5%</span>
-    </div>
-    <div class="bar-track">
-      <div class="bar-fill" style="width:12.5%; background: linear-gradient(90deg, #7B1FA2, #AB47BC);"></div>
-    </div>
-    <div class="surnames">Rossi / Daniele / Orso</div>
-  </div>
-
-  <div class="region-bar">
-    <div class="bar-header">
-      <span class="region-name">Espana - Castilla y Leon</span>
-      <span class="region-pct">12.5%</span>
-    </div>
-    <div class="bar-track">
-      <div class="bar-fill" style="width:12.5%; background: linear-gradient(90deg, #CC5500, #E08040);"></div>
-    </div>
-    <div class="surnames">Villarruel (castellano colonial)</div>
-  </div>
-</div>
-
-<!-- VISUAL MAP - EUROPA DEL SUR (SVG Real) -->
-<div class="section-title">Mapa de Origenes</div>
-<div class="europe-map-section">
-  <div class="europe-map-card">
-    <svg viewBox="100 310 310 210" xmlns="http://www.w3.org/2000/svg" class="europe-svg"
-     style="width:100%; height:auto; background: #0d1420; border-radius: 24px;">
-
-  <defs>
-    <radialGradient id="g-green" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#4CAF50" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#4CAF50" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="g-red" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#EF5350" stop-opacity="0.6"/>
-      <stop offset="100%" stop-color="#EF5350" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="g-blue" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#42A5F5" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#42A5F5" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="g-orange" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#E08040" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#E08040" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-
-  <!-- COUNTRIES -->
-  <path id="fr" d="m 250,323 c -1,0 -2,0 -3,0 -1,0 -4,0 -4,1 0,0 -1,5 -1,6 0,0 0,0 0,0 0,0 0,0 -1,0 0,0 0,1 0,1 0,0 1,1 1,1 -1,0 -1,0 -1,1 0,0 0,0 0,0 0,0 0,0 0,0 -1,0 -1,1 -2,1 -2,1 -8,1 -9,3 -1,2 -1,3 0,3 l 1,0 c -1,0 -1,0 -1,0 -1,1 -2,1 -3,1 -1,-1 -2,-1 -3,-1 -1,0 -3,-1 -4,-1 -1,1 0,9e-4 0,0 0,0 -1,-1 -1,-2 0,-1 1,-1 1,-2 0,-1 -2,0 -2,0 0,0 -1,0 -2,0 -1,0 -2,-1 -2,-1 0,0 0,1 1,1 1,0 1,1 0,1 0,0 0,0 0,1 0,1 0,1 1,2 1,1 0,1 1,2 1,0 0,0 0,1 0,1 1,1 0,2 0,1 -1,3 0,3 1,0 1,1 0,1 -1,0 -3,1 -3,0 0,-1 0,-1 -1,-1 -1,0 -1,0 -1,0 0,0 -1,0 -1,0 0,0 -1,1 -1,0 0,-1 0,-1 -1,0 -1,1 -3,1 -3,1 l -1,-1 0,-1 -1,-1 0,0 c 0,0 -1,0 -1,0 0,-1 1,-1 1,-1 0,0 0,0 -1,0 0,0 0,0 0,0 0,0 0,-1 0,-1 -1,0 -1,0 -1,0 0,0 0,-1 0,-1 0,0 -1,1 -2,0 -1,-1 -1,0 -1,0 l -1,0 c 0,0 0,1 0,1 0,0 -1,0 0,1 0,1 -1,0 -2,-1 -1,0 0,1 0,1 0,0 0,0 -1,-1 -1,-1 -1,0 -2,0 -1,0 -1,1 -2,0 0,-1 -2,0 -3,1 -1,0 -1,2 -1,2 0,1 1,1 2,0 1,0 2,0 2,0 0,0 -2,0 -2,1 0,0 1,0 1,0 0,0 0,0 0,0 1,0 0,1 -1,0 -1,0 -1,-1 -1,0 -1,1 1,0 0,1 0,1 0,1 1,0 1,0 1,0 1,1 1,0 1,1 0,1 -1,0 -3,0 -3,0 0,1 3,1 3,2 0,1 1,1 0,1 -1,1 1,1 1,1 1,0 0,-1 1,-1 1,1 1,1 1,0 0,0 0,0 1,1 1,1 1,1 2,1 1,0 1,1 1,1 0,0 1,0 1,-1 0,0 0,1 0,1 0,1 1,0 1,0 0,-1 1,0 0,0 -1,1 0,0 0,1 0,1 0,1 0,1 0,-1 0,-10e-4 1,0 1,0 1,-1 1,0 0,0 1,0 1,0 0,0 -4e-5,1 -1,1 -1,0 0,0 0,1 0,1 1,0 2,0 1,0 1,0 1,1 0,1 1,0 0,1 -1,0 -1,3e-4 -1,1 0,1 0,1 1,1 1,0 1,1 1,0 1,0 1,-1 3,0 1,1 1,1 2,1 0,0 0,1 -2,-1 -1,-1 -2,-1 -2,0 0,1 0,1 -1,1 -1,0 0,0 1,1 1,1 1,1 0,2 -1,1 -1,1 -1,2 0,1 2,2 2,3 0,2 0,1 0,1 0,0 3,1 3,2 0,1 1,0 1,1 0,1 0,1 1,0 1,-1 1,0 0,1 0,1 -1,0 -1,1 0,1 0,0 0,1 0,1 1,1 0,2 0,0 -1,0 -1,1 0,1 -1,1 -1,2 v 1 c 0,0 -1,-1 -1,0 0,1 0,0 0,1 1,0 2,2 2,3 0,0 0,0 0,0 0,0 0,0 0,0 1,3 0,4 1,6 l 0,1 c 0,0 0,0 0,0 -1,-1 -1,-1 -1,-2 0,-1 0,-2 -1,-3 0,-1 -1,-1 -1,-1 0,-1 0,-2 0,-1 -1,0 -1,0 -1,1 0,1 -1,3 -1,5 0,2 -2,4 -1,4 0,0 1,-2 1,-1 0,1 1,1 0,2 -1,0 -1,0 -1,0 0,0 -1,1 -1,1 0,0 -2,8 -3,11 -1,3 -1,1 -1,2 0,0 0,0 0,0 0,0 -1,0 -1,0 0,0 -1,0 -1,0 1,1 2,2 2,2 0,0 0,0 0,0 0,0 1,0 1,1 1,1 -2,2 -1,3 1,0 1,-1 1,-1 0,0 0,1 0,1 1,1 3,1 5,2 0,0 1,2 1,2 1,1 2,-1 4,0 1,1 0,2 1,2 1,0 1,0 2,0 1,0 1,1 1,1 0,0 0,-1 1,-1 1,0 2,1 3,1 0,0 0,-2 1,-2 2,0 3,1 4,2 0,0 0,0 1,0 0,0 1,0 1,0 0,0 0,1 1,2 v 0 c 0,0 0,-1 1,-1 2,0 3,1 2,2 1,0 1,0 2,1 0,0 0,1 1,1 1,0 1,-1 2,-1 1,0 3,2 4,2 0,0 -7e-4,-1 0,-1 1,-1 3,0 5,0 h 0 c -1,0 -1,-1 -1,-2 -1,-2 1,-1 0,-3 0,0 -1,0 -1,0 0,-1 1,-2 2,-3 0,0 0,-1 0,-1 1,-2 3,-1 4,-2 1,-1 3,-2 4,-3 1,-1 2,1 3,1 0,0 4,1 4,1 0,0 -1,2 2,1 0,0 0,0 0,0 0,0 -2,-1 -1,-2 0,0 0,2 1,2 0,0 0,0 1,0 1,0 1,0 2,-1 0,0 -1,-1 0,-2 1,0 2,0 2,1 0,1 -2,1 -2,1 0,1 1,0 2,0 0,0 1,-1 1,0 0,0 0,1 0,2 0,0 1,0 2,1 0,0 1,0 1,0 1,1 1,1 1,1 0,0 0,0 1,0 0,0 1,0 1,0 0,0 -1,-1 0,-1 2,0 1,1 2,1 1,0 1,-1 2,-1 1,0 1,0 2,0 0,0 0,0 0,0 0,0 0,0 0,-1 0,0 1,-1 0,-1 -1,0 -1,0 0,0 1,0 1,0 1,-1 0,0 0,0 0,-1 0,0 0,0 0,0 0,0 0,0 1,0 1,0 1,0 1,-1 0,-1 0,-1 1,-1 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 1,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 1,-1 1,0 1,0 1,0 0,0 0,0 0,0 4e-4,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 1,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,-1 0,0 0,0 0,0 0,0 0,0 0,0 l 0,0 c 0,0 0,0 1,0 -3e-4,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,3e-4 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 1,0 1,-1 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,-9e-4 0,0 0,0 0,0 0,0 0,0 1,-1 1,-1 l 1,0 c 0,0 0,0 -1,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 -1,0 -2,0 0,0 -1,0 -1,0 0,0 -1,0 -1,-1 0,0 -1,0 -1,0 -1,-1 -2,-2 -2,-2 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,-1 0,0 1,-1 1,-1 0,0 0,0 0,0 0,0 0,0 0,0 -6e-4,0 0,0 0,0 -10e-4,0 0,0 0,0 6e-4,-10e-4 -6e-4,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 h 0 c 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,-1 0,-1 0,0 0,0 0,0 v 0 c 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 -1,0 -1,-1 0,0 0,0 0,0 0,0 0,0 0,0 0,0 1e-4,0 0,0 0,0 0,-1 0,-1 0,0 -1,0 -1,0 0,0 0,-1 0,-1 0,0 1,0 1,-1 0,0 0,0 0,0 l 0,0 c 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 1,0 0,0 1,-1 1,-1 1,-1 2,-2 1,-2 0,-1 -1,-1 -2,-1 0,0 0,-1 0,-1 -1,-2 -4,-1 1,-4 0,0 0,-1 0,-1 -10e-4,0 0,0 0,0 0,0 0,0 0,0 0,0 0,-1 0,-1 0,0 0,0 0,0 l 0,0 c 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,-1 0,-1 0,0 -1,5e-4 -1,0 -1,-1 1,-1 1,-1 0,0 0,0 0,0 0,0 0,0 0,-1 0,0 0,0 0,0 0,0 0,-1 0,-1 0,0 0,0 0,0 -1,-1 -4,-1 -5,1 0,0 0,0 0,0 0,0 0,0 0,0 v 0 c 0,0 0,0 0,0 l 0,0 c 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 -1,0 0,0 -1,0 -1,0 0,0 0,0 -1,0 0,0 0,0 0,0 0,9e-5 0,0 0,0 0,0 0,0 0,0 v 0 c 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 1,0 1,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 l 0,0 0,0 -1,-1 0,0 c 0,0 0,0 0,0 l 0,0 v 0 l 0,0 0,0 1,-1 0,0 c 0,0 0,0 1,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 1,0 1,-1 0,0 1,0 1,-1 0,0 0,0 0,0 l 0,0 c 0,0 0,0 0,-1 0,0 0,-1 0,-1 l 0,0 c 0,0 0,0 0,0 0,0 0,0 0,0 0,0 1,0 1,0 0,0 0,0 0,0 0,-7e-4 0,-10e-4 0,0 0,0 0,0 1,0 0,0 1,-1 1,-1 0,0 0,0 0,0 1,0 0,-1 1,-1 0,0 0,-1 0,-1 0,0 1,1 1,-1 0,0 -1,0 -2,0 0,0 1,-1 1,-1 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 1,0 0,0 0,0 0,0 0,0 0,0 1,0 -10e-4,0 -10e-4,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 1,0 1,0 l 1,0 0,0 0,0 c 0,0 0,0 0,0 l 0,0 c -2e-5,0 0,0 0,0 0,0 0,0 0,0 l 0,0 0,0 0,0 0,0 c 0,0 0,0 0,0 0,0 0,0 0,0 l 0,0 c 0,0 0,0 0,0 0,0 0,0 0,-1 0,0 0,0 0,0 0,0 0,0 0,-1 0,0 1,-1 0,-1 0,0 0,0 0,-1 0,0 0,-1 0,-1 0,0 0,0 -1,-1 0,0 0,0 0,0 0,0 0,-1 0,-1 l 1,-2 c 0,0 0,-1 0,-1 l 0,0 c 0,-1 0,-2 0,-2 1,-2 3,-3 4,-4 0,0 0,0 0,0 0,-1 -5,-1 -6,-1 0,0 0,0 0,0 -10e-4,-7e-4 0,-10e-4 0,0 0,0 0,-1 0,-1 0,0 -3,1 -4,1 0,0 10e-4,0 0,0 0,0 0,-9e-4 0,0 0,0 0,-1 0,-1 -3,-3 -1,1 -2,0 0,0 0,0 0,0 l 0,0 c 0,0 0,0 0,0 -1,-1 -1,-2 -2,-3 -10e-4,-10e-4 -9e-4,0 0,0 0,0 0,0 0,0 0,0 -1,0 -1,0 0,0 -1,0 -1,-1 0,0 -1,0 -1,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 -1,0 -1,0 0,0 -1,0 -1,-1 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 -1,0 -1,0 -1,1 -2,0 0,0 0,-1 0,-1 0,0 -1,0 -1,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 -1,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 -1,-1 0,0 0,0 0,0 -1,0 -1,0 -1,0 0,0 0,-1 0,-1 0,0 0,0 -1,-1 0,0 0,-1 0,-1 0,0 1,-1 1,-1 l 0,0 -1,1 0,1 h 0 c 0,0 -1,0 -1,0 0,0 -1,0 -1,0 -1,0 -2,0 -2,-1 0,0 1,-1 1,-1 0,0 -1,0 -1,-1 0,0 0,-1 1,-1 l 0,0 -1,-1 c 0,0 0,0 0,0 0,0 -1,0 -1,0 -1,0 -1,0 -1,0 -1,0 -1,1 -1,0 0,0 0,0 0,-1 0,0 0,0 0,0 0,0 0,-1 0,-1 0,0 0,0 0,0 0,0 0,0 -1,0 0,0 0,0 0,0 0,0 0,-5e-4 -1,0 0,0 -1,0 -1,0 0,0 -1,-1 0,-1 0,0 0,-1 0,-2 0,0 0,0 0,0 0,0 0,-1 0,-1 0,0 0,0 -1,0 0,0 -1,0 -1,0 0,0 0,1 -1,1 0,0 -1,0 -1,-1 0,0 0,0 -1,-1 0,0 0,0 0,0 0,0 0,0 0,-1 0,0 0,-1 0,-1 0,-1 0,-2 0,-2 l 0,0 z m -67,23 c -1,0 -1,1 0,1 0,0 1,-7e-4 0,-1 z m 13,12 c 0,0 0,0 0,1 1,0 1,0 0,-1 0,0 0,0 0,0 z m 2,4 c 0,0 0,1 1,1 1,1 0,-1 0,-1 0,0 0,0 0,0 0,0 0,0 0,0 z m 7,6 c 0,0 -1,1 0,1 1,0 1,1 1,0 0,-1 0,-1 -1,-1 z m 83,1 0,0 0,0 0,0 0,0 z m 2,0 c 0,0 0,0 0,0 l 0,0 c 0,0 0,0 0,0 z m -1,0 c 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 z m -85,1 0,1 1,0 -1,-1 z m 6,7 c -1,0 -1,0 0,1 1,0 1,1 2,1 1,0 -1,-2 -2,-2 z m 1,3 c 0,0 0,2 0,2 1,1 1,0 1,-1 0,-1 0,-1 -1,-2 z m 92,45 c 0,1 -1,1 -1,2 0,1 1,2 0,2 -1,0 -1,-1 -2,-1 0,0 0,1 -1,1 0,0 -1,0 -1,0 0,0 -1,1 -1,1 0,0 0,-1 0,0 0,1 0,1 0,2 0,0 -1,10e-4 -1,0 0,1 1,1 1,1 0,1 -1,1 -1,1 0,1 2,1 2,1 0,1 -1,1 -1,2 0,1 2,-1 2,0 0,1 -1,1 -1,2 0,1 1,1 1,1 0,0 0,1 0,1 1,1 2,0 3,1 0,0 0,3 1,2 0,-1 0,-1 0,-2 0,0 1,0 1,-1 0,0 -1,0 -1,0 0,0 0,0 1,0 1,-1 1,-3 1,-4 0,-1 2,-2 2,-4 0,-1 0,-3 0,-3 0,0 0,0 0,0 0,0 0,0 0,0 0,0 -1,-1 -1,-1 0,0 0,1 1,1 0,0 -1,-1 -1,-1 0,-1 1,-4 0,-5 z" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3"/>
-  <path id="es" d="m 148,396 c -1,0 -1,1 -2,1 -1,0 -1,1 -2,1 0,1 0,1 0,2 1,0 0,1 0,1 0,1 -1,-2 -1,-1 0,1 -1,0 -2,0 -1,0 -2,0 -3,0 0,0 -1,0 -1,0 -1,0 -1,0 -2,0 0,0 0,0 0,0 0,0 1,0 1,0 0,0 -3,0 -2,3 0,1 0,1 1,2 0,1 0,1 0,1 1,0 1,0 1,0 1,0 0,1 -1,1 -1,0 -1,1 -1,1 -1,0 0,1 0,1 0,0 1,-1 2,-1 1,0 0,0 1,0 0,0 0,0 0,0 0,0 0,1 0,1 0,0 -1,-1 -1,0 0,0 0,1 1,1 0,0 2,-1 2,0 0,1 -1,0 -2,1 0,0 0,1 0,1 1,0 1,-1 2,-1 0,0 0,0 0,0 -1,1 -2,0 -2,1 0,0 0,1 0,1 0,0 -1,0 -1,0 0,1 1,1 1,2 1,-1 4,-1 6,-1 0,0 0,0 0,1 0,0 1,-5e-4 1,0 1,1 -3,1 -1,3 1,1 2,-1 2,-1 0,0 0,0 0,0 0,0 0,0 0,0 1,0 1,0 2,0 0,0 1,0 1,0 0,0 -1,0 0,0 0,0 1,0 1,0 0,0 2,1 3,0 0,0 0,-1 0,-1 1,-1 1,0 1,1 2,1 3,0 4,1 0,0 0,4 0,4 1,0 3,0 3,2 -1,2 -3,2 -5,3 l -2,2 c 0,0 -1,0 -1,0 l 1,2 c 0,1 0,1 -1,2 0,1 0,1 0,2 0,0 0,0 -1,0 -1,1 0,0 0,1 0,1 -3,0 -3,2 0,2 2,1 0,4 -1,2 -2,2 -4,1 -1,0 -1,0 -2,-1 0,0 -1,0 0,0 0,0 2,3 2,3 0,0 -1,2 0,3 0,1 2,2 2,2 0,2 -2,2 -3,3 -2,1 0,0 -1,2 0,1 -1,1 -1,2 0,0 1,-5e-4 1,0 0,0 0,1 1,2 0,1 0,1 1,2 0,0 1,0 2,0 1,2 -3,2 -4,2 -1,0 0,1 -1,2 -3,3 -2,3 -2,7 1,0 3,0 3,0 0,0 1,1 1,1 0,0 0,0 0,0 v 0 l 3,2 c 0,0 1,1 1,1 0,0 0,1 0,2 0,0 -1,1 -1,1 0,0 0,0 0,0 0,2 1,1 1,1 0,0 0,0 0,0 0,1 0,1 -1,1 0,0 0,0 0,0 0,0 0,0 0,0 0,1 1,4 2,5 0,0 1,-7e-4 1,0 0,0 1,1 1,2 0,0 1,0 1,1 0,0 0,1 1,1 1,0 1,-1 2,-2 0,0 1,0 1,0 1,-1 1,-2 2,-3 2,-1 4,1 5,0 1,0 2,-2 3,-2 1,0 7,1 8,1 1,0 1,1 2,1 1,0 2,0 4,0 1,0 3,2 4,1 1,0 1,-1 2,-1 3,-1 3,2 4,2 3,-2 3,-5 6,-7 2,-1 4,-2 6,-1 0,0 1,1 1,1 1,0 2,0 2,0 0,-1 -1,-1 -1,-2 0,-3 2,-1 3,-3 0,-1 0,-1 0,-2 0,0 1,0 1,0 0,0 -9e-4,-1 0,-2 0,0 1,0 1,0 0,0 0,-1 0,-1 1,0 2,-1 2,-1 0,0 0,0 1,0 0,0 0,-1 0,-1 1,0 2,-1 3,-1 1,-1 -3,-3 -3,-3 -1,-1 -2,-6 -1,-7 2,-3 5,-6 8,-9 1,-1 1,-3 2,-3 0,0 3,-1 3,-1 0,-1 -1,-1 -2,-1 0,-1 1,-1 2,-2 3,-2 8,-1 12,-2 1,0 2,-2 2,-2 1,-1 2,-1 3,-1 1,0 5,-2 6,-3 1,-2 -1,-4 0,-4 0,0 2,0 2,-1 0,-1 0,-1 -1,-1 h 0 c -2,0 -3,-1 -5,0 0,0 0,1 0,1 -1,0 -3,-2 -3,-2 -1,0 -2,0 -2,1 -1,0 -1,-1 -1,-1 0,0 -1,-1 -2,-1 -3,1 -3,0 -2,-1 v 0 c 0,0 0,-1 -1,-1 0,0 -1,0 -1,0 0,0 0,0 -1,0 -1,-1 -2,-2 -4,-2 -1,0 -1,2 -1,2 -1,0 -2,-1 -3,-1 0,0 0,1 -1,1 -1,0 -1,-1 -1,-1 -1,0 -1,0 -2,0 -1,0 -1,-1 -1,-2 -1,-1 -3,1 -4,0 0,0 -1,-2 -1,-2 -1,-1 -3,0 -5,-2 0,0 0,-1 0,-1 0,0 -1,1 -1,1 -1,-1 2,-2 1,-3 0,0 -1,-1 -1,-1 0,0 5e-4,0 0,0 0,0 -1,-1 -2,-1 -2,0 -4,1 -6,0 0,0 -1,-1 -1,-1 0,0 0,0 -1,0 0,0 -1,0 -1,0 0,0 0,0 0,0 -1,0 -1,0 -2,0 0,0 0,0 0,0 0,0 0,0 -1,0 0,0 0,1 0,1 -1,0 -3,-2 -4,-2 0,0 0,0 0,0 0,0 0,0 0,0 -1,0 -1,0 -2,0 -1,0 -1,0 -1,0 0,0 0,-1 -1,-1 0,0 0,0 0,0 0,0 0,0 0,1 -3,1 -9,-2 -12,-4 0,0 -1,0 -1,0 0,0 0,0 0,-1 -1,-1 -2,0 -2,0 -1,0 -1,-2 -1,-2 -1,0 -1,1 -2,1 -1,0 -1,-1 -1,-1 -1,0 -2,0 -2,0 -3,0 -1,0 -4,-1 0,0 0,0 0,0 -1,0 -2,0 -2,-1 -1,-1 -1,-4 -3,-4 -1,0 -1,1 -2,1 0,0 0,-1 0,-2 0,0 0,0 -1,0 z m 101,63 c 0,0 -1,0 -1,0 -1,0 -1,0 -1,1 0,1 0,1 1,1 1,0 1,1 2,1 1,1 1,0 1,-1 0,-1 -1,-1 -1,-2 0,0 -1,-1 -2,-1 z m -7,1 c 0,0 -1,0 -1,0 -2,0 -3,0 -3,1 -1,1 -2,1 -4,2 -1,0 0,1 1,2 1,1 1,0 1,0 0,-1 1,-1 1,0 1,1 0,2 0,2 0,1 1,0 2,1 0,1 0,1 1,0 1,-1 1,-1 2,-2 1,-1 2,-2 2,-3 0,-1 -1,-2 -1,-2 0,0 -1,1 -1,0 -1,-1 0,-1 0,-1 0,-1 0,0 -1,0 0,-1 0,0 1,0 1,0 1,-1 0,0 z m -17,8 c 0,0 -1,0 -2,1 -1,1 -1,0 0,1 0,0 -1,0 -1,0 0,1 0,1 0,1 0,0 1,1 1,0 0,0 1,0 1,-1 0,-1 1,-1 1,-2 0,0 0,0 -1,0 z m -2,5 c -1,0 -1,2 0,1 1,-1 1,0 1,0 1,0 1,-1 0,-1 -1,0 0,-1 -1,-1 z m -71,23 c -1,0 -2,1 -2,1 l 1,3 h 2 c 0,0 0,0 0,-1 0,-1 0,-1 0,-2 0,0 1,0 1,-1 0,0 0,0 -1,-1 0,0 0,0 0,0 z m 24,10 c 0,0 -1,1 -1,2 l 1,1 c 0,-1 0,-2 0,-3 0,0 0,0 0,0 z m 0,2 c 0,0 0,0 0,0 v 0 l 0,0 c 0,0 0,0 0,0 z" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.15)" stroke-width="0.3"/>
-  <path id="pt" d="m 140,415 c -1,0 -3,0 -4,1 0,1 -3,1 -2,2 0,0 2,0 2,1 0,0 -1,0 -1,0 -1,1 0,5 0,6 0,0 0,0 0,1 0,2 -1,3 -1,4 0,1 -2,2 -1,2 1,0 1,-2 1,-2 0,0 1,1 1,1 0,1 -2,0 -2,1 -1,1 -1,2 -2,4 0,0 -1,1 -1,1 0,0 1,1 1,1 0,0 -1,-1 -1,0 0,0 -1,1 -1,2 -1,2 -2,3 -3,5 0,0 -1,0 -1,1 0,0 0,0 0,0 -1,0 -2,0 -2,0 0,0 0,1 0,2 0,0 0,1 -1,2 0,2 0,2 -1,3 0,0 0,0 -1,0 0,0 0,0 0,0 0,0 0,0 0,1 0,0 0,0 1,0 1,0 1,0 2,0 1,0 1,0 2,-1 0,-1 1,-1 1,-1 0,1 0,1 -1,1 -1,0 0,1 0,1 -1,0 -1,1 -1,0 0,-1 0,-1 -1,0 -1,0 1,0 0,1 0,0 0,1 -1,1 1,0 1,0 2,0 0,0 1,0 1,0 0,0 1,1 1,1 0,0 0,-1 0,-1 0,0 0,1 0,2 0,0 2,1 1,1 -3,1 -1,-2 -3,-2 -1,0 1,1 1,1 0,1 2e-4,1 0,2 0,1 -2,2 -2,3 0,0 1,1 1,1 0,1 -1,2 0,2 0,0 1,0 1,0 0,0 -1,0 -1,0 0,1 0,2 -1,3 0,1 -3,4 -2,5 0,0 1,0 1,0 1,0 1,0 2,0 0,0 1,0 1,0 2,0 6,4 7,3 0,0 3,-1 3,-2 h 1 c 0,-4 -1,-5 2,-7 1,0 0,-1 1,-2 0,0 5,0 4,-2 0,0 -1,0 -2,0 0,0 0,-1 -1,-2 0,-1 0,-1 -1,-2 0,0 -1,5e-4 -1,0 0,-1 1,-1 1,-2 1,-1 -1,0 1,-2 1,-1 3,-1 3,-3 0,0 -2,-1 -2,-2 -1,-1 0,-3 0,-3 0,0 -2,-3 -2,-3 0,0 0,0 0,0 1,0 1,0 2,1 2,1 3,1 4,-1 1,-3 0,-2 0,-4 0,-2 3,-1 3,-2 0,-1 -1,0 0,-1 0,0 0,0 1,0 0,-1 0,-1 0,-2 0,-1 1,-1 1,-2 l -1,-2 c 0,0 1,0 1,0 l 2,-2 c 1,-1 4,-1 5,-3 1,-2 -2,-2 -3,-2 0,0 0,-4 0,-4 -2,-1 -2,0 -4,-1 0,0 0,-1 -1,-1 0,0 0,1 0,1 -1,1 -3,0 -3,0 0,0 -1,0 -1,0 0,0 1,0 0,0 0,0 -1,0 -1,0 -1,0 -1,0 -2,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 -2,1 -2,1 -2,-2 2,-2 1,-3 0,0 -1,5e-4 -1,0 0,0 0,-1 0,-1 0,0 -1,0 -1,0 z" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.12)" stroke-width="0.3"/>
-  <path id="it" d="m 327,375 c 0,0 0,0 0,0 0,6e-4 0,0 0,0 -10e-4,5e-4 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 -10e-4,5e-4 0,10e-4 0,0 0,0 0,0 0,0 -1,0 -2,1 -3,1 0,0 -1,0 -2,0 -1,0 -1,0 -1,0 0,0 -1,0 -1,0 l -1,3 c 0,0 0,0 0,0 0,0 0,0 0,0 -1,0 -1,0 -2,-1 0,0 0,0 -1,-1 0,0 0,0 0,0 -1,0 -1,0 -1,0 0,0 0,0 -1,0 0,0 4e-4,1 0,1 0,0 0,1 -1,1 0,0 0,0 0,0 l 0,0 0,0 0,1 -1,0 0,0 -1,0 v 0 c 0,0 -1,-1 -1,0 0,0 0,0 0,0 l 0,0 c -1,1 0,2 0,2 l 0,0 c 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,1 0,0 0,0 0,1 0,0 0,0 -1,0 0,0 0,0 0,0 0,0 0,0 0,-1 0,0 0,0 0,0 0,0 0,0 0,0 l 0,0 0,0 c 0,0 0,0 0,0 0,0 0,0 -1,0 l -1,1 0,0 0,0 0,0 0,0 0,0 c 0,0 0,0 -1,0 -1,0 0,-1 -1,-1 0,0 0,0 0,0 0,0 0,0 0,-1 0,0 0,0 0,0 0,0 0,0 0,0 l 0,0 0,-1 c -1,0 -1,1 0,1 -10e-4,0 0,0 0,0 0,1 0,1 0,1 0,0 -1,1 -1,1 0,0 -1,0 -1,1 0,0 0,1 0,1 0,0 -1,0 0,1 0,0 0,1 0,1 0,0 1,0 0,1 0,1 -1,0 -1,0 0,0 0,-1 0,-2 0,0 0,0 -1,-1 0,0 0,0 0,-1 0,0 0,0 0,0 -1,0 -3,-1 -3,-2 0,0 0,-1 0,-1 0,-1 0,-1 0,-2 0,0 0,0 0,0 0,0 -1,0 -1,0 0,0 0,0 0,1 0,0 0,0 0,0 0,0 0,0 -1,0 0,0 -1,1 -1,1 0,0 1,1 1,1 0,0 0,0 0,0 -1,0 -1,1 -1,1 0,0 0,1 0,1 0,0 -1,0 -1,0 0,0 0,0 0,1 0,0 0,0 -1,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 -1,0 -1,0 0,0 -1,0 -1,0 0,0 -1,1 -1,1 0,0 -1,0 -2,1 0,0 -1,0 -1,-1 -4,3 -2,1 -1,4 0,0 0,1 0,1 0,1 1,1 2,1 0,0 -1,1 -1,2 -1,0 -1,1 -1,1 0,0 0,0 -1,0 0,0 0,0 -1,0 0,0 -1,0 -1,1 0,0 0,1 0,1 0,0 1,0 1,0 0,0 0,0 0,1 0,0 0,1 0,1 0,0 1,1 1,1 0,0 0,0 1,0 0,0 0,0 0,0 0,0 0,0 0,0 0,1 0,1 0,1 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 -1,0 -1,0 -1,0 0,0 0,0 0,1 0,0 -1,1 -1,1 0,1 1,1 1,1 0,0 0,0 0,0 0,1 1,2 2,2 0,0 1,0 1,0 0,0 1,1 1,1 0,0 1,0 1,0 1,0 1,0 2,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 1,0 1,0 l -1,0 c 0,0 0,1 -1,1 -1,0 0,0 0,0 0,0 0,1 -1,1 0,0 0,1 0,1 0,0 0,0 0,0 1,0 4,0 5,-1 1,-1 1,-2 2,-3 0,0 1,0 1,-1 0,0 -4e-4,-1 0,-1 0,0 3,-2 3,-2 1,0 3,1 3,2 0,0 0,0 1,0 0,0 0,-1 0,-1 1,0 3,2 3,3 1,0 1,1 2,1 0,0 0,-1 0,-1 0,0 1,1 1,1 0,0 0,0 0,0 0,0 1,0 1,0 2,2 1,5 3,8 1,2 1,2 1,4 0,1 -1,1 0,2 1,0 2,0 2,0 0,0 0,1 0,1 0,1 1,0 2,1 0,0 0,1 1,1 0,0 1,0 1,0 0,0 1,2 1,2 0,0 0,0 0,0 0,-7e-4 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 1,1 1,0 6e-4,0 -10e-4,0 0,0 1,0 2,0 4,1 1,1 1,2 2,3 0,0 1,0 1,0 1,0 1,1 2,1 1,1 10e-4,1 1,2 1,1 2,1 2,1 l 1,2 c 1,0 2,0 3,1 1,0 0,2 1,2 l 0,0 c 1,0 1,-1 2,-1 1,0 1,0 1,0 0,0 0,0 0,0 1,0 1,1 2,1 0,0 0,0 1,0 0,0 0,0 0,0 0,0 0,-1 1,0 1,0 3,3 3,5 0,0 0,1 0,1 0,0 0,0 0,0 0,-1 0,-1 1,-1 0,0 0,1 1,0 0,0 0,-1 1,0 0,0 0,0 0,0 0,0 0,0 1,1 0,0 0,0 0,0 0,0 0,0 0,0 0,0 -1,1 -1,1 0,0 0,0 0,0 0,0 0,0 1,0 0,0 1,-1 1,0 0,0 1,0 1,0 0,0 0,0 1,0 0,0 0,0 0,0 l 0,0 c 1,0 1,0 2,1 0,1 1,1 1,2 0,0 10e-4,0 0,0 0,0 -1,0 0,1 0,0 0,1 0,1 1,0 1,0 1,1 0,0 0,0 0,0 0,0 1,0 1,0 1,0 1,1 1,1 0,0 0,0 0,0 0,0 0,0 0,0 1,0 1,0 1,0 l 0,0 c 0,0 0,0 0,0 1,-1 2,0 2,1 0,0 0,0 0,0 0,0 0,1 1,1 1,3 -1,1 1,4 0,0 1,0 1,0 0,1 1,1 1,2 1,1 0,3 1,4 1,1 3,1 1,3 -1,1 -3,0 -3,2 0,1 1,1 1,1 0,0 0,1 0,1 0,0 0,1 0,1 0,0 -1,0 -2,1 0,1 0,1 0,2 0,0 0,0 0,1 0,1 1,1 1,1 5,1 3,-3 6,-5 1,-1 2,0 2,-2 0,-2 -1,-3 0,-5 1,-2 4,-1 5,-2 0,0 0,0 0,0 0,0 1,-1 0,-1 -1,0 -1,-1 0,-2 0,0 0,0 0,-1 0,0 1,-1 0,-1 0,0 -1,0 -1,0 -1,0 -2,-2 -3,-2 -1,0 -1,1 -2,0 -2,-2 0,-2 1,-4 0,0 0,-1 0,-1 0,0 2,-5 3,-5 2,-2 3,0 5,1 1,0 4,-1 5,0 2,2 0,4 3,5 1,0 1,1 2,0 0,0 0,-2 0,-3 0,-1 1,0 1,-2 -1,-3 -4,-3 -5,-5 0,0 0,-1 0,-1 -1,-1 -4,-1 -5,-2 -1,0 -2,-2 -3,-2 -4,-2 -8,-2 -12,-4 -4,-2 4,-3 1,-6 -1,-1 -2,0 -3,0 -3,0 -8,1 -10,-1 0,0 0,-1 0,-1 0,0 -1,-1 -2,-1 -2,-1 -4,-3 -5,-5 -1,-2 -3,-10 -4,-11 -1,-1 0,0 -2,0 -1,-1 -5,-4 -6,-4 -1,0 -2,0 -4,-3 0,-1 -2,-6 -1,-6 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,-1 0,-1 l 0,0 c 0,0 0,0 0,0 0,0 0,0 0,1 0,0 0,0 0,0 0,0 1,0 1,-1 0,0 0,-1 1,-1 0,0 0,-1 0,-1 0,0 -1,0 -1,0 0,0 0,-1 -1,-1 l 0,0 c 0,0 0,0 0,0 0,0 -5e-4,0 0,0 0,0 4e-4,-1 0,-1 0,0 0,0 0,0 0,0 0,-1 0,-1 0,0 0,0 0,0 0,0 -1,1 -1,0 0,-1 0,-2 1,-1 0,0 0,1 0,1 0,0 0,-1 0,-1 0,0 0,-1 0,-1 0,0 0,0 1,-1 0,0 0,-1 1,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 1,0 1,0 0,0 0,1 -1,0 0,0 0,0 -1,1 0,0 0,0 0,0 0,0 0,0 1,0 2,0 3,-2 4,-2 1,0 1,0 1,0 0,0 0,0 1,-1 1,0 2,0 2,0 0,0 1,-1 1,-1 -1,0 0,-1 2,0 0,0 0,1 0,1 3,0 -1,-2 -2,-3 -1,0 1,-1 0,-2 0,0 -2,1 -1,0 0,-1 2,-1 1,-2 0,0 -2,0 -2,-1 0,-1 3,-2 3,-3 0,0 0,0 0,0 -3,-1 -3,0 -6,-1 -1,0 -1,0 -2,0 -1,0 -2,-1 -3,-1 0,0 0,0 -1,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,5e-4 0,0 0,0 0,-1 0,-1 0,0 0,0 -1,0 0,0 0,0 0,0 v 0 c 0,0 0,0 0,0 0,0 -1,-1 0,-1 1,0 1,0 1,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 z m 13,6 c -4e-4,0 -5e-4,0 0,0 5e-4,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 z m 0,0 c 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 z m -10,32 c 0,0 0,0 0,0 0,0 0,1 0,1 -1,0 -1,0 -1,0 0,0 0,-1 1,-1 0,0 0,0 0,0 z m -18,14 c 0,0 0,0 0,1 0,0 0,0 -1,0 0,0 0,0 0,0 0,0 -1,0 -1,0 -1,0 0,1 1,1 1,0 1,0 1,0 0,0 0,0 1,0 0,0 0,0 0,0 0,0 0,1 0,1 0,0 0,0 0,0 0,0 -1,-1 0,-1 0,0 0,0 0,-1 0,0 0,0 0,0 z m 19,11 c 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 z m -30,8 c -1,1 -6,5 -7,5 -2,0 -2,-2 -2,-2 0,0 0,1 0,1 0,1 -1,1 -1,2 0,4 0,2 1,2 0,0 0,1 0,1 0,0 0,0 1,0 1,1 2,5 2,6 0,0 -1,0 -1,1 0,0 0,0 0,0 0,0 0,1 0,2 0,0 1,0 1,0 0,1 -1,1 -1,1 0,1 0,1 0,2 0,2 -2,3 -1,5 0,1 1,1 1,2 0,0 0,0 0,0 2,1 0,4 3,3 3,-1 1,-1 2,-3 0,0 1,-1 1,-1 0,0 -1,-1 -1,-1 2,0 3,1 5,2 0,0 0,1 0,0 2,-3 1,-7 2,-11 0,0 0,-1 0,-1 0,-1 -2,-1 -1,-2 0,-1 2,-2 2,-3 0,-5 -1,0 -2,-3 0,0 1,0 0,-1 0,-1 -2,0 -2,-1 0,-1 1,0 2,-1 1,-2 -4,-2 -4,-3 z m 44,5 c 0,0 0,0 0,0 0,0 0,0 0,1 0,0 1,0 1,0 0,0 0,0 -1,0 0,0 0,0 0,0 z m 11,26 c 0,0 0,0 0,0 0,0 1,0 0,0 0,0 0,0 0,0 z m 1,1 c 0,0 0,0 0,0 0,1 0,0 1,0 0,0 0,-1 0,-1 0,0 0,0 0,0 z m 0,1 c 0,0 0,0 0,0 0,0 1,0 0,0 0,0 0,0 0,0 z m 6,1 c 0,0 -1,1 -3,1 0,0 0,-1 0,-1 -1,1 0,0 -1,2 -1,0 0,0 -1,0 0,-1 -1,-1 -2,0 -1,1 0,1 -3,2 -1,0 -3,1 -4,0 0,0 -2,1 -2,1 -1,0 -2,0 -2,-1 0,0 0,-1 -1,-1 -1,0 0,0 -1,0 -1,-2 -1,-1 -1,-1 -1,1 -1,0 -2,0 -1,0 0,1 -2,2 -1,0 -1,-1 -2,-2 -1,-1 1,1 -1,1 0,1 -1,0 -1,1 0,0 0,1 -1,1 0,1 0,1 0,2 0,0 0,0 0,1 0,0 0,1 1,1 1,0 1,0 1,1 1,0 2,0 3,0 1,0 0,0 1,1 1,1 1,-1 4,2 0,0 1,0 1,0 0,0 1,1 2,1 1,0 2,0 2,1 1,1 2,-1 3,0 2,2 1,2 2,3 3,0 1,1 4,1 2,0 2,1 3,1 1,0 0,-1 0,-2 0,0 0,-1 0,-2 0,0 1,-1 1,-1 0,0 1,0 0,0 0,-1 -1,0 -1,-1 0,0 -1,-1 -1,-1 0,-1 0,0 0,0 0,-1 -1,0 -1,-1 -1,-3 1,-3 1,-5 2,-3 3,-6 4,-7 0,0 -1,0 -1,0 z m -31,6 c 0,0 0,0 0,0 z m 1,0 m 0,0 c 0,0 0,0 0,0 0,0 0,0 0,0 z m 0,0 c 0,0 0,0 0,0 0,0 0,0 1,0 0,0 0,-1 0,0 z" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.18)" stroke-width="0.3"/>
-  <path id="at" d="m 349,350 c 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,3 0,3 0,0 -1,0 -1,0 l -1,2 c -1,0 -1,-1 -2,-1 0,0 0,1 -1,1 -2,1 -3,-1 -5,-2 h 0 c 0,0 0,1 0,1 0,3 -1,2 -3,1 0,0 0,0 0,0 0,1 0,2 -1,3 -1,1 -5,2 -5,3 0,0 2,3 2,3 0,0 -1,1 -1,2 1,1 2,0 1,3 0,0 0,0 0,0 -3,-1 -1,-2 -2,-2 -1,0 -1,1 -2,1 0,0 0,-1 -1,-1 -1,0 -1,0 -2,0 0,0 0,-1 0,-1 -1,0 0,2 0,2 -1,0 -3,0 -5,0 0,0 0,1 -1,1 0,0 -1,0 -1,0 0,0 0,1 0,1 0,0 -3,1 -4,1 0,0 4e-4,-1 0,-1 0,0 -1,0 -1,0 0,0 0,0 0,0 0,-1 -3,0 -4,-1 0,0 0,1 0,2 0,0 -2,3 -2,2 0,0 1,-1 0,-1 0,0 0,0 -1,0 0,0 0,0 -1,0 0,0 0,-1 0,-1 0,0 -1,-1 -1,-1 0,0 -1,0 -1,0 0,0 3e-4,-1 0,-1 0,0 0,1 -2,1 0,0 0,0 0,0 v 0 c 0,0 0,0 0,1 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 1,0 0,0 1,0 1,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,1 0,0 0,0 0,0 0,0 1,1 1,1 0,0 1,0 1,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 l 0,0 c 0,0 0,0 1,0 0,0 0,0 0,0 l 0,0 1,0 c 0,0 -1,1 0,1 2,1 0,0 2,0 1,0 2,2 3,1 l 1,-3 c 1,-1 4,0 5,0 1,0 3,-1 4,-1 0,-10e-4 0,0 0,0 1,0 1,0 1,0 0,0 0,0 -1,0 -1,0 0,1 0,1 0,0 0,0 0,0 0,0 1,0 1,1 0,0 0,1 0,1 0,0 0,0 1,0 2,1 3,2 6,2 3,1 3,0 6,1 0,0 0,0 0,0 0,0 0,0 0,0 1,0 1,0 2,0 1,1 1,0 2,1 1,0 2,-1 2,0 0,0 0,0 1,1 0,0 0,-1 0,-1 1,0 0,-1 2,-1 0,0 0,-1 1,-1 0,0 0,0 0,0 0,0 0,1 1,0 0,0 1,0 1,0 1,0 1,0 2,0 1,0 0,1 1,0 1,0 0,-1 1,-1 1,0 1,-1 3,0 0,0 0,-1 0,-1 0,-1 0,-1 1,-2 0,0 0,0 0,0 0,0 0,0 1,-1 0,-1 1,-1 2,-1 0,0 1,0 1,0 0,-1 0,-1 0,-1 0,0 -1,0 -1,0 0,0 0,-1 0,-1 0,0 0,0 0,-1 0,0 0,0 0,-1 0,-1 1,0 1,0 0,0 0,0 0,-1 0,-1 0,-1 0,-1 0,0 -1,0 -2,0 0,0 0,-1 0,-1 0,0 0,-1 1,-1 1,0 1,1 2,0 0,0 1,0 1,0 0,0 1,0 0,-1 0,-1 0,0 -1,-1 -1,-1 0,0 0,-1 0,-1 0,-1 0,-2 0,0 0,0 0,0 -1,-1 -2,-2 -3,-4 -1,-1 2,-3 0,-5 0,0 -1,0 -1,0 0,0 -1,-1 -2,-1 0,0 -1,1 -1,1 0,0 -1,0 -1,0 -3,0 -5,-2 -7,-2 0,0 -1,1 -1,1 0,0 4e-4,-1 0,-1 0,0 0,0 -1,0 z" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)" stroke-width="0.2"/>
-  <path id="ch" d="m 296,366 c 0,0 0,0 0,0 0,0 0,0 -1,0 0,0 0,0 0,0 0,0 0,1 -1,1 0,0 0,1 0,1 0,0 1,0 1,0 0,0 0,0 1,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 -1,0 0,0 0,0 0,0 0,0 0,0 -1,0 0,0 0,0 -1,0 0,0 0,0 -1,-1 0,0 0,0 0,0 0,0 0,0 0,0 -1,1 -1,0 -2,0 0,0 0,0 0,0 0,0 -1,0 -1,0 0,0 0,0 -1,0 0,0 0,0 -1,0 0,-6e-4 0,0 0,0 l 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 c 0,0 0,0 0,0 0,0 0,0 0,0 l 0,0 c 0,0 0,0 0,0 l 0,0 0,0 -1,0 c 0,0 -1,0 -1,0 0,0 0,0 0,0 0,0 0,0 0,0 9e-4,-10e-4 8e-4,0 0,0 0,0 0,0 -1,0 0,0 0,0 0,0 0,0 0,0 -1,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 -1,1 -1,1 0,0 2,0 2,0 0,1 0,0 -1,1 0,0 0,1 0,1 -1,0 0,1 -1,1 0,0 0,0 0,0 0,1 -1,1 -1,1 -1,1 -2,0 -2,1 l 0,0 c 0,0 0,0 0,1 0,0 0,1 0,1 l 0,0 c 0,0 0,0 0,0 0,0 -1,1 -1,1 0,0 -1,1 -1,1 0,0 -1,0 -1,0 l 0,0 -1,1 0,0 0,0 c 0,0 0,0 0,0 l 1,1 0,0 c 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,1 0,1 0,0 -1,0 -1,0 0,0 -1,0 0,0 0,0 0,0 0,1 0,0 1,0 1,0 0,0 1,0 1,0 0,0 1,0 1,0 0,0 0,0 0,0 0,0 0,0 0,0 l 0,0 c 0,0 0,0 0,-1 1,-1 3,-1 5,-1 0,0 0,1 0,1 0,0 1,1 1,1 0,1 -1,0 -1,1 0,0 1,0 1,0 0,0 0,1 0,1 0,0 0,0 1,0 0,0 1,1 1,2 0,0 0,0 0,0 0,0 0,1 1,1 1,-1 1,-1 2,-1 0,0 1,0 1,-1 0,0 0,0 1,0 0,0 1,0 1,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 1,0 0,0 0,0 0,0 0,0 0,0 0,-1 0,0 1,0 1,0 0,0 0,0 0,0 0,0 0,0 0,-1 0,0 0,0 0,0 0,0 0,0 1,0 0,0 1,0 1,0 v 0 c 0,0 0,0 0,0 0,0 0,0 0,0 0,0 -1,0 -1,-1 0,0 0,0 0,0 v 0 c 8e-4,0 -10e-4,0 0,0 0,0 0,0 1,-1 0,0 1,0 1,-1 0,0 0,0 1,0 0,0 0,0 0,0 0,0 0,0 0,-1 0,0 1,0 1,0 0,0 0,0 0,0 0,1 0,1 0,2 0,0 0,1 0,1 1,1 2,2 3,2 10e-4,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,1 0,0 0,0 1,0 1,1 0,1 0,2 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,-1 0,-1 0,-1 0,0 0,-1 0,-1 0,0 0,-1 0,-1 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 1,0 1,-1 0,0 1,-1 1,-1 0,0 0,-1 0,-1 0,0 0,0 0,0 0,0 -10e-4,0 0,0 0,0 0,0 0,-1 3e-4,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 l 0,1 0,0 c 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,1 0,1 0,0 0,0 0,0 0,0 0,1 1,1 1,0 1,0 1,0 l 0,0 0,0 0,0 0,0 0,0 1,-1 c 0,0 0,0 1,0 0,0 0,0 0,0 l 0,0 0,0 c 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,1 0,0 0,0 0,0 0,0 0,0 1,0 0,0 0,0 0,-1 0,0 -1,-1 0,-1 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 l 0,0 c 0,0 0,-1 0,-2 l 0,0 c 0,0 0,0 0,0 0,0 0,0 1,0 0,0 1,0 1,0 v 0 l 1,0 0,0 1,0 0,-1 0,0 0,0 c 0,0 0,0 0,0 0,0 0,-1 1,-1 0,0 0,-1 0,-1 0,0 0,0 0,0 9e-4,0 7e-4,0 0,0 0,0 0,0 0,0 0,0 0,-1 0,-1 l -1,0 0,0 c 0,0 0,0 0,0 0,0 0,0 -1,0 l 0,0 c 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 -1,0 -1,0 0,0 -1,0 -1,-1 0,0 0,0 0,0 0,0 0,0 0,-1 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 -1,0 -1,0 0,0 0,0 -1,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,-1 0,0 0,0 0,-1 0,0 0,-1 0,-1 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,-1 v 0 c 0,0 0,0 0,0 -1,0 -2,-1 -2,-2 0,0 -3,0 -3,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,-1 0,0 0,0 0,0 0,1 0,0 0,0 0,-1 0,0 0,0 0,0 z" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)" stroke-width="0.2"/>
-
-  <!-- COUNTRY LABELS (subtle) -->
-  <text x="190" y="460" font-family="Manrope,sans-serif" font-size="6" font-weight="700" fill="rgba(255,255,255,0.08)" letter-spacing="2" text-anchor="middle">ESPANA</text>
-  <text x="240" y="370" font-family="Manrope,sans-serif" font-size="6" font-weight="700" fill="rgba(255,255,255,0.08)" letter-spacing="2" text-anchor="middle">FRANCIA</text>
-  <text x="330" y="445" font-family="Manrope,sans-serif" font-size="5" font-weight="700" fill="rgba(255,255,255,0.08)" letter-spacing="2" text-anchor="middle">ITALIA</text>
-  <text x="138" y="462" font-family="Manrope,sans-serif" font-size="3.5" font-weight="600" fill="rgba(255,255,255,0.06)" letter-spacing="1" text-anchor="middle">PORTUGAL</text>
-
-  <!-- ============================================ -->
-  <!-- HEAT ZONES - intensity proportional to %     -->
-  <!-- ============================================ -->
-
-  <!-- PIAMONTE (Turin ~45.07N, 7.68E) -> SVG approx (270, 340) -->
-  <!-- LOMBARDIA (Milan ~45.47N, 9.19E) -> SVG approx (280, 338) -->
-  <!-- 37.5% - STRONGEST - big bright glow -->
-  <circle cx="290" cy="405" r="18" fill="url(#g-green)" opacity="0.9">
-    <animate attributeName="r" values="18;22;18" dur="4s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="303" cy="402" r="14" fill="url(#g-green)" opacity="0.7">
-    <animate attributeName="r" values="14;17;14" dur="4s" begin="0.5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="290" cy="405" r="8" fill="#4CAF50" opacity="0.25"/>
-  <circle cx="303" cy="402" r="7" fill="#4CAF50" opacity="0.22"/>
-  <circle cx="290" cy="405" r="2.5" fill="#4CAF50" opacity="0.95"/>
-  <circle cx="303" cy="402" r="2.5" fill="#4CAF50" opacity="0.95"/>
-
-  <!-- VENETO (Venice ~45.44N, 12.33E) -> SVG approx (298, 340) -->
-  <!-- 12.5% - lighter -->
-  <circle cx="331" cy="405" r="12" fill="url(#g-blue)" opacity="0.7">
-    <animate attributeName="r" values="12;15;12" dur="4s" begin="1s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="331" cy="405" r="5" fill="#42A5F5" opacity="0.18"/>
-  <circle cx="331" cy="405" r="2" fill="#42A5F5" opacity="0.9"/>
-
-  <!-- CAMPANIA (Naples ~40.85N, 14.27E) -> SVG approx (310, 415) -->
-  <!-- 25% - medium strong -->
-  <circle cx="350" cy="458" r="15" fill="url(#g-red)" opacity="0.8">
-    <animate attributeName="r" values="15;19;15" dur="4s" begin="0.3s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="350" cy="458" r="7" fill="#EF5350" opacity="0.22"/>
-  <circle cx="350" cy="458" r="2.2" fill="#EF5350" opacity="0.95"/>
-
-  <!-- SICILIA (~37.5N, 14E) -> SVG approx (310, 450) -->
-  <circle cx="343" cy="496" r="12" fill="url(#g-red)" opacity="0.6">
-    <animate attributeName="r" values="12;15;12" dur="4s" begin="0.8s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="343" cy="496" r="5" fill="#EF5350" opacity="0.18"/>
-  <circle cx="343" cy="496" r="2" fill="#EF5350" opacity="0.9"/>
-
-  <!-- CASTILLA Y LEON (~41.65N, -4.72W) -> SVG approx (160, 385) -->
-  <!-- 12.5% - light -->
-  <circle cx="181" cy="433" r="14" fill="url(#g-orange)" opacity="0.6">
-    <animate attributeName="r" values="14;17;14" dur="4s" begin="1.5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="181" cy="433" r="6" fill="#E08040" opacity="0.15"/>
-  <circle cx="181" cy="433" r="2" fill="#E08040" opacity="0.9"/>
-
-  <!-- ============================================ -->
-  <!-- LABELS WITH LINES                            -->
-  <!-- ============================================ -->
-
-  <!-- Piamonte/Lombardia -->
-  <line x1="290" y1="399" x2="268" y2="386" stroke="#4CAF5060" stroke-width="0.4"/>
-  <rect x="232" y="378" width="36" height="14" rx="3" fill="rgba(76,175,80,0.12)" stroke="#4CAF5040" stroke-width="0.3"/>
-  <text x="250" y="384" text-anchor="middle" font-family="Manrope,sans-serif" font-size="3.2" font-weight="700" fill="#4CAF50">PIAMONTE</text>
-  <text x="250" y="389" text-anchor="middle" font-family="Inter,sans-serif" font-size="2.5" fill="#8a8578">Cena, Pogliano, Cado</text>
-  <text x="250" y="392.5" text-anchor="middle" font-family="Manrope,sans-serif" font-size="3" font-weight="800" fill="#4CAF50">37.5%</text>
-
-  <!-- Veneto -->
-  <line x1="335" y1="400" x2="355" y2="388" stroke="#42A5F560" stroke-width="0.4"/>
-  <rect x="348" y="381" width="30" height="14" rx="3" fill="rgba(66,165,245,0.12)" stroke="#42A5F540" stroke-width="0.3"/>
-  <text x="363" y="387" text-anchor="middle" font-family="Manrope,sans-serif" font-size="3.2" font-weight="700" fill="#42A5F5">VENETO</text>
-  <text x="363" y="390.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="2.5" fill="#8a8578">Geremia</text>
-  <text x="363" y="394" text-anchor="middle" font-family="Manrope,sans-serif" font-size="3" font-weight="800" fill="#42A5F5">12.5%</text>
-
-  <!-- Campania -->
-  <line x1="355" y1="454" x2="375" y2="444" stroke="#EF535060" stroke-width="0.4"/>
-  <rect x="368" y="437" width="36" height="14" rx="3" fill="rgba(239,83,80,0.12)" stroke="#EF535040" stroke-width="0.3"/>
-  <text x="386" y="443" text-anchor="middle" font-family="Manrope,sans-serif" font-size="3.2" font-weight="700" fill="#EF5350">CAMPANIA</text>
-  <text x="386" y="446.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="2.5" fill="#8a8578">Palladino, Daniele</text>
-  <text x="386" y="450" text-anchor="middle" font-family="Manrope,sans-serif" font-size="3" font-weight="800" fill="#EF5350">25%</text>
-
-  <!-- Sicilia -->
-  <line x1="347" y1="490" x2="365" y2="495" stroke="#EF535060" stroke-width="0.4"/>
-  <rect x="358" y="489" width="30" height="14" rx="3" fill="rgba(239,83,80,0.12)" stroke="#EF535040" stroke-width="0.3"/>
-  <text x="373" y="495" text-anchor="middle" font-family="Manrope,sans-serif" font-size="3.2" font-weight="700" fill="#EF5350">SICILIA</text>
-  <text x="373" y="498.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="2.5" fill="#8a8578">Raimondo</text>
-  <text x="373" y="502" text-anchor="middle" font-family="Manrope,sans-serif" font-size="3" font-weight="800" fill="#EF5350">(sur)</text>
-
-  <!-- Castilla y Leon -->
-  <line x1="177" y1="428" x2="157" y2="418" stroke="#E0804060" stroke-width="0.4"/>
-  <rect x="120" y="411" width="38" height="14" rx="3" fill="rgba(224,128,64,0.12)" stroke="#E0804040" stroke-width="0.3"/>
-  <text x="139" y="417" text-anchor="middle" font-family="Manrope,sans-serif" font-size="3" font-weight="700" fill="#E08040">CASTILLA Y LEON</text>
-  <text x="139" y="420.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="2.5" fill="#8a8578">Villarruel</text>
-  <text x="139" y="424" text-anchor="middle" font-family="Manrope,sans-serif" font-size="3" font-weight="800" fill="#E08040">12.5%</text>
-
-  <!-- LEGEND -->
-  <rect x="105" y="480" width="55" height="35" rx="3" fill="rgba(10,15,26,0.85)" stroke="rgba(255,255,255,0.06)" stroke-width="0.3"/>
-  <text x="110" y="486" font-family="Manrope,sans-serif" font-size="2.5" font-weight="700" fill="#5a5549" letter-spacing="0.8">INTENSIDAD ANCESTRAL</text>
-  <circle cx="113" cy="491" r="1.5" fill="#4CAF50"/>
-  <text x="116" y="492.5" font-family="Inter,sans-serif" font-size="2.3" fill="#8a8578">37.5% Norte Italia</text>
-  <circle cx="113" cy="496" r="1.5" fill="#EF5350"/>
-  <text x="116" y="497.5" font-family="Inter,sans-serif" font-size="2.3" fill="#8a8578">25% Sur Italia</text>
-  <circle cx="113" cy="501" r="1.5" fill="#42A5F5"/>
-  <text x="116" y="502.5" font-family="Inter,sans-serif" font-size="2.3" fill="#8a8578">12.5% Noreste Italia</text>
-  <circle cx="113" cy="506" r="1.5" fill="#E08040"/>
-  <text x="116" y="507.5" font-family="Inter,sans-serif" font-size="2.3" fill="#8a8578">12.5% Espana central</text>
-
-  <!-- TOTAL BADGE -->
-  <rect x="340" y="490" width="52" height="18" rx="4" fill="rgba(201,169,110,0.08)" stroke="rgba(201,169,110,0.2)" stroke-width="0.3"/>
-  <text x="366" y="491" text-anchor="middle" font-family="Manrope,sans-serif" font-size="2.5" fill="#8a8578" font-weight="600">COMPOSICION TOTAL</text>
-  <text x="354" y="505" text-anchor="middle" font-family="Manrope,sans-serif" font-size="5" fill="#4CAF50" font-weight="800">87.5%</text>
-  <text x="366" y="504" text-anchor="middle" font-family="Inter,sans-serif" font-size="3" fill="#5a5549">|</text>
-  <text x="380" y="505" text-anchor="middle" font-family="Manrope,sans-serif" font-size="5" fill="#E08040" font-weight="800">12.5%</text>
-
-</svg>
-  </div>
-
-  <!-- Info cards below map -->
-  <div class="map-info-row">
-    <div class="map-info-card" style="border-left: 3px solid #4CAF50;">
-      <div class="map-info-title" style="color:#4CAF50;">Norte de Italia — 37.5%</div>
-      <div class="map-info-body">Piamonte y Lombardia. Region alpina e industrial. Los Cena, Pogliano y Cado emigraron entre 1880-1920 como parte de la gran ola piamontesa a Argentina.</div>
-    </div>
-    <div class="map-info-card" style="border-left: 3px solid #EF5350;">
-      <div class="map-info-title" style="color:#EF5350;">Sur de Italia — 25%</div>
-      <div class="map-info-body">Campania y Sicilia. Los Palladino, Raimondo y Daniele representan la masiva emigracion del Mezzogiorno por pobreza rural y crisis agricola.</div>
-    </div>
-    <div class="map-info-card" style="border-left: 3px solid #42A5F5;">
-      <div class="map-info-title" style="color:#42A5F5;">Noreste de Italia — 12.5%</div>
-      <div class="map-info-body">Veneto y Friuli. Los Geremia vinieron de la region veneciana. Los venetos fueron una de las comunidades italianas mas grandes en Cordoba.</div>
-    </div>
-    <div class="map-info-card" style="border-left: 3px solid #E08040;">
-      <div class="map-info-title" style="color:#E08040;">Castilla y Leon — 12.5%</div>
-      <div class="map-info-body">Los Villarruel son de origen castellano, probablemente llegados en epoca colonial (s. XVIII). Es tu unica linea hispanica pre-inmigratoria.</div>
+  <main class="page">
+    
+<section class="letter-hero">
+  <div class="letter-col">
+    <h1 class="display-title">Querida familia,</h1>
+    <p class="lead">
+      Este archivo reúne la historia de nuestras cuatro ramas —<strong>Villarruel</strong>,
+      <strong>Pogliano</strong>, <strong>Palladino</strong> y <strong>Rossi</strong>— desde los
+      pueblos de Italia y España hasta Inriville, en el sudeste de Córdoba.
+    </p>
+    <p class="body-copy">
+      Cada nombre, fecha y documento que sumamos queda vinculado a su fuente original para que
+      cualquier integrante de la familia pueda recorrer el árbol, consultar los orígenes de cada
+      apellido y preservar las fotografías antiguas sin alterarlas.
+    </p>
+    <p class="signature">Con cariño,<br/>Santiago</p>
+    <div class="hero-actions">
+      <a href="arbol.html" class="btn-primary">Explorar el árbol</a>
+      <a href="personas.html" class="btn-subtle">Ver las 20 personas</a>
     </div>
   </div>
-</div>
-
-<!-- SUMMARY -->
-<div class="summary">
-  <p>
-    Tu composicion ancestral es <strong>87.5% italiana</strong> y <strong>12.5% espanola</strong>.
-    Dentro de la rama italiana, predomina el <strong>norte (Piamonte y Lombardia)</strong> con un 37.5%,
-    seguido del <strong>sur (Campania, Sicilia)</strong> con un 25%.
-    El apellido <strong>Villarruel</strong> es la unica linea hispanica, probablemente de raiz colonial previa
-    a la gran inmigracion italiana de fines del siglo XIX.
-    <br><br>
-    Tu ADN genealogico refleja perfectamente la historia de Argentina:
-    <strong>raices coloniales espanolas mezcladas con la gran ola inmigratoria italiana.</strong>
-  </p>
-</div>
-
-<!-- DEEP ORIGINS -->
-<div class="section-title">Origenes Profundos</div>
-<div class="deep-origins">
-
-  <div class="origin-deep-card">
-    <div class="od-header" style="border-color:#6fbf6f;">
-      <span class="od-surname" style="color:#6fbf6f;">Cena</span>
-      <span class="od-region">Piamonte</span>
-    </div>
-    <div class="od-etymology">Latin <em>cena</em> &larr; Proto-indoeuropeo <em>*kert-s-</em> ("cortar/porcionar")</div>
-    <div class="od-body">Nombre dado a ninos nacidos el <strong>Jueves Santo</strong> en referencia a la <em>Cena Domini</em> (Ultima Cena). Epicentro: Chivasso, Torino, donde es el apellido #1. ~4.140 portadores en Italia, 90% en Piamonte.</div>
+  <div class="letter-visual">
+    <figure class="framed-doc">
+      <a href="galeria.html">
+        <img src="media/rama-materna-palladino-rossi.jpg" alt="Esquema manuscrito de la rama materna Palladino y Rossi" loading="eager" />
+      </a>
+      <figcaption>Esquema manuscrito de la rama materna · Archivo familiar</figcaption>
+    </figure>
   </div>
+</section>
 
-  <div class="origin-deep-card">
-    <div class="od-header" style="border-color:#6fbf6f;">
-      <span class="od-surname" style="color:#6fbf6f;">Pogliano</span>
-      <span class="od-region">Lombardia</span>
-    </div>
-    <div class="od-etymology">Latin <em>Publii agmina</em> ("escuadrones del comandante Publius")</div>
-    <div class="od-body">Origen en un <strong>asentamiento militar romano ~180 AC</strong>, veteranos de las Guerras Punicas colonizaron el valle del rio Olona. Capas: celtica (Insubros) &rarr; romana &rarr; lombarda. Dialecto local: <em>Pojan</em>.</div>
+<section class="section">
+  <div class="section-head">
+    <h2>Composición ancestral</h2>
+    <span class="muted">87.5% Italia · 12.5% España</span>
   </div>
-
-  <div class="origin-deep-card">
-    <div class="od-header" style="border-color:#6fbf6f;">
-      <span class="od-surname" style="color:#6fbf6f;">Daniele</span>
-      <span class="od-region">Sur de Italia</span>
-    </div>
-    <div class="od-etymology">Hebreo <em>Daniyyel</em> ("Dios es mi juez")</div>
-    <div class="od-body">Llego al sur via <strong>cristianos bizantinos</strong> (s. VI-XI), amplificado por los <strong>normandos</strong> y las <strong>Cruzadas</strong> (s. XII). Documentado en el <em>Codice Diplomatico Barese</em> desde el s. XI.</div>
+  <div class="region-list">
+    
+      <div class="region-row">
+        <div class="region-meta">
+          <strong>Norte de Italia — Piamonte / Lombardía</strong>
+          <span class="muted">Pogliano · Cena · Cado</span>
+        </div>
+        <div class="region-bar-wrap">
+          <div class="region-bar" style="width:37.5%"></div>
+        </div>
+        <div class="region-pct">37.5%</div>
+      </div>
+      <div class="region-row">
+        <div class="region-meta">
+          <strong>Sur de Italia — Campania / Sicilia / Calabria</strong>
+          <span class="muted">Palladino · Raimondo · Daniele</span>
+        </div>
+        <div class="region-bar-wrap">
+          <div class="region-bar" style="width:25%"></div>
+        </div>
+        <div class="region-pct">25%</div>
+      </div>
+      <div class="region-row">
+        <div class="region-meta">
+          <strong>Noreste de Italia — Véneto / Friuli</strong>
+          <span class="muted">Geremia</span>
+        </div>
+        <div class="region-bar-wrap">
+          <div class="region-bar" style="width:12.5%"></div>
+        </div>
+        <div class="region-pct">12.5%</div>
+      </div>
+      <div class="region-row">
+        <div class="region-meta">
+          <strong>Pan-italiano (disperso)</strong>
+          <span class="muted">Rossi · Daniele · Orso</span>
+        </div>
+        <div class="region-bar-wrap">
+          <div class="region-bar" style="width:12.5%"></div>
+        </div>
+        <div class="region-pct">12.5%</div>
+      </div>
+      <div class="region-row">
+        <div class="region-meta">
+          <strong>España — Castilla y León</strong>
+          <span class="muted">Villarruel</span>
+        </div>
+        <div class="region-bar-wrap">
+          <div class="region-bar" style="width:12.5%"></div>
+        </div>
+        <div class="region-pct">12.5%</div>
+      </div>
   </div>
+</section>
 
-  <div class="origin-deep-card">
-    <div class="od-header" style="border-color:#70a8dc;">
-      <span class="od-surname" style="color:#70a8dc;">Villarruel</span>
-      <span class="od-region">Castilla y Leon</span>
-    </div>
-    <div class="od-etymology">Celtico <em>roel</em> ("circulo de poder") + Latin <em>villa</em></div>
-    <div class="od-body">Origen: <strong>montanas de Leon</strong> (Sahagun). Aparece en listas de <strong>apellidos sefardies</strong> (posible conexion judeoconversa). <strong>Diego de Villarroel</strong> fue conquistador en Argentina en 1554 — la linea mas antigua en America.</div>
+<section class="section">
+  <div class="section-head">
+    <h2>Estado de la investigación</h2>
+    <span class="muted">17 de 20 personas con nombre completo</span>
   </div>
-
-  <div class="origin-deep-card">
-    <div class="od-header" style="border-color:#70a8dc;">
-      <span class="od-surname" style="color:#70a8dc;">Geremia</span>
-      <span class="od-region">Veneto</span>
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num">20</div>
+      <div class="stat-label">Personas en 5 generaciones</div>
     </div>
-    <div class="od-etymology">Hebreo <em>Yirmeyahu</em> ("Yahve exaltara") &rarr; Griego <em>Ieremias</em></div>
-    <div class="od-body">Doble origen posible: <strong>comunidades judias del Veneto</strong> (ghetto de Venecia 1516, Padova desde 1289) o tradicion bautismal cristiana. 48% de los Geremia italianos estan en Veneto.</div>
-  </div>
-
-  <div class="origin-deep-card">
-    <div class="od-header" style="border-color:#d07070;">
-      <span class="od-surname" style="color:#d07070;">Palladino</span>
-      <span class="od-region">Campania</span>
+    <div class="stat-item">
+      <div class="stat-num">10</div>
+      <div class="stat-label">Apellidos trazados</div>
     </div>
-    <div class="od-etymology">Griego <em>Pallas Athena</em> &rarr; Latin <em>palatinus</em> &rarr; <em>paladino</em></div>
-    <div class="od-body">Tres capas: <strong>Magna Grecia</strong> (s. VIII AC), oficial imperial romano, y los <strong>paladines de Carlomagno</strong> (s. IX). Apellido de prestigio = "campeon/protector". Corazon: Avellino/Salerno.</div>
-  </div>
-
-  <div class="origin-deep-card">
-    <div class="od-header" style="border-color:#d07070;">
-      <span class="od-surname" style="color:#d07070;">Raimondo</span>
-      <span class="od-region">Sicilia</span>
+    <div class="stat-item">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Fuentes registradas</div>
     </div>
-    <div class="od-etymology">Proto-germanico <em>ragin</em> + <em>mund</em> = "protector sabio"</div>
-    <div class="od-body">Nombre <strong>franco-normando</strong> implantado en Sicilia durante la <strong>conquista normanda 1061-1091</strong>. Amplificado por Raimundo IV de Toulouse, lider de la Primera Cruzada.</div>
-  </div>
-
-  <div class="origin-deep-card">
-    <div class="od-header" style="border-color:#c9a060;">
-      <span class="od-surname" style="color:#c9a060;">Orso</span>
-      <span class="od-region">Norte Italia</span>
-    </div>
-    <div class="od-etymology">Latin <em>ursus</em> ("oso") &larr; PIE <em>*h2rtko-</em></div>
-    <div class="od-body">Reforzado por la tradicion <strong>lombarda/germanica</strong> del guerrero-oso (s. VI-VIII). Conexion con la poderosa familia <strong>Orsini</strong> de Roma (documentada desde 998 AD).</div>
-  </div>
-
-  <div class="origin-deep-card">
-    <div class="od-header" style="border-color:#c9a060;">
-      <span class="od-surname" style="color:#c9a060;">Rossi</span>
-      <span class="od-region">Pan-italiano</span>
-    </div>
-    <div class="od-etymology">Latin <em>russus</em> ("rojo") — el apellido mas comun de Italia</div>
-    <div class="od-body">Marca de <strong>mezcla genetica celtica/germanica</strong>: pelo rojo era raro en el Mediterraneo pero comun entre galos, godos y lombardos que invadieron Italia desde el s. IV AC.</div>
-  </div>
-
-  <div class="origin-deep-card">
-    <div class="od-header" style="border-color:#9b8ec4;">
-      <span class="od-surname" style="color:#9b8ec4;">Cado</span>
-      <span class="od-region">Piamonte / Bretana</span>
-    </div>
-    <div class="od-etymology">Celtico-breton <em>cad-</em> = "batalla"</div>
-    <div class="od-body">El apellido mas misterioso. 56% de los Cado viven en <strong>Bretana, Francia</strong>. Probablemente llego a Piamonte via migracion franco-italiana a traves de los Alpes. Apunta a un origen <strong>celtico-frances</strong>, no italiano.</div>
-  </div>
-
-</div>
-
-<!-- HISTORICAL LAYERS TIMELINE -->
-<div class="section-title">Capas Historicas de tu ADN</div>
-<div class="timeline-container">
-  <div class="timeline-line"></div>
-
-  <div class="timeline-item">
-    <div class="tl-era" style="background:rgba(180,140,100,0.15); border-color:#b48c64;">
-      <div class="tl-date" style="color:#b48c64;">&gt; 3000 AC</div>
-      <div class="tl-title">Proto-Indoeuropeo</div>
-    </div>
-    <div class="tl-body">
-      <div class="tl-surnames"><span style="color:#6fbf6f;">Cena</span> &middot; <span style="color:#c9a060;">Orso</span> &middot; <span style="color:#c9a060;">Rossi</span></div>
-      <div class="tl-desc">Raices linguisticas que llegan desde las estepas euroasiaticas. Las palabras <em>*kert-s-</em> (cortar), <em>*h2rtko-</em> (oso) y <em>*reudh-</em> (rojo) sobrevivieron miles de anos hasta convertirse en apellidos.</div>
+    <div class="stat-item">
+      <div class="stat-num">GEDCOM</div>
+      <div class="stat-label"><a href="family.ged" download>Exportación estándar 5.5.1</a></div>
     </div>
   </div>
+</section>
 
-  <div class="timeline-item">
-    <div class="tl-era" style="background:rgba(100,180,100,0.1); border-color:#64b464;">
-      <div class="tl-date" style="color:#64b464;">s. VIII - IV AC</div>
-      <div class="tl-title">Griego (Magna Grecia)</div>
-    </div>
-    <div class="tl-body">
-      <div class="tl-surnames"><span style="color:#d07070;">Palladino</span></div>
-      <div class="tl-desc">Colonias griegas en Campania (Neapolis, Poseidonia). El culto a <em>Pallas Athena</em> dejo una huella cultural que resurgiria como apellido medieval.</div>
-    </div>
-  </div>
+  </main>
 
-  <div class="timeline-item">
-    <div class="tl-era" style="background:rgba(100,160,200,0.1); border-color:#64a0c8;">
-      <div class="tl-date" style="color:#64a0c8;">s. IV AC - s. I DC</div>
-      <div class="tl-title">Celtico</div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Archivo familiar privado · Inriville, Córdoba · 20 personas registradas</span>
+      <span class="footer-links">
+        <a href="family.ged" download>Descargar GEDCOM (.ged)</a>
+      </span>
     </div>
-    <div class="tl-body">
-      <div class="tl-surnames"><span style="color:#70a8dc;">Villarruel</span> &middot; <span style="color:#9b8ec4;">Cado</span> &middot; <span style="color:#c9a060;">(Rossi)</span></div>
-      <div class="tl-desc">Galos Insubros en la llanura padana, celtas celtiberos en Iberia, bretones en la Galia. El celta <em>roel</em> (circulo de poder) y <em>cad-</em> (batalla) sobreviven como apellidos.</div>
-    </div>
-  </div>
+  </footer>
 
-  <div class="timeline-item">
-    <div class="tl-era" style="background:rgba(200,80,80,0.1); border-color:#c85050;">
-      <div class="tl-date" style="color:#c85050;">s. II AC - s. V DC</div>
-      <div class="tl-title">Romano / Latin</div>
-    </div>
-    <div class="tl-body">
-      <div class="tl-surnames"><span style="color:#6fbf6f;">Pogliano</span> &middot; <span style="color:#6fbf6f;">Cena</span> &middot; <span style="color:#c9a060;">Orso</span></div>
-      <div class="tl-desc">Veteranos romanos fundaron Pogliano (~180 AC). El latin <em>cena</em>, <em>ursus</em> y <em>villa</em> formaron la base de los apellidos. El sistema de <em>fundus</em> (estancia) dio origen a los toponimos en <em>-ano</em>.</div>
-    </div>
-  </div>
-
-  <div class="timeline-item">
-    <div class="tl-era" style="background:rgba(200,180,100,0.1); border-color:#c8b464;">
-      <div class="tl-date" style="color:#c8b464;">s. VI AC (texto)</div>
-      <div class="tl-title">Hebreo / Biblico</div>
-    </div>
-    <div class="tl-body">
-      <div class="tl-surnames"><span style="color:#70a8dc;">Geremia</span> &middot; <span style="color:#6fbf6f;">Daniele</span></div>
-      <div class="tl-desc">Los profetas Daniel y Jeremias dieron nombre a linajes. Llegaron a Italia via tradicion bizantina, cruzadas, y posiblemente comunidades judias del Veneto.</div>
-    </div>
-  </div>
-
-  <div class="timeline-item">
-    <div class="tl-era" style="background:rgba(160,120,80,0.1); border-color:#a07850;">
-      <div class="tl-date" style="color:#a07850;">s. V - XII DC</div>
-      <div class="tl-title">Germanico / Normando</div>
-    </div>
-    <div class="tl-body">
-      <div class="tl-surnames"><span style="color:#d07070;">Raimondo</span> &middot; <span style="color:#c9a060;">Orso</span> &middot; <span style="color:#c9a060;">(Rossi)</span></div>
-      <div class="tl-desc">Lombardos, francos y normandos trajeron nombres de guerrero. <em>Raimondo</em> llego a Sicilia con la conquista normanda (1061). El culto germanico al oso reforzo el latin <em>ursus</em>.</div>
-    </div>
-  </div>
-
-  <div class="timeline-item">
-    <div class="tl-era" style="background:rgba(180,140,200,0.1); border-color:#b48cc8;">
-      <div class="tl-date" style="color:#b48cc8;">s. IX DC</div>
-      <div class="tl-title">Carolingio</div>
-    </div>
-    <div class="tl-body">
-      <div class="tl-surnames"><span style="color:#d07070;">Palladino</span></div>
-      <div class="tl-desc">Los legendarios <strong>12 paladines de Carlomagno</strong> generaron un apellido de prestigio en el sur de Italia. <em>Palladino</em> = "campeon, defensor de la fe".</div>
-    </div>
-  </div>
-
-  <div class="timeline-item">
-    <div class="tl-era" style="background:rgba(200,160,100,0.1); border-color:#c8a064;">
-      <div class="tl-date" style="color:#c8a064;">s. XV</div>
-      <div class="tl-title">Sefardi (posible)</div>
-    </div>
-    <div class="tl-body">
-      <div class="tl-surnames"><span style="color:#70a8dc;">Villarruel</span></div>
-      <div class="tl-desc">El apellido aparece en registros sefardies. Tras la expulsion de 1492, muchos conversos adoptaron apellidos topograficos. No todos los portadores son de origen judio, pero la conexion esta documentada.</div>
-    </div>
-  </div>
-
-  <div class="timeline-item">
-    <div class="tl-era" style="background:rgba(201,169,110,0.15); border-color:#c9a96e;">
-      <div class="tl-date" style="color:#c9a96e;">1554</div>
-      <div class="tl-title">Colonial Argentino</div>
-    </div>
-    <div class="tl-body">
-      <div class="tl-surnames"><span style="color:#70a8dc;">Villarruel</span></div>
-      <div class="tl-desc"><strong>Diego de Villarroel</strong>, conquistador, segundo alcalde de Santiago del Estero. Tu linea hispanica llego a Argentina <strong>300 anos antes</strong> de la gran inmigracion italiana.</div>
-    </div>
-  </div>
-
-  <div class="timeline-item">
-    <div class="tl-era" style="background:rgba(201,169,110,0.2); border-color:#c9a96e;">
-      <div class="tl-date" style="color:#c9a96e;">1880 - 1920</div>
-      <div class="tl-title">Gran Inmigracion Italiana</div>
-    </div>
-    <div class="tl-body">
-      <div class="tl-surnames"><span style="color:#6fbf6f;">Cena</span> &middot; <span style="color:#6fbf6f;">Pogliano</span> &middot; <span style="color:#6fbf6f;">Daniele</span> &middot; <span style="color:#d07070;">Palladino</span> &middot; <span style="color:#d07070;">Raimondo</span> &middot; <span style="color:#c9a060;">Rossi</span> &middot; <span style="color:#c9a060;">Orso</span> &middot; <span style="color:#9b8ec4;">Cado</span> &middot; <span style="color:#70a8dc;">Geremia</span></div>
-      <div class="tl-desc">Todas las lineas italianas convergen en Argentina durante la ola migratoria masiva. De los puertos de Genova y Napoles al puerto de Buenos Aires. Tu familia es la historia de Argentina.</div>
-    </div>
-  </div>
-
-</div>
-
-<div class="footer">
-  MAPA ANCESTRAL VILLARRUEL PALLADINO &mdash; Basado en analisis de apellidos &mdash; Abril 2026
-</div>
-
-<script>
-  // Animate bars on scroll
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const fills = entry.target.querySelectorAll('.bar-fill');
-        fills.forEach(fill => {
-          const w = fill.style.width;
-          fill.style.width = '0%';
-          setTimeout(() => { fill.style.width = w; }, 100);
-        });
-      }
-    });
-  }, { threshold: 0.3 });
-  document.querySelectorAll('.region-breakdown').forEach(el => observer.observe(el));
-
-  // (Leaflet removed - using SVG map)
-</script>
-
+  <script src="app.js"></script>
 </body>
 </html>

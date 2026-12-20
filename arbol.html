@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="es" data-text-size="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Árbol familiar — Archivo Familiar Villarruel Palladino</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="speculationrules">
+    {
+      "prerender": [{ "where": { "href_matches": "./*.html" }, "eagerness": "moderate" }]
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">❦</span>
+        <span>Archivo Villarruel Palladino</span>
+      </a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="index.html" class="nav-link">Inicio</a><a href="personas.html" class="nav-link">Personas</a><a href="arbol.html" class="nav-link is-active">Árbol familiar</a><a href="galeria.html" class="nav-link">Galería</a><a href="linea-de-tiempo.html" class="nav-link">Línea de tiempo</a>
+      </nav>
+      <div class="header-tools">
+        <button type="button" id="text-size-btn" class="tool-btn" aria-label="Cambiar tamaño de letra" title="Cambiar tamaño de letra">Aa</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    
+<section class="page-intro">
+  <div class="intro-row">
+    <div>
+      <h1>Árbol genealógico</h1>
+      <p class="muted">Cinco generaciones con nombres, fechas y lugares de nacimiento. Arrastrá para moverte o tocá cualquier persona para ver su detalle y fuente.</p>
+    </div>
+    <div class="tree-controls">
+      <label class="toggle-cand">
+        <input type="checkbox" id="toggle-candidates" checked />
+        <span>Mostrar candidatos FamilySearch</span>
+      </label>
+      <div class="zoom-group">
+        <button type="button" id="zoom-out" class="btn-subtle" aria-label="Alejar">−</button>
+        <button type="button" id="zoom-reset" class="btn-subtle">Ajustar</button>
+        <button type="button" id="zoom-in" class="btn-subtle" aria-label="Acercar">+</button>
+      </div>
+      <a href="family.ged" download class="btn-subtle">GEDCOM</a>
+    </div>
+  </div>
+  <div class="tree-legend">
+    <span><i class="swatch swatch-solid"></i> Confirmado / Memoria familiar</span>
+    <span><i class="swatch swatch-dashed"></i> Candidato hallado en FamilySearch (a confirmar con acta CiDi)</span>
+    <span class="muted">* Fecha/lugar de candidato FamilySearch</span>
+  </div>
+</section>
+
+<section class="pedigree-stage" id="pedigree-stage">
+  <div class="pedigree-viewport" id="pedigree-viewport">
+    <svg id="pedigree-svg" viewBox="0 0 3920 2690" xmlns="http://www.w3.org/2000/svg" class="pedigree-svg">
+      <!-- Etiquetas de generación -->
+      <text x="16" y="26" class="gen-axis is-candidate">GEN XV · c. 1500 (TOLEDO / VALLADOLID)</text>
+      <text x="16" y="191" class="gen-axis is-candidate">GEN XIV · 1514–1522 (ESPAÑA → CÓRDOBA)</text>
+      <text x="16" y="356" class="gen-axis is-candidate">GEN XIII · 1540–1559 (MADEIRA / VALLADOLID / SGO.)</text>
+      <text x="16" y="521" class="gen-axis is-candidate">GEN XII · 1568–1604 (CÓRDOBA COLONIAL)</text>
+      <text x="16" y="686" class="gen-axis is-candidate">GEN XI · 1613–1650 (CATEDRAL DE CÓRDOBA)</text>
+      <text x="16" y="851" class="gen-axis is-candidate">GEN X · c. 1655 (CÓRDOBA)</text>
+      <text x="16" y="1016" class="gen-axis is-candidate">GEN IX · c. 1690 (SANTA FE / ROSARIO)</text>
+      <text x="16" y="1181" class="gen-axis is-candidate">GEN VIII · 1731 (ROSARIO)</text>
+      <text x="16" y="1346" class="gen-axis is-candidate">GEN VII · 1760–1780 (ROSARIO / CORONDA / CHIVASSO)</text>
+      <text x="16" y="1516" class="gen-axis is-candidate">GEN VI · 1786–1815 (SANTA FE / CHIVASSO)</text>
+      <text x="16" y="1686" class="gen-axis is-candidate">GEN V · TRASTATARABUELOS</text>
+      <text x="16" y="1861" class="gen-axis">GEN IV · TATARABUELOS</text>
+      <text x="16" y="2036" class="gen-axis">GEN III · BISABUELOS</text>
+      <text x="16" y="2211" class="gen-axis">GEN II · ABUELOS</text>
+      <text x="16" y="2386" class="gen-axis">GEN I · PADRES</text>
+      <text x="16" y="2556" class="gen-axis">ACTUAL</text>
+      
+      <g class="edge-group is-candidate">
+        <line x1="665" y1="81" x2="680" y2="81" class="branch branch-candidate" />
+        <circle cx="672.5" cy="81" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 672.5 81 V 149.2 H 672.5 V 205" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="1120" y1="81" x2="1135" y2="81" class="branch branch-candidate" />
+        <circle cx="1127.5" cy="81" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 1127.5 81 V 149.2 H 1127.5 V 205" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="775" y1="246" x2="1025" y2="246" class="branch branch-candidate" />
+        <circle cx="900" cy="246" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 900 246 V 314.2 H 899.5 V 370" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="225" y1="411" x2="240" y2="411" class="branch branch-candidate" />
+        <circle cx="232.5" cy="411" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 232.5 411 V 479.2 H 232.5 V 535" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="1002" y1="411" x2="1265" y2="411" class="branch branch-candidate" />
+        <circle cx="1133.5" cy="411" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 1133.5 411 V 479.2 H 1133.5 V 535" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="335" y1="576" x2="1031" y2="576" class="branch branch-candidate" />
+        <circle cx="683" cy="576" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 683 576 V 644.2 H 342.5 V 700" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="1470" y1="576" x2="1485" y2="576" class="branch branch-candidate" />
+        <circle cx="1477.5" cy="576" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 1477.5 576 V 644.2 H 562.5 V 700" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="445" y1="741" x2="460" y2="741" class="branch branch-candidate" />
+        <circle cx="452.5" cy="741" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 452.5 741 V 809.2 H 452.5 V 865" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="555" y1="906" x2="570" y2="906" class="branch branch-candidate" />
+        <circle cx="562.5" cy="906" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 562.5 906 V 974.2 H 562.5 V 1030" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="225" y1="1071" x2="460" y2="1071" class="branch branch-candidate" />
+        <circle cx="342.5" cy="1071" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 342.5 1071 V 1139.2 H 122.5 V 1195" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="225" y1="1236" x2="240" y2="1236" class="branch branch-candidate" />
+        <circle cx="232.5" cy="1236" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 232.5 1236 V 1304.2 H 122.5 V 1360" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="225" y1="1401" x2="240" y2="1401" class="branch branch-candidate" />
+        <circle cx="232.5" cy="1401" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 232.5 1401 V 1471.95 H 122.5 V 1530" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="670" y1="1401" x2="685" y2="1401" class="branch branch-candidate" />
+        <circle cx="677.5" cy="1401" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 677.5 1401 V 1471.95 H 342.5 V 1530" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="1115" y1="1401" x2="1130" y2="1401" class="branch branch-candidate" />
+        <circle cx="1122.5" cy="1401" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 1122.5 1401 V 1471.95 H 577.5 V 1530" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="2070" y1="1401" x2="2085" y2="1401" class="branch branch-candidate" />
+        <circle cx="2077.5" cy="1401" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 2077.5 1401 V 1471.95 H 2077.5 V 1530" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="2520" y1="1401" x2="2535" y2="1401" class="branch branch-candidate" />
+        <circle cx="2527.5" cy="1401" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 2527.5 1401 V 1471.95 H 2527.5 V 1530" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="225" y1="1571" x2="240" y2="1571" class="branch branch-candidate" />
+        <circle cx="232.5" cy="1571" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 232.5 1571 V 1641.95 H 232.5 V 1700" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="680" y1="1571" x2="695" y2="1571" class="branch branch-candidate" />
+        <circle cx="687.5" cy="1571" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 687.5 1571 V 1641.95 H 687.5 V 1700" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="2180" y1="1571" x2="2425" y2="1571" class="branch branch-candidate" />
+        <circle cx="2302.5" cy="1571" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 2302.5 1571 V 1641.95 H 2077.5 V 1700" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="2870" y1="1571" x2="2885" y2="1571" class="branch branch-candidate" />
+        <circle cx="2877.5" cy="1571" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 2877.5 1571 V 1641.95 H 2297.5 V 1700" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="335" y1="1741" x2="585" y2="1741" class="branch branch-candidate" />
+        <circle cx="460" cy="1741" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 460 1741 V 1814.7 H 459.5 V 1875" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="1275" y1="1741" x2="1290" y2="1741" class="branch branch-candidate" />
+        <circle cx="1282.5" cy="1741" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 1282.5 1741 V 1814.7 H 1282.5 V 1875" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="1740" y1="1741" x2="1755" y2="1741" class="branch branch-candidate" />
+        <circle cx="1747.5" cy="1741" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 1747.5 1741 V 1814.7 H 1747.5 V 1875" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="2180" y1="1741" x2="2195" y2="1741" class="branch branch-candidate" />
+        <circle cx="2187.5" cy="1741" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 2187.5 1741 V 1814.7 H 1972.5 V 1875" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group">
+        <line x1="2630" y1="1741" x2="2645" y2="1741" class="branch" />
+        <circle cx="2637.5" cy="1741" r="4" class="marriage-dot" />
+        <path d="M 2637.5 1741 V 1814.7 H 2637.5 V 1875" class="branch" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="3085" y1="1741" x2="3100" y2="1741" class="branch branch-candidate" />
+        <circle cx="3092.5" cy="1741" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 3092.5 1741 V 1814.7 H 3092.5 V 1875" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="3540" y1="1741" x2="3555" y2="1741" class="branch branch-candidate" />
+        <circle cx="3547.5" cy="1741" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 3547.5 1741 V 1814.7 H 3547.5 V 1875" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="562" y1="1916" x2="825" y2="1916" class="branch branch-candidate" />
+        <circle cx="693.5" cy="1916" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 693.5 1916 V 1989.7 H 693.5 V 2050" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="1385" y1="1916" x2="1405" y2="1916" class="branch branch-candidate" />
+        <circle cx="1395" cy="1916" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 1395 1916 V 1989.7 H 1394.5 V 2050" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="1850" y1="1916" x2="1870" y2="1916" class="branch branch-candidate" />
+        <circle cx="1860" cy="1916" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 1860 1916 V 1989.7 H 1859.5 V 2050" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group">
+        <line x1="2325" y1="1916" x2="2535" y2="1916" class="branch" />
+        <circle cx="2430" cy="1916" r="4" class="marriage-dot" />
+        <path d="M 2430 1916 V 1989.7 H 2429.5 V 2050" class="branch" />
+      </g>
+      <g class="edge-group is-candidate">
+        <line x1="3195" y1="1916" x2="3445" y2="1916" class="branch branch-candidate" />
+        <circle cx="3320" cy="1916" r="4" class="marriage-dot is-cand-dot" />
+        <path d="M 3320 1916 V 1989.7 H 3319.5 V 2050" class="branch branch-candidate" />
+      </g>
+      <g class="edge-group">
+        <line x1="796" y1="2091" x2="1292" y2="2091" class="branch" />
+        <circle cx="1044" cy="2091" r="4" class="marriage-dot" />
+        <path d="M 1044 2091 V 2164.7 H 1043.5 V 2225" class="branch" />
+      </g>
+      <g class="edge-group">
+        <line x1="1962" y1="2091" x2="1985" y2="2091" class="branch" />
+        <circle cx="1973.5" cy="2091" r="4" class="marriage-dot" />
+        <path d="M 1973.5 2091 V 2164.7 H 1973.5 V 2225" class="branch" />
+      </g>
+      <g class="edge-group">
+        <line x1="2532" y1="2091" x2="3217" y2="2091" class="branch" />
+        <circle cx="2874.5" cy="2091" r="4" class="marriage-dot" />
+        <path d="M 2874.5 2091 V 2164.7 H 2874.5 V 2225" class="branch" />
+      </g>
+      <g class="edge-group">
+        <line x1="3665" y1="2091" x2="3685" y2="2091" class="branch" />
+        <circle cx="3675" cy="2091" r="4" class="marriage-dot" />
+        <path d="M 3675 2091 V 2164.7 H 3674.5 V 2225" class="branch" />
+      </g>
+      <g class="edge-group">
+        <line x1="1146" y1="2266" x2="1871" y2="2266" class="branch" />
+        <circle cx="1508.5" cy="2266" r="4" class="marriage-dot" />
+        <path d="M 1508.5 2266 V 2339.7 H 1508.5 V 2400" class="branch" />
+      </g>
+      <g class="edge-group">
+        <line x1="2977" y1="2266" x2="3572" y2="2266" class="branch" />
+        <circle cx="3274.5" cy="2266" r="4" class="marriage-dot" />
+        <path d="M 3274.5 2266 V 2339.7 H 3274.5 V 2400" class="branch" />
+      </g>
+      <g class="edge-group">
+        <line x1="1611" y1="2441" x2="3172" y2="2441" class="branch" />
+        <circle cx="2391.5" cy="2441" r="4" class="marriage-dot" />
+        <path d="M 2391.5 2441 V 2511.95 H 2391.5 V 2570" class="branch" />
+      </g>
+      <g class="edge-group is-candidate"><path d="M 927.5 1782 V 1875" class="branch branch-candidate" /></g><g class="edge-group is-candidate"><path d="M 1367.5 287 V 370" class="branch branch-candidate" /></g>
+      
+      <g class="ped-node is-candidate" transform="translate(460, 40)"
+         tabindex="0" role="button"
+         data-name="Lorenzo de Ludueña"
+         data-birth="c. 1500"
+         data-place="Ocaña, Toledo, España"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen XV): citado en licencia de pasajeros a Indias (Sevilla, 25 nov 1559)."
+         data-fs="https://www.familysearch.org/es/tree/person/details/KJ4G-BDR"
+         data-pid="G15_LORENZO_LUD">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Lorenzo de Ludueña</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1500</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Ocaña, Toledo, España</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(680, 40)"
+         tabindex="0" role="button"
+         data-name="Isabel Gómez"
+         data-birth="c. 1500"
+         data-place="Ocaña, Toledo, España"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen XV): esposa de Lorenzo de Ludueña."
+         data-fs="https://www.familysearch.org/es/tree/person/details/KJ4G-1QC"
+         data-pid="G15_ISABEL_GOM">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Isabel Gómez</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1500</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Ocaña, Toledo, España</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(915, 40)"
+         tabindex="0" role="button"
+         data-name="Miguel de Arroyo"
+         data-birth="c. 1504"
+         data-place="Valladolid, España"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen XV): citado en licencia de pasajeros de Sevilla (25 nov 1559)."
+         data-fs="https://www.familysearch.org/es/tree/person/details/KHBM-CKV"
+         data-pid="G15_MIGUEL_ARR">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Miguel de Arroyo</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1504</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Valladolid, España</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(1135, 40)"
+         tabindex="0" role="button"
+         data-name="Catalina Sánchez"
+         data-birth="c. 1506"
+         data-place="Valladolid, España"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen XV): esposa de Miguel de Arroyo."
+         data-fs="https://www.familysearch.org/es/tree/person/details/KFNT-8M6"
+         data-pid="G15_CATALINA_SAN">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Catalina Sánchez</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1506</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Valladolid, España</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(570, 205)"
+         tabindex="0" role="button"
+         data-name="Pedro de Ludueña Gómez"
+         data-birth="1522 – 1579"
+         data-place="Toledo → Cabildo Córdoba"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen XIV, 11 fuentes): n. 1522 Ocaña, Toledo; Regidor y Tesorero del Cabildo de Córdoba; f. 1579 Córdoba."
+         data-fs="https://www.familysearch.org/es/tree/person/details/KP7W-G6H"
+         data-pid="G14_PEDRO_LUD">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Pedro de Ludueña Gómez</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">1522 – 1579</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Toledo → Cabildo Córdoba</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(1025, 205)"
+         tabindex="0" role="button"
+         data-name="Juana de Arroyo Sánchez"
+         data-birth="c. 1522"
+         data-place="Valladolid → Córdoba"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen XIV, 9 fuentes): casada c. 1543 en Valladolid con Pedro de Ludueña Gómez."
+         data-fs="https://www.familysearch.org/es/tree/person/details/KJ4G-BQH"
+         data-pid="G14_JUANA_ARR">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Juana de Arroyo Sánchez</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1522</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Valladolid → Córdoba</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(1265, 205)"
+         tabindex="0" role="button"
+         data-name="Capt. Blas de Rosales"
+         data-birth="1514 – 1574"
+         data-place="Granada → Co-fund. Córdoba 1573"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen XIV): n. 1514 Granada; co-fundador de Córdoba (1573); muerto el 14 feb 1574 en Ongamira, Ischilín, Córdoba."
+         data-fs="https://www.familysearch.org/es/tree/person/details/LV8Q-RM7"
+         data-pid="G14_BLAS_ROS">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Capt. Blas de Rosales</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">1514 – 1574</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Granada → Co-fund. Córdoba 1573</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(20, 370)"
+         tabindex="0" role="button"
+         data-name="Manuel Rodrigues"
+         data-birth="c. 1540"
+         data-place="Arco da Calheta, Madeira"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen XIII, 4 fuentes): Madeira, Portugal; padre de Manuel Rodríguez Ravanal."
+         data-fs="https://www.familysearch.org/es/tree/person/details/LHCX-8MJ"
+         data-pid="G13_MANUEL_ROD">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Manuel Rodrigues</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1540</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Arco da Calheta, Madeira</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(240, 370)"
+         tabindex="0" role="button"
+         data-name="Inácia Gomes"
+         data-birth="c. 1550"
+         data-place="Madeira, Portugal"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen XIII): esposa de Manuel Rodrigues."
+         data-fs="https://www.familysearch.org/es/tree/person/details/LHCX-8MV"
+         data-pid="G13_INACIA_GOM">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Inácia Gomes</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1550</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Madeira, Portugal</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(797, 370)"
+         tabindex="0" role="button"
+         data-name="Capt. Juan de Ludueña"
+         data-birth="baut. 1556 – 1625"
+         data-place="Valladolid → Córdoba (1559)"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen XIII, 6 fuentes): baut. 21 sep 1556 en Medina de Rioseco, Valladolid; licencia Casa de Contratación 25 nov 1559; f. 13 abr 1625 Córdoba."
+         data-fs="https://www.familysearch.org/es/tree/person/details/LTY5-C9G"
+         data-pid="G13_JUAN_LUD">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Capt. Juan de Ludueña</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">baut. 1556 – 1625</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Valladolid → Córdoba (1559)</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(1265, 370)"
+         tabindex="0" role="button"
+         data-name="Isabel de Rosales"
+         data-birth="1559 – c. 1582"
+         data-place="Sgo. del Estero → Córdoba"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen XIII, 3 fuentes): casada el 2 nov 1576 en la Catedral de Córdoba con Capt. Juan de Ludueña."
+         data-fs="https://www.familysearch.org/es/tree/person/details/KJ4G-BYZ"
+         data-pid="G13_ISABEL_ROS">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Isabel de Rosales</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">1559 – c. 1582</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Sgo. del Estero → Córdoba</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(130, 535)"
+         tabindex="0" role="button"
+         data-name="Manuel Rodríguez Ravanal"
+         data-birth="1568 – 1648"
+         data-place="Madeira → Río Segundo, Cba."
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen XII, 7 fuentes coloniales: dote 1590, protocolo AGN 1630, testamento 1648): n. Funchal, Madeira; f. Río Segundo, Córdoba."
+         data-fs="https://www.familysearch.org/es/tree/person/details/LBPD-948"
+         data-pid="G12_MANUEL_RAV">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Manuel Rodríguez Ravanal</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">1568 – 1648</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Madeira → Río Segundo, Cba.</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(1031, 535)"
+         tabindex="0" role="button"
+         data-name="Juana de Arroyo (Ludueña)"
+         data-birth="c. 1576 – 1625"
+         data-place="Córdoba (m. 1590)"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen XII, 8 fuentes): casada 21 sep 1590 en Córdoba con Manuel Rodríguez Ravanal."
+         data-fs="https://www.familysearch.org/es/tree/person/details/M2JZ-R2Q"
+         data-pid="G12_JUANA_ARROYO">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Juana de Arroyo (Ludueña)</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1576 – 1625</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Córdoba (m. 1590)</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(1265, 535)"
+         tabindex="0" role="button"
+         data-name="Blas Gutiérrez"
+         data-birth="c. 1600"
+         data-place="Córdoba colonial (11 fuentes)"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen XII, 11 fuentes parroquiales de Córdoba): padre de Pascuala Gutiérrez Jacome."
+         data-fs="https://www.familysearch.org/es/tree/person/details/G46Y-YLR"
+         data-pid="G12_BLAS_GUT">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Blas Gutiérrez</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1600</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Córdoba colonial (11 fuentes)</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(1485, 535)"
+         tabindex="0" role="button"
+         data-name="María Jacome"
+         data-birth="c. 1604"
+         data-place="Córdoba colonial (8 fuentes)"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen XII, 8 fuentes): madre de Pascuala Gutiérrez Jacome."
+         data-fs="https://www.familysearch.org/es/tree/person/details/G46B-S9B"
+         data-pid="G12_MARIA_JAC">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">María Jacome</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1604</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Córdoba colonial (8 fuentes)</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(240, 700)"
+         tabindex="0" role="button"
+         data-name="Juan de Ludueña R. Arroyo"
+         data-birth="n. 1613"
+         data-place="Catedral de Córdoba (m. 1650)"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen XI, 8 fuentes): casado el 30 ago 1650 en la Catedral Ntra. Sra. de la Asunción, Córdoba con Pascuala Gutiérrez Jacome."
+         data-fs="https://www.familysearch.org/es/tree/person/details/2H27-SNS"
+         data-pid="G11_JUAN_LUD">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Juan de Ludueña R. Arroyo</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">n. 1613</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Catedral de Córdoba (m. 1650)</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(460, 700)"
+         tabindex="0" role="button"
+         data-name="Pascuala Gutiérrez Jacome"
+         data-birth="n. 1630"
+         data-place="Catedral de Córdoba (m. 1650)"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen XI, 8 fuentes): casada el 30 ago 1650 en la Catedral de Córdoba."
+         data-fs="https://www.familysearch.org/es/tree/person/details/99RN-6M6"
+         data-pid="G11_PASCUALA">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Pascuala Gutiérrez Jacome</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">n. 1630</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Catedral de Córdoba (m. 1650)</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(350, 865)"
+         tabindex="0" role="button"
+         data-name="Antonio Ludueña"
+         data-birth="c. 1655 – 1743"
+         data-place="Córdoba colonial"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen X, 10 fuentes): padre de Ana Francisca Ludueña."
+         data-fs="https://www.familysearch.org/es/tree/person/details/LYV8-C7Y"
+         data-pid="G10_ANT_LUD">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Antonio Ludueña</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1655 – 1743</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Córdoba colonial</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(570, 865)"
+         tabindex="0" role="button"
+         data-name="Ana Álvarez de Irala"
+         data-birth="c. 1660"
+         data-place="Córdoba colonial"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen X, 7 fuentes): esposa de Antonio Ludueña."
+         data-fs="https://www.familysearch.org/es/tree/person/details/LYV8-89D"
+         data-pid="G10_ANA_IRALA">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Ana Álvarez de Irala</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1660</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Córdoba colonial</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(20, 1030)"
+         tabindex="0" role="button"
+         data-name="Joseph González de Villarroel"
+         data-birth="c. 1690 – 1769"
+         data-place="Santa Fe → Rosario (m. 1718)"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen IX, 11 fuentes parroquiales coloniales): casado el 5 nov 1718 en Catedral Todos los Santos, Santa Fe; f. 25 oct 1769 en Rosario."
+         data-fs="https://www.familysearch.org/es/tree/person/details/GHFG-HP5"
+         data-pid="G9_JOSEPH_VIL">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Joseph González de Villarroel</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1690 – 1769</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Santa Fe → Rosario (m. 1718)</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(460, 1030)"
+         tabindex="0" role="button"
+         data-name="Ana Francisca Ludueña"
+         data-birth="c. 1699"
+         data-place="Santa Fe / Córdoba (m. 1718)"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen IX, 11 fuentes): esposa de Joseph González de Villarroel."
+         data-fs="https://www.familysearch.org/es/tree/person/details/GHFG-CZ4"
+         data-pid="G9_ANA_LUD">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Ana Francisca Ludueña</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1699</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Santa Fe / Córdoba (m. 1718)</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(20, 1195)"
+         tabindex="0" role="button"
+         data-name="Ignacio Villarroel Ludueña"
+         data-birth="baut. 9 sep 1731"
+         data-place="Rosario, Santa Fe (m. 1752)"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen VIII, 17 fuentes): baut. 9 sep 1731 en Ntra. Sra. del Rosario; casado 9 ene 1752 con María Josefa Moreyra."
+         data-fs="https://www.familysearch.org/es/tree/person/details/G3CW-7Y4"
+         data-pid="G8_IGNACIO">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Ignacio Villarroel Ludueña</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">baut. 9 sep 1731</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Rosario, Santa Fe (m. 1752)</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(240, 1195)"
+         tabindex="0" role="button"
+         data-name="María Josefa Moreyra"
+         data-birth="c. 1732 – 1761"
+         data-place="Rosario, Santa Fe"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen VIII, 9 fuentes): f. 8 nov 1761 en Rosario; hija de Juan Antonio Moreyra y María Ana Basualdo."
+         data-fs="https://www.familysearch.org/es/tree/person/details/GZGQ-LL1"
+         data-pid="G8_MJOSEFA">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">María Josefa Moreyra</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1732 – 1761</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Rosario, Santa Fe</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(20, 1360)"
+         tabindex="0" role="button"
+         data-name="Francisco Villarroel Moreyra"
+         data-birth="c. 1760 – 1816"
+         data-place="Rosario, Santa Fe (45 fuentes)"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen VII, 45 fuentes): f. 15 sep 1816 Rosario; casado 17 jun 1787 con María Magdalena Ayrala."
+         data-fs="https://www.familysearch.org/es/tree/person/details/KGRV-Y9N"
+         data-pid="G7_FRANCISCO">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Francisco Villarroel Moreyra</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1760 – 1816</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Rosario, Santa Fe (45 fuentes)</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(240, 1360)"
+         tabindex="0" role="button"
+         data-name="María Magdalena Ayrala"
+         data-birth="1769 – 1842"
+         data-place="Rosario, Santa Fe (m. 1787)"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen VII, 31 fuentes): n. 31 jul 1769, f. 17 mar 1842 Rosario."
+         data-fs="https://www.familysearch.org/es/tree/person/details/KGRV-Y9V"
+         data-pid="G7_MAGDALENA">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">María Magdalena Ayrala</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">1769 – 1842</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Rosario, Santa Fe (m. 1787)</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(465, 1360)"
+         tabindex="0" role="button"
+         data-name="Benito Medina"
+         data-birth="n. 1775"
+         data-place="Coronda, Santa Fe (m. 1802)"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen VII): casado 4 ago 1802 en Coronda con María Lorenza Gómez."
+         data-fs="https://www.familysearch.org/es/tree/person/details/GJTB-RS8"
+         data-pid="G7_BENITO">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Benito Medina</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">n. 1775</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Coronda, Santa Fe (m. 1802)</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(685, 1360)"
+         tabindex="0" role="button"
+         data-name="María Lorenza Gómez"
+         data-birth="n. 1780"
+         data-place="Coronda, Santa Fe (m. 1802)"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen VII): madre de María Hilaria Medina (1810)."
+         data-fs="https://www.familysearch.org/es/tree/person/details/GJTB-NWV"
+         data-pid="G7_LORENZA">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">María Lorenza Gómez</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">n. 1780</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Coronda, Santa Fe (m. 1802)</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(910, 1360)"
+         tabindex="0" role="button"
+         data-name="José Mariano Baigorri"
+         data-birth="n. 1770"
+         data-place="Coronda, Santa Fe (m. 1791)"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen VII): casado 24 ene 1791 en Coronda con María de la Trinidad Leiva."
+         data-fs="https://www.familysearch.org/es/tree/person/details/G7TF-8NR"
+         data-pid="G7_MARIANO">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">José Mariano Baigorri</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">n. 1770</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Coronda, Santa Fe (m. 1791)</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(1130, 1360)"
+         tabindex="0" role="button"
+         data-name="María de la Trinidad Leiva"
+         data-birth="n. 1771"
+         data-place="Coronda, Santa Fe (m. 1791)"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen VII): madre de Manuel Baigorri (1803)."
+         data-fs="https://www.familysearch.org/es/tree/person/details/G7TF-RHL"
+         data-pid="G7_TRINIDAD">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">María de la Trinidad Leiva</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">n. 1771</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Coronda, Santa Fe (m. 1791)</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(1865, 1360)"
+         tabindex="0" role="button"
+         data-name="Antonio Cena"
+         data-birth="s. XVIII"
+         data-place="Chivasso, Torino (Dioc. Ivrea)"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Diocesi di Ivrea): padre de Mattia Cena (1786, Chivasso)."
+         data-fs="https://www.familysearch.org/es/tree/person/details/P3DR-YB4"
+         data-pid="G7_ANT_CENA_SR">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Antonio Cena</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">s. XVIII</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Chivasso, Torino (Dioc. Ivrea)</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(2085, 1360)"
+         tabindex="0" role="button"
+         data-name="Maddalena Cena"
+         data-birth="s. XVIII"
+         data-place="Chivasso, Torino (Dioc. Ivrea)"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Diocesi di Ivrea): madre de Mattia Cena (1786, Chivasso)."
+         data-fs="https://www.familysearch.org/es/tree/person/details/P3DT-QHT"
+         data-pid="G7_MADD_CENA">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Maddalena Cena</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">s. XVIII</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Chivasso, Torino (Dioc. Ivrea)</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(2315, 1360)"
+         tabindex="0" role="button"
+         data-name="Giovanni Pogliano"
+         data-birth="s. XVIII–XIX"
+         data-place="Chivasso (Dioc. Ivrea)"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (pista Diocesi di Ivrea): padre de Maria Pogliano."
+         data-fs="https://www.familysearch.org/es/tree/person/details/P3DT-7MD"
+         data-pid="G7_GIOV_POG">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Giovanni Pogliano</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">s. XVIII–XIX</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Chivasso (Dioc. Ivrea)</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(2535, 1360)"
+         tabindex="0" role="button"
+         data-name="Agnese Pogliano"
+         data-birth="s. XVIII–XIX"
+         data-place="Chivasso (pista Ivrea)"
+         data-status="candidate"
+         data-note="Pista Diocesi di Ivrea en perfil P3DT-7MD: esposa de Giovanni Pogliano."
+         data-fs="https://www.familysearch.org/es/tree/person/research-help/P3DT-7MD"
+         data-pid="G7_AGNESE_POG">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Agnese Pogliano</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">s. XVIII–XIX</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Chivasso (pista Ivrea)</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(20, 1530)"
+         tabindex="0" role="button"
+         data-name="Cipriano Villarroel"
+         data-birth="1799 – 1841"
+         data-place="Rosario, Santa Fe"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen VI, 13 fuentes): baut. 24 oct 1799 Rosario; casado 5 ago 1830 con María Hilaria Medina; f. 22 jul 1841."
+         data-fs="https://www.familysearch.org/es/tree/person/details/LDB1-334"
+         data-pid="G6_CIPRIANO_1799">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Cipriano Villarroel</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">1799 – 1841</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Rosario, Santa Fe</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(240, 1530)"
+         tabindex="0" role="button"
+         data-name="María Hilaria Medina"
+         data-birth="baut. 1810"
+         data-place="Barrancas → Rosario, SF"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen VI, 13 fuentes): baut. 3 ago 1810 en San Jerónimo, Barrancas."
+         data-fs="https://www.familysearch.org/es/tree/person/details/KGFB-KQD"
+         data-pid="G6_HILARIA">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">María Hilaria Medina</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">baut. 1810</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Barrancas → Rosario, SF</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(475, 1530)"
+         tabindex="0" role="button"
+         data-name="Manuel Baigorri"
+         data-birth="baut. 1803"
+         data-place="Barrancas / Coronda, SF"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen VI, 13 fuentes): baut. 13 jun 1803 en San Jerónimo, Barrancas."
+         data-fs="https://www.familysearch.org/es/tree/person/details/KG52-G4N"
+         data-pid="G6_MANUEL">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Manuel Baigorri</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">baut. 1803</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Barrancas / Coronda, SF</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(695, 1530)"
+         tabindex="0" role="button"
+         data-name="María Martina Gómez"
+         data-birth="baut. 1815"
+         data-place="Barrancas / Coronda, SF"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen VI, 13 fuentes): baut. 21 jul 1815 en San Jerónimo, Barrancas."
+         data-fs="https://www.familysearch.org/es/tree/person/details/KG5X-6TR"
+         data-pid="G6_MARTINA">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">María Martina Gómez</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">baut. 1815</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Barrancas / Coronda, SF</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(1975, 1530)"
+         tabindex="0" role="button"
+         data-name="Mattia Cena"
+         data-birth="1786 – 1858"
+         data-place="Chivasso, Torino, Italia"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen VI, 4 fuentes): n. 29 nov 1786 Chivasso; casado 19 abr 1830 con Maria Pogliano; f. 1 feb 1858 Chivasso."
+         data-fs="https://www.familysearch.org/es/tree/person/details/G7Z5-6F1"
+         data-pid="G6_MATTIA_CENA">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Mattia Cena</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">1786 – 1858</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Chivasso, Torino, Italia</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(2425, 1530)"
+         tabindex="0" role="button"
+         data-name="Maria Pogliano"
+         data-birth="s. XIX"
+         data-place="Chivasso, Torino, Italia"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen VI, 2 fuentes): hija de Giovanni Pogliano; casada 19 abr 1830 en Chivasso con Mattia Cena."
+         data-fs="https://www.familysearch.org/es/tree/person/details/GC9B-2QR"
+         data-pid="G6_MARIA_POG">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Maria Pogliano</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">s. XIX</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Chivasso, Torino, Italia</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(2665, 1530)"
+         tabindex="0" role="button"
+         data-name="Francesco Foresto"
+         data-birth="– 1859"
+         data-place="Chivasso, Torino, Italia"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen VI): f. 13 sep 1859 Chivasso; padre de Margherita Foresto."
+         data-fs="https://www.familysearch.org/es/tree/person/details/GQKC-C3K"
+         data-pid="G6_FRANC_FOR">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Francesco Foresto</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">– 1859</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Chivasso, Torino, Italia</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(2885, 1530)"
+         tabindex="0" role="button"
+         data-name="Rosa Bailetto"
+         data-birth="1800 – 1892"
+         data-place="Chivasso, Torino, Italia"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen VI, 2 fuentes): contadina, f. 17 nov 1892 Chivasso; madre de Margherita Foresto."
+         data-fs="https://www.familysearch.org/es/tree/person/details/GC9B-93M"
+         data-pid="G6_ROSA_BAIL">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Rosa Bailetto</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">1800 – 1892</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Chivasso, Torino, Italia</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(130, 1700)"
+         tabindex="0" role="button"
+         data-name="José Villarroel"
+         data-birth="s. XIX"
+         data-place="Rosario / Santa Fe"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen V): padre de José Cipriano Villaruel (confirmado en matrimonio 1885 QGV6-661B)."
+         data-fs="https://www.familysearch.org/es/tree/person/details/KGTV-F7C"
+         data-pid="G5_JOSE">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">José Villarroel</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">s. XIX</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Rosario / Santa Fe</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(585, 1700)"
+         tabindex="0" role="button"
+         data-name="María Jacinta Baigorry"
+         data-birth="1836"
+         data-place="Rosario, Santa Fe"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen V): baut. 19 may 1837 en Ntra. Sra. del Rosario, Santa Fe."
+         data-fs="https://www.familysearch.org/es/tree/person/details/KG52-G4F"
+         data-pid="G5_JACINTA">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">María Jacinta Baigorry</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">1836</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Rosario, Santa Fe</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(825, 1700)"
+         tabindex="0" role="button"
+         data-name="María del Rosario Ferreyra"
+         data-birth="s. XIX"
+         data-place="San Lorenzo, Santa Fe"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen V): madre de Irenea Ferreyra (confirmada en matrimonio 1885 QGV6-661B)."
+         data-fs="https://www.familysearch.org/es/tree/person/details/GR9Q-CBQ"
+         data-pid="G5_ROSARIO">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">María del Rosario Ferreyra</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">s. XIX</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">San Lorenzo, Santa Fe</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(1070, 1700)"
+         tabindex="0" role="button"
+         data-name="Felis Geremia"
+         data-birth="s. XIX"
+         data-place="Italia → Casilda*"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen V): padre de Rafael Geremia en matrimonio 1888 en Casilda (coincide con nombres de hijos Filomena 1906 y Rafael Félix 1907)."
+         data-fs="https://www.familysearch.org/ark:/61903/1:1:QGX6-5JHR?lang=es"
+         data-pid="G5_FELIS">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Felis Geremia</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">s. XIX</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Italia → Casilda*</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(1290, 1700)"
+         tabindex="0" role="button"
+         data-name="Filomena Vallante"
+         data-birth="s. XIX"
+         data-place="Italia → Casilda*"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen V): madre de Rafael Geremia en matrimonio 1888 en Casilda."
+         data-fs="https://www.familysearch.org/ark:/61903/1:1:QGX6-5JHR?lang=es"
+         data-pid="G5_FILOMENA">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Filomena Vallante</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">s. XIX</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Italia → Casilda*</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(1535, 1700)"
+         tabindex="0" role="button"
+         data-name="Antonio Pogliano"
+         data-birth="s. XIX"
+         data-place="Torino, Piamonte, Italia"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen V): padre de Angelo Pogliano (1864, Torino, Piamonte)."
+         data-fs="https://www.familysearch.org/es/tree/person/details/PWK9-TSH"
+         data-pid="G5_ANTONIO_POG">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Antonio Pogliano</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">s. XIX</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Torino, Piamonte, Italia</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(1755, 1700)"
+         tabindex="0" role="button"
+         data-name="Valeura"
+         data-birth="s. XIX"
+         data-place="Torino, Piamonte, Italia"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen V): madre de Angelo Pogliano (1864, Torino, Piamonte)."
+         data-fs="https://www.familysearch.org/es/tree/person/details/PWKS-FR8"
+         data-pid="G5_VALEURA">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Valeura</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">s. XIX</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Torino, Piamonte, Italia</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(1975, 1700)"
+         tabindex="0" role="button"
+         data-name="Antonio Cena"
+         data-birth="baut. 1839"
+         data-place="Chivasso, Torino, Italia"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen V, 13 fuentes): baut. 24 nov 1839 Chivasso; casado 26 abr 1864 en Santa Maria Assunta, Chivasso con Margherita Foresto."
+         data-fs="https://www.familysearch.org/es/tree/person/details/LDDP-XT8"
+         data-pid="G5_ANT_CENA">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Antonio Cena</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">baut. 1839</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Chivasso, Torino, Italia</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(2195, 1700)"
+         tabindex="0" role="button"
+         data-name="Margherita Foresto"
+         data-birth="n. 1840"
+         data-place="Chivasso, Torino, Italia"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen V, 12 fuentes): contadina, n. 1840 Chivasso; hija de Francesco Foresto y Rosa Bailetto."
+         data-fs="https://www.familysearch.org/es/tree/person/details/GSRQ-XB7"
+         data-pid="G5_MARGHERITA">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Margherita Foresto</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">n. 1840</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Chivasso, Torino, Italia</text>
+      </g>
+      <g class="ped-node" transform="translate(2425, 1700)"
+         tabindex="0" role="button"
+         data-name="Domenico Raimondo"
+         data-birth="s. XIX"
+         data-place="Campobasso, Molise → Inriville"
+         data-status="confirmed"
+         data-note="Confirmado (S004 + S006): padre de Mariantonia Raimondo (n. 11 jul 1882 Campobasso) y Luigi (1889 Campobasso); padrino en Inriville (10 jul 1914). Tree: GL3F-55F."
+         data-fs="https://www.familysearch.org/ark:/61903/1:1:KDG2-1T3?lang=es"
+         data-pid="I019">
+        <rect width="205" height="82" rx="10" class="ped-box" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Domenico Raimondo</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">s. XIX</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Campobasso, Molise → Inriville</text>
+      </g>
+      <g class="ped-node" transform="translate(2645, 1700)"
+         tabindex="0" role="button"
+         data-name="Maria Di Biase"
+         data-birth="s. XIX"
+         data-place="Campobasso, Molise → Inriville"
+         data-status="confirmed"
+         data-note="Confirmada (S004 + S006): madre de Mariantonia Raimondo (1882 Campobasso); madrina en Inriville (10 jul 1914). Tree: GL3F-JFZ."
+         data-fs="https://www.familysearch.org/ark:/61903/1:1:KDG2-1T3?lang=es"
+         data-pid="I020">
+        <rect width="205" height="82" rx="10" class="ped-box" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Maria Di Biase</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">s. XIX</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Campobasso, Molise → Inriville</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(2880, 1700)"
+         tabindex="0" role="button"
+         data-name="Giorgio Orso"
+         data-birth="1843 – 1895"
+         data-place="Carrara, Toscana (Singapore 1885)"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen V): nacido en Carrara, Toscana; arribó el 7 ene 1885 (Génova → Bs. As.) en el barco Singapore; Censo 1895 Melincué (MW4Z-H51)."
+         data-fs="https://www.familysearch.org/es/tree/person/details/G34S-2SC"
+         data-pid="G5_GIORGIO_ORSO">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Giorgio Orso</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">1843 – 1895</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Carrara, Toscana (Singapore 1885)</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(3100, 1700)"
+         tabindex="0" role="button"
+         data-name="Annunziata Maula"
+         data-birth="n. 1854"
+         data-place="Carrara, Toscana (Singapore 1885)"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen V): esposa de Giorgio Orso, nacida en Carrara, Toscana; arribó en el barco Singapore (7 ene 1885)."
+         data-fs="https://www.familysearch.org/es/tree/person/details/G34S-VMR"
+         data-pid="G5_ANNUNZIATA">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Annunziata Maula</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">n. 1854</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Carrara, Toscana (Singapore 1885)</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(3335, 1700)"
+         tabindex="0" role="button"
+         data-name="Pietro Dezzotti"
+         data-birth="s. XIX"
+         data-place="Italia → S. José de la Esquina"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen V): padre de Teresa Dessotti (1890–1970)."
+         data-fs="https://www.familysearch.org/es/tree/person/details/LT4N-312"
+         data-pid="G5_PIETRO_DEZ">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Pietro Dezzotti</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">s. XIX</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Italia → S. José de la Esquina</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(3555, 1700)"
+         tabindex="0" role="button"
+         data-name="Adrianna Scudeler"
+         data-birth="s. XIX"
+         data-place="Italia → S. José de la Esquina"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen V): madre de Teresa Dessotti (1890–1970)."
+         data-fs="https://www.familysearch.org/es/tree/person/details/LT4N-312"
+         data-pid="G5_ADRIANNA">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Adrianna Scudeler</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">s. XIX</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Italia → S. José de la Esquina</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(357, 1875)"
+         tabindex="0" role="button"
+         data-name="José Cipriano Villaruel"
+         data-birth="1866"
+         data-place="Barrancas / San Lorenzo, SF"
+         data-status="candidate"
+         data-note="Candidato FamilySearch: baut. 16 sep 1868 Barrancas; casado 9 sep 1885 San Lorenzo (QGV6-661B); Censo 1895 Carcarañá (MWZQ-WNK)."
+         data-fs="https://www.familysearch.org/es/tree/person/details/2769-ZCT"
+         data-pid="G4_CIPRIANO">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">José Cipriano Villaruel</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">1866</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Barrancas / San Lorenzo, SF</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(825, 1875)"
+         tabindex="0" role="button"
+         data-name="Irenea Ferreyra"
+         data-birth="1867"
+         data-place="San Lorenzo / Carcarañá, SF"
+         data-status="candidate"
+         data-note="Candidata FamilySearch: casada 9 sep 1885 en San Lorenzo; Censo 1895 Carcarañá (MWZQ-WNH)."
+         data-fs="https://www.familysearch.org/es/tree/person/details/L4R2-JV9"
+         data-pid="G4_IRENEA">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Irenea Ferreyra</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">1867</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">San Lorenzo / Carcarañá, SF</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(1180, 1875)"
+         tabindex="0" role="button"
+         data-name="Rafael Geremía"
+         data-birth="c. 1864"
+         data-place="Monte Maíz / Casilda"
+         data-status="candidate"
+         data-note="Candidato FamilySearch: padre de Juana (1904, Monte Maíz), Filomena (1906, San José de la Esquina) y Rafael Félix (1907, Casilda)."
+         data-fs="https://www.familysearch.org/ark:/61903/1:1:VKMH-HGS?lang=es"
+         data-pid="G4_RAFAEL">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Rafael Geremía</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1864</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Monte Maíz / Casilda</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(1405, 1875)"
+         tabindex="0" role="button"
+         data-name="Ángela Mariano"
+         data-birth="s. XIX"
+         data-place="Monte Maíz / Casilda"
+         data-status="candidate"
+         data-note="Candidata FamilySearch: madre de Juana (1904), Filomena (1906) y Rafael Félix Geremia (1907)."
+         data-fs="https://www.familysearch.org/ark:/61903/1:1:VKMH-HGS?lang=es"
+         data-pid="G4_ANGELA">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Ángela Mariano</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">s. XIX</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Monte Maíz / Casilda</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(1645, 1875)"
+         tabindex="0" role="button"
+         data-name="Ángel (Angelo) Pogliano"
+         data-birth="1864"
+         data-place="Torino → Chivasso → Cruz Alta"
+         data-status="candidate"
+         data-note="Candidato FamilySearch: n. 1864 Torino; casado 28 abr 1889 en Chivasso, Piamonte con Anna Maria Cena; familia en Serodino (1894), Totoras (1896) y Cruz Alta (1912)."
+         data-fs="https://www.familysearch.org/es/tree/person/details/27TN-W9S"
+         data-pid="G4_ANGEL">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Ángel (Angelo) Pogliano</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">1864</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Torino → Chivasso → Cruz Alta</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(1870, 1875)"
+         tabindex="0" role="button"
+         data-name="Anna Maria Cena (Chena)"
+         data-birth="4 ene 1867"
+         data-place="Chivasso, Torino, Italia"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (11 fuentes): casada 28 abr 1889 en Chivasso, Torino, Piamonte con Angelo Pogliano."
+         data-fs="https://www.familysearch.org/es/tree/person/details/PWK5-PL6"
+         data-pid="G4_ANA">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Anna Maria Cena (Chena)</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">4 ene 1867</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Chivasso, Torino, Italia</text>
+      </g>
+      <g class="ped-node" transform="translate(2120, 1875)"
+         tabindex="0" role="button"
+         data-name="Antonio Palladino"
+         data-birth="doc. 1914–1925"
+         data-place="Campobasso* → Inriville, Cba."
+         data-status="confirmed"
+         data-note="Confirmado en Capilla de Yurriville (Inriville, 10 jul 1914, S004) y escrituras notariales de Cruz Alta / Marcos Juárez (1917–1925, compra a familia Araya). 8 Antonio Palladino nacieron en Campobasso entre 1877–1884."
+         data-fs="https://www.familysearch.org/ark:/61903/3:1:S3HY-65J9-Z4L"
+         data-pid="I017">
+        <rect width="205" height="82" rx="10" class="ped-box" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Antonio Palladino</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">doc. 1914–1925</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Campobasso* → Inriville, Cba.</text>
+      </g>
+      <g class="ped-node" transform="translate(2535, 1875)"
+         tabindex="0" role="button"
+         data-name="María Antonia Raimondo"
+         data-birth="11 jul 1882"
+         data-place="Campobasso, Molise → Inriville"
+         data-status="confirmed"
+         data-note="Nacida el 11 jul 1882 en Campobasso, Molise, Italia (S006), hija de Domenico Raimondo y Maria Di Biase; confirmada en Inriville (10 jul 1914, S004)."
+         data-fs="https://www.familysearch.org/ark:/61903/1:1:KDG2-1T3?lang=es"
+         data-pid="I013">
+        <rect width="205" height="82" rx="10" class="ped-box" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">María Antonia Raimondo</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">11 jul 1882</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Campobasso, Molise → Inriville</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(2990, 1875)"
+         tabindex="0" role="button"
+         data-name="Juan Bautista Orso"
+         data-birth="22 mar 1887"
+         data-place="Sta. Teresa, SF → Cruz Alta"
+         data-status="candidate"
+         data-note="Candidato FamilySearch (Gen IV): n. 22 mar 1887 Santa Teresa, SF; casado 23 sep 1912 en Cruz Alta con Teresa Dessotti; padre de Inés Orso (confirmada en Saladillo, 10 jul 1914)."
+         data-fs="https://www.familysearch.org/ark:/61903/1:1:Q2WG-Z7FP"
+         data-pid="G4_JUAN_ORSO">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Juan Bautista Orso</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">22 mar 1887</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Sta. Teresa, SF → Cruz Alta</text>
+      </g>
+      <g class="ped-node is-candidate" transform="translate(3445, 1875)"
+         tabindex="0" role="button"
+         data-name="Teresa Dessotti"
+         data-birth="1890 – 1970"
+         data-place="S. José de la Esquina → Cruz Alta"
+         data-status="candidate"
+         data-note="Candidata FamilySearch (Gen IV): n. 18 may 1890 San José de la Esquina, SF; madre de Inés Orso (Saladillo, 10 jul 1914)."
+         data-fs="https://www.familysearch.org/ark:/61903/1:1:Q2WG-Z7FP"
+         data-pid="G4_TERESA_DES">
+        <rect width="205" height="82" rx="10" class="ped-box ped-candidate" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Teresa Dessotti</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">1890 – 1970</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">S. José de la Esquina → Cruz Alta</text>
+      </g>
+      <g class="ped-node" transform="translate(591, 2050)"
+         tabindex="0" role="button"
+         data-name="José Deolindo Villarruel"
+         data-birth="c. 22 mar 1894*"
+         data-place="Froilán Palacios, Santa Fe*"
+         data-status="family"
+         data-note="Nombre confirmado por familia (S002). Fecha y lugar de nacimiento corresponden al candidato de alta probabilidad en FamilySearch (baut. 8 abr 1894 Serodino; tarjeta militar 6TH9-GTL8)."
+         data-fs="https://www.familysearch.org/ark:/61903/1:1:QGX6-T4BN?lang=es"
+         data-pid="I010">
+        <rect width="205" height="82" rx="10" class="ped-box" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">José Deolindo Villarruel</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 22 mar 1894*</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Froilán Palacios, Santa Fe*</text>
+      </g>
+      <g class="ped-node" transform="translate(1292, 2050)"
+         tabindex="0" role="button"
+         data-name="Juana Geremia"
+         data-birth="c. 24 jun 1904*"
+         data-place="Monte Maíz / Bell Ville, Cba.*"
+         data-status="family"
+         data-note="Nombre confirmado por familia (S002). Fecha y lugar corresponden al bautismo hallado en Monte Maíz / Bell Ville (pendiente confirmar con acta 1938 en CiDi)."
+         data-fs="https://www.familysearch.org/ark:/61903/1:1:VKMH-HGS?lang=es"
+         data-pid="I011">
+        <rect width="205" height="82" rx="10" class="ped-box" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Juana Geremia</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 24 jun 1904*</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Monte Maíz / Bell Ville, Cba.*</text>
+      </g>
+      <g class="ped-node" transform="translate(1757, 2050)"
+         tabindex="0" role="button"
+         data-name="Pogliano"
+         data-birth="s. XIX–XX"
+         data-place="Marcos Juárez / Chivasso*"
+         data-status="family"
+         data-note="Bisabuelo paterno (nombre pendiente de acta de Olga Pogliano ~1941; candidatos hijos de Ángel Pogliano × Anna Maria Cena: Alessio 1890, Antonio 1890, José Isidro 1896)."
+         data-fs="https://www.familysearch.org/es/tree/person/details/G5T8-1KQ"
+         data-pid="I008">
+        <rect width="205" height="82" rx="10" class="ped-box" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Pogliano</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">s. XIX–XX</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Marcos Juárez / Chivasso*</text>
+      </g>
+      <g class="ped-node" transform="translate(1985, 2050)"
+         tabindex="0" role="button"
+         data-name="Daniele"
+         data-birth="s. XIX–XX"
+         data-place="Marcos Juárez / Sur Italia"
+         data-status="family"
+         data-note="Bisabuela paterna (nombre de pila pendiente de acta de Olga Pogliano ~1941)."
+         data-fs=""
+         data-pid="I009">
+        <rect width="205" height="82" rx="10" class="ped-box" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Daniele</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">s. XIX–XX</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Marcos Juárez / Sur Italia</text>
+      </g>
+      <g class="ped-node" transform="translate(2327, 2050)"
+         tabindex="0" role="button"
+         data-name="Juan Palladino"
+         data-birth="c. 1903"
+         data-place="Inriville (conf. 10 jul 1914)"
+         data-status="confirmed"
+         data-note="Confirmado en Capilla de Yurriville (Inriville) el 10 jul 1914 con 11 años junto a sus hermanos María (12) y Luís (9), hijos de Antonio Paladino y María Antonia Raimondo (S004)."
+         data-fs="https://www.familysearch.org/ark:/61903/3:1:S3HY-65J9-Z4L"
+         data-pid="I012">
+        <rect width="205" height="82" rx="10" class="ped-box" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Juan Palladino</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1903</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Inriville (conf. 10 jul 1914)</text>
+      </g>
+      <g class="ped-node" transform="translate(3217, 2050)"
+         tabindex="0" role="button"
+         data-name="Inés Orso"
+         data-birth="c. 1913*"
+         data-place="Saladillo / Cruz Alta (1914)*"
+         data-status="family"
+         data-note="Bisabuela materna confirmada en S003. Confirmación en Capilla del Saladillo (10 jul 1914, S005) como hija de Juan B. Orso y Teresa Dessotti."
+         data-fs="https://www.familysearch.org/ark:/61903/3:1:S3HY-65J9-ZQL"
+         data-pid="I018">
+        <rect width="205" height="82" rx="10" class="ped-box" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Inés Orso</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1913*</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Saladillo / Cruz Alta (1914)*</text>
+      </g>
+      <g class="ped-node" transform="translate(3460, 2050)"
+         tabindex="0" role="button"
+         data-name="Jacinto Rossi"
+         data-birth="s. XIX–XX"
+         data-place="Argentina / Italia"
+         data-status="family"
+         data-note="Bisabuelo materno confirmado en S003."
+         data-fs=""
+         data-pid="I014">
+        <rect width="205" height="82" rx="10" class="ped-box" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Jacinto Rossi</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">s. XIX–XX</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Argentina / Italia</text>
+      </g>
+      <g class="ped-node" transform="translate(3685, 2050)"
+         tabindex="0" role="button"
+         data-name="María Magdalena Cadó"
+         data-birth="s. XIX–XX"
+         data-place="Córdoba / Piamonte–Bretaña"
+         data-status="family"
+         data-note="Bisabuela materna confirmada en S003 (con tilde: Cadó). Parientes Cadó detectados en Córdoba y Villa María."
+         data-fs=""
+         data-pid="I015">
+        <rect width="205" height="82" rx="10" class="ped-box" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">María Magdalena Cadó</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">s. XIX–XX</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Córdoba / Piamonte–Bretaña</text>
+      </g>
+      <g class="ped-node" transform="translate(941, 2225)"
+         tabindex="0" role="button"
+         data-name="Deolindo Eldo Villarruel"
+         data-birth="c. 1938"
+         data-place="Inriville / Córdoba, Arg."
+         data-status="family"
+         data-note="Abuelo paterno (S002)."
+         data-fs=""
+         data-pid="I004">
+        <rect width="205" height="82" rx="10" class="ped-box" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Deolindo Eldo Villarruel</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1938</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Inriville / Córdoba, Arg.</text>
+      </g>
+      <g class="ped-node" transform="translate(1871, 2225)"
+         tabindex="0" role="button"
+         data-name="Olga Pogliano"
+         data-birth="c. 1941"
+         data-place="Inriville / Córdoba, Arg."
+         data-status="family"
+         data-note="Abuela paterna (S002)."
+         data-fs=""
+         data-pid="I005">
+        <rect width="205" height="82" rx="10" class="ped-box" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Olga Pogliano</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1941</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Inriville / Córdoba, Arg.</text>
+      </g>
+      <g class="ped-node" transform="translate(2772, 2225)"
+         tabindex="0" role="button"
+         data-name="Osvaldo Leoncio Palladino"
+         data-birth="c. 1933"
+         data-place="Inriville / Córdoba, Arg."
+         data-status="family"
+         data-note="Abuelo materno (S002 + S003)."
+         data-fs=""
+         data-pid="I006">
+        <rect width="205" height="82" rx="10" class="ped-box" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Osvaldo Leoncio Palladino</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1933</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Inriville / Córdoba, Arg.</text>
+      </g>
+      <g class="ped-node" transform="translate(3572, 2225)"
+         tabindex="0" role="button"
+         data-name="Yudith (Judit) Rossi"
+         data-birth="c. 1935"
+         data-place="Inriville / Córdoba, Arg."
+         data-status="family"
+         data-note="Abuela materna (S002 + S003)."
+         data-fs=""
+         data-pid="I007">
+        <rect width="205" height="82" rx="10" class="ped-box" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Yudith (Judit) Rossi</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">c. 1935</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Inriville / Córdoba, Arg.</text>
+      </g>
+      <g class="ped-node" transform="translate(1406, 2400)"
+         tabindex="0" role="button"
+         data-name="José Luis Villarruel"
+         data-birth="1963"
+         data-place="Inriville, Córdoba"
+         data-status="confirmed"
+         data-note="Padre (S002)."
+         data-fs=""
+         data-pid="I002">
+        <rect width="205" height="82" rx="10" class="ped-box" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">José Luis Villarruel</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">1963</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Inriville, Córdoba</text>
+      </g>
+      <g class="ped-node" transform="translate(3172, 2400)"
+         tabindex="0" role="button"
+         data-name="Jaqueline M. A. Palladino"
+         data-birth="1963"
+         data-place="Inriville, Córdoba"
+         data-status="confirmed"
+         data-note="Madre (S002)."
+         data-fs=""
+         data-pid="I003">
+        <rect width="205" height="82" rx="10" class="ped-box" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Jaqueline M. A. Palladino</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">1963</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Inriville, Córdoba</text>
+      </g>
+      <g class="ped-node" transform="translate(2289, 2570)"
+         tabindex="0" role="button"
+         data-name="Santiago Villarruel Palladino"
+         data-birth="Actual"
+         data-place="Córdoba, Argentina"
+         data-status="confirmed"
+         data-note="Raíz del archivo familiar."
+         data-fs=""
+         data-pid="I001">
+        <rect width="205" height="82" rx="10" class="ped-box ped-root" />
+        <text x="102.5" y="29" text-anchor="middle" class="ped-name">Santiago Villarruel Palladino</text>
+        <text x="102.5" y="49" text-anchor="middle" class="ped-birth">Actual</text>
+        <text x="102.5" y="67" text-anchor="middle" class="ped-place">Córdoba, Argentina</text>
+      </g>
+    </svg>
+  </div>
+
+  <aside class="node-inspector" id="node-inspector" hidden>
+    <button type="button" class="inspector-close" id="inspector-close" aria-label="Cerrar">×</button>
+    <span class="inspector-badge" id="ins-badge"></span>
+    <h2 id="ins-name"></h2>
+    <p class="inspector-meta" id="ins-meta"></p>
+    <p class="inspector-note" id="ins-note"></p>
+    <div class="inspector-actions" id="ins-actions"></div>
+  </aside>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Archivo familiar privado · Inriville, Córdoba · 20 personas registradas</span>
+      <span class="footer-links">
+        <a href="family.ged" download>Descargar GEDCOM (.ged)</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

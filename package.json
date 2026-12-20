@@ -1,0 +1,13 @@
+{
+  "name": "genealogia-villarruel-palladino",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bot y archivo genealógico estructurado de la familia Villarruel Palladino (Bun zero-dependencies + GEDCOM + Git-branched research)",
+  "scripts": {
+    "validate": "bun run scripts/validate-tree.ts",
+    "gedcom": "bun run scripts/export-gedcom.ts",
+    "research": "bun run scripts/new-research-branch.ts",
+    "build": "bun run scripts/build-site.ts",
+    "dev": "bun run scripts/serve.ts"
+  }
+}

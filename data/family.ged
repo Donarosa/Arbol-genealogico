@@ -1,0 +1,329 @@
+0 HEAD
+1 SOUR VILLARRUEL_PALLADINO_BOT
+2 VERS 1.0.0
+2 NAME Bot Genealogico Villarruel Palladino
+1 DATE 20 DEC 2026
+1 SUBM @SUBM1@
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+0 @SUBM1@ SUBM
+1 NAME Santiago Villarruel Palladino
+0 @I001@ INDI
+1 NAME Santiago /Villarruel Palladino/
+2 GIVN Santiago
+2 SURN Villarruel Palladino
+1 SEX M
+1 BIRT
+2 PLAC Argentina
+1 FAMC @F001@
+1 NOTE Generacion: Yo | Origen: Argentina (87.5% Italia / 12.5% España) | Nivel GPS: proven
+1 SOUR @S001@
+0 @I002@ INDI
+1 NAME José Luis /Villarruel/
+2 GIVN José Luis
+2 SURN Villarruel
+1 SEX M
+1 BIRT
+2 DATE 1963
+2 PLAC Inriville, Córdoba, Argentina
+1 FAMS @F001@
+1 FAMC @F002@
+1 NOTE Generacion: I — Padre | Origen: Argentina (Villarruel / Pogliano) | Nivel GPS: probable
+1 SOUR @S001@
+1 SOUR @S002@
+0 @I003@ INDI
+1 NAME Jaqueline María Alejandra /Palladino/
+2 GIVN Jaqueline María Alejandra
+2 SURN Palladino
+1 SEX F
+1 BIRT
+2 DATE 1963
+2 PLAC Inriville, Córdoba, Argentina
+1 FAMS @F001@
+1 FAMC @F003@
+1 NOTE Generacion: I — Madre | Origen: Argentina (Palladino Orso / Rossi) | Nivel GPS: probable
+1 SOUR @S001@
+1 SOUR @S002@
+0 @I004@ INDI
+1 NAME Deolindo Eldo /Villarruel/
+2 GIVN Deolindo Eldo
+2 SURN Villarruel
+1 SEX M
+1 BIRT
+2 DATE ABT 1938
+1 FAMS @F002@
+1 FAMC @F005@
+1 NOTE Generacion: II — Abuelo paterno | Origen: Argentina (Villarruel / Geremia) | Nivel GPS: probable | Variante gráfica reportada: 'Villaruel' (verificar grafía oficial en acta de nacimiento).
+1 SOUR @S001@
+1 SOUR @S002@
+0 @I005@ INDI
+1 NAME Olga /Pogliano/
+2 GIVN Olga
+2 SURN Pogliano
+1 SEX F
+1 BIRT
+2 DATE ABT 1941
+1 FAMS @F002@
+1 FAMC @F004@
+1 NOTE Generacion: II — Abuela paterna | Origen: Argentina / Norte de Italia (Pogliano / Daniele) | Nivel GPS: probable | Variante gráfica reportada en carga oral: 'Pogliona' (en mapa base figura 'Pogliano'; verificar en acta civil).
+1 SOUR @S001@
+1 SOUR @S002@
+0 @I006@ INDI
+1 NAME Osvaldo Leoncio /Palladino/
+2 GIVN Osvaldo Leoncio
+2 SURN Palladino
+1 SEX M
+1 BIRT
+2 DATE ABT 1933
+1 FAMS @F003@
+1 FAMC @F006@
+1 NOTE Generacion: II — Abuelo materno | Origen: Argentina / Sur y Norte de Italia (Palladino / Orso / Raimondo) | Nivel GPS: probable | Confirmado por diagrama S003: hijo de Juan Palladino e Inés Orso (de ahí el apellido compuesto 'Palladino Orso' en el mapa base).
+1 SOUR @S001@
+1 SOUR @S002@
+1 SOUR @S003@
+0 @I007@ INDI
+1 NAME Yudith /Rossi/
+2 GIVN Yudith
+2 SURN Rossi
+1 SEX F
+1 BIRT
+2 DATE ABT 1935
+1 FAMS @F003@
+1 FAMC @F007@
+1 NOTE Generacion: II — Abuela materna | Origen: Argentina / Italia (Rossi / Cadó) | Nivel GPS: probable | Variante gráfica en diagrama S003: 'Judit Rossi'. Hija de Jacinto Rossi y María Magdalena Cadó.
+1 SOUR @S001@
+1 SOUR @S002@
+1 SOUR @S003@
+0 @I008@ INDI
+1 NAME ? /Pogliano/
+2 SURN Pogliano
+1 SEX M
+1 BIRT
+2 PLAC Lombardía, Italia (hipótesis por apellido)
+1 FAMS @F004@
+1 FAMC @F008@
+1 NOTE Generacion: III — Bisabuelo (línea Pogliano) | Origen: Lombardía, Italia | Nivel GPS: possible
+1 SOUR @S001@
+0 @I009@ INDI
+1 NAME ? /Daniele/
+2 SURN Daniele
+1 SEX F
+1 BIRT
+2 PLAC Sur de Italia (hipótesis por apellido)
+1 FAMS @F004@
+1 NOTE Generacion: III — Bisabuela (línea Daniele) | Origen: Sur de Italia | Nivel GPS: possible
+1 SOUR @S001@
+0 @I010@ INDI
+1 NAME José Deolindo /Villarruel/
+2 GIVN José Deolindo
+2 SURN Villarruel
+1 SEX M
+1 BIRT
+2 PLAC Argentina (raíz Castilla y León)
+1 FAMS @F005@
+1 NOTE Generacion: III — Bisabuelo (línea Villarruel) | Origen: Castilla y León / Argentina colonial | Nivel GPS: probable
+1 SOUR @S001@
+1 SOUR @S002@
+0 @I011@ INDI
+1 NAME Juana /Geremia/
+2 GIVN Juana
+2 SURN Geremia
+1 SEX F
+1 BIRT
+2 PLAC Véneto, Italia o Córdoba, Argentina (a verificar)
+1 FAMS @F005@
+1 NOTE Generacion: III — Bisabuela (línea Geremia) | Origen: Véneto / Friuli, Italia | Nivel GPS: probable
+1 SOUR @S001@
+1 SOUR @S002@
+0 @I012@ INDI
+1 NAME Juan /Palladino/
+2 GIVN Juan
+2 SURN Palladino
+1 SEX M
+1 BIRT
+2 DATE ABT 1903
+2 PLAC Argentina (confirmado en Inriville, 10 jul 1914, edad 11)
+1 FAMS @F006@
+1 FAMC @F009@
+1 NOTE Generacion: III — Bisabuelo (línea Palladino) | Origen: Argentina / Italia | Nivel GPS: proven | Confirmado en Capilla de Yurriville (Inriville) el 10 jul 1914 con 11 años junto a sus hermanos María (12) y Luís (9), hijos de Antonio Paladino y María Antonia Raimondo (S004).
+1 SOUR @S001@
+1 SOUR @S003@
+1 SOUR @S004@
+0 @I018@ INDI
+1 NAME Inés /Orso/
+2 GIVN Inés
+2 SURN Orso
+1 SEX F
+1 BIRT
+2 DATE ABT 1913
+2 PLAC Saladillo / Cruz Alta, Marcos Juárez, Córdoba (candidata S005)
+1 FAMS @F006@
+1 NOTE Generacion: III — Bisabuela (línea Orso) | Origen: Toscana (Carrara, Italia) → Santa Fe / Córdoba | Nivel GPS: probable | Esposa de Juan Palladino y madre de Osvaldo Leoncio Palladino (S003). En Capilla del Saladillo (10 jul 1914, S005) aparece confirmada Inés, hija de Juan B. Orso (n. 1887) y Teresa Dessotti (n. 1890), nietos de Giorgio Orso × Annunziata Maula de Carrara, Toscana (barco Singapore, 7 ene 1885).
+1 SOUR @S001@
+1 SOUR @S003@
+1 SOUR @S005@
+0 @I014@ INDI
+1 NAME Jacinto /Rossi/
+2 GIVN Jacinto
+2 SURN Rossi
+1 SEX M
+1 BIRT
+2 PLAC Italia o Argentina (a verificar)
+1 FAMS @F007@
+1 NOTE Generacion: III — Bisabuelo (línea Rossi) | Origen: Italia (región por confirmar) | Nivel GPS: probable | Casado con María Magdalena Cadó; padre de Judit/Yudith Rossi (S003). Buscar también como Giacinto Rossi.
+1 SOUR @S001@
+1 SOUR @S003@
+0 @I015@ INDI
+1 NAME María Magdalena /Cadó/
+2 GIVN María Magdalena
+2 SURN Cadó
+1 SEX F
+1 BIRT
+2 PLAC Piamonte / Bretaña o Argentina (a verificar)
+1 FAMS @F007@
+1 NOTE Generacion: III — Bisabuela (línea Cadó) | Origen: Piamonte / Bretaña | Nivel GPS: probable | En S003 figura con tilde: 'María Magdalena Cadó'. Apellido muy poco frecuente: excelente ancla para búsquedas en CEMLA y FamilySearch (variantes Cadó, Cado, Cadeo, Cadot).
+1 SOUR @S001@
+1 SOUR @S003@
+0 @I016@ INDI
+1 NAME ? /Cena/
+2 SURN Cena
+1 BIRT
+2 PLAC Piamonte (Chivasso, Torino — epicentro)
+1 FAMS @F008@
+1 NOTE Generacion: IV — Tatarabuelo/a (línea Cena) | Origen: Piamonte, Italia | Nivel GPS: possible
+1 SOUR @S001@
+0 @I017@ INDI
+1 NAME Antonio /Palladino/
+2 GIVN Antonio
+2 SURN Palladino
+1 SEX M
+1 BIRT
+2 PLAC Italia → Inriville / Cruz Alta, Córdoba (doc. 1914–1925)
+1 FAMS @F009@
+1 NOTE Generacion: IV — Tatarabuelo (línea Palladino) | Origen: Italia → Inriville, Córdoba | Nivel GPS: proven | Documentado en Capilla de Yurriville (Inriville, 10 jul 1914, S004) y en escrituras notariales de Cruz Alta / Corral de Bustos / Marcos Juárez (1917–1925, incluyendo compra a Araya de Arenada en 1925).
+1 SOUR @S001@
+1 SOUR @S003@
+1 SOUR @S004@
+0 @I013@ INDI
+1 NAME María Antonia /Raimondo/
+2 GIVN María Antonia
+2 SURN Raimondo
+1 SEX F
+1 BIRT
+2 DATE 11 JUL 1882
+2 PLAC Campobasso, Molise, Italia
+1 FAMS @F009@
+1 FAMC @F010@
+1 NOTE Generacion: IV — Tatarabuela (línea Raimondo) | Origen: Campobasso, Molise, Italia → Inriville, Córdoba | Nivel GPS: proven | Nacida como Mariantonia Raimondo el 11 jul 1882 en Campobasso, Molise (S006), hija de Domenico Raimondo y Maria Di Biase; hermana de Luigi Raimondo (1889–, padrino en Inriville 1914). Documentada en Inriville el 10 jul 1914 (S004).
+1 SOUR @S001@
+1 SOUR @S003@
+1 SOUR @S004@
+1 SOUR @S006@
+0 @I019@ INDI
+1 NAME Domenico /Raimondo/
+2 GIVN Domenico
+2 SURN Raimondo
+1 SEX M
+1 BIRT
+2 PLAC Campobasso, Molise, Italia
+1 FAMS @F010@
+1 NOTE Generacion: V — Trastatarabuelo (línea Raimondo) | Origen: Campobasso, Molise, Italia → Inriville, Córdoba | Nivel GPS: proven | Padre de Mariantonia Raimondo (1882) y Luigi Raimondo (1889) en Campobasso (S006); padrino de sus nietos Paladino en Inriville (10 jul 1914, S004). FamilySearch Tree: GL3F-55F.
+1 SOUR @S004@
+1 SOUR @S006@
+0 @I020@ INDI
+1 NAME Maria /Di Biase/
+2 GIVN Maria
+2 SURN Di Biase
+1 SEX F
+1 BIRT
+2 PLAC Campobasso, Molise, Italia
+1 FAMS @F010@
+1 NOTE Generacion: V — Trastatarabuela (línea Di Biase) | Origen: Campobasso, Molise, Italia → Inriville, Córdoba | Nivel GPS: proven | Madre de Mariantonia Raimondo (1882) y Luigi Raimondo (1889) en Campobasso (S006); madrina en Inriville (10 jul 1914, S004); hermana de Juana Di Biase (madre de Josefa Di Stefano). FamilySearch Tree: GL3F-JFZ.
+1 SOUR @S004@
+1 SOUR @S006@
+0 @F001@ FAM
+1 HUSB @I002@
+1 WIFE @I003@
+1 CHIL @I001@
+1 SOUR @S001@
+1 SOUR @S002@
+0 @F002@ FAM
+1 HUSB @I004@
+1 WIFE @I005@
+1 CHIL @I002@
+1 SOUR @S001@
+1 SOUR @S002@
+0 @F003@ FAM
+1 HUSB @I006@
+1 WIFE @I007@
+1 CHIL @I003@
+1 SOUR @S001@
+1 SOUR @S002@
+1 SOUR @S003@
+0 @F004@ FAM
+1 HUSB @I008@
+1 WIFE @I009@
+1 CHIL @I005@
+1 SOUR @S001@
+0 @F005@ FAM
+1 HUSB @I010@
+1 WIFE @I011@
+1 CHIL @I004@
+1 SOUR @S001@
+1 SOUR @S002@
+0 @F006@ FAM
+1 HUSB @I012@
+1 WIFE @I018@
+1 CHIL @I006@
+1 SOUR @S001@
+1 SOUR @S003@
+0 @F007@ FAM
+1 HUSB @I014@
+1 WIFE @I015@
+1 CHIL @I007@
+1 SOUR @S001@
+1 SOUR @S003@
+0 @F008@ FAM
+1 HUSB @I016@
+1 CHIL @I008@
+1 SOUR @S001@
+0 @F009@ FAM
+1 HUSB @I017@
+1 WIFE @I013@
+1 CHIL @I012@
+1 SOUR @S001@
+1 SOUR @S003@
+1 SOUR @S004@
+0 @F010@ FAM
+1 HUSB @I019@
+1 WIFE @I020@
+1 CHIL @I013@
+1 SOUR @S004@
+1 SOUR @S006@
+0 @S001@ SOUR
+1 TITL Mapa Ancestral Villarruel Palladino (investigación inicial por apellidos)
+1 REPO Archivo personal — mapa-ancestral-villarruel-palladino.html
+1 TEXT Santiago Villarruel Palladino, 'Mapa Ancestral - Villarruel Palladino' (HTML interactivo, 9 abril 2026), archivo personal; compilación de memoria familiar y análisis onomástico de 10 apellidos.
+0 @S002@ SOUR
+1 TITL Testimonio familiar directo de Santiago Villarruel Palladino (Gen I–III)
+1 REPO Sesión de carga directa en Bot Genealógico Villarruel Palladino
+1 TEXT Santiago Villarruel Palladino, comunicación directa (18 diciembre 2026), archivo familiar digital; aporta nombres completos, años aproximados y localidad base (Inriville, Córdoba) de padres, abuelos y bisabuelos Villarruel–Geremia.
+0 @S003@ SOUR
+1 TITL Diagrama familiar manuscrito — Rama materna Palladino / Orso / Rossi / Cadó
+1 REPO Archivo personal — archive/rama-materna-palladino-rossi.jpg
+1 TEXT Esquema genealógico manuscrito de la rama materna de Jaqueline María Alejandra Palladino (entregado el 18 diciembre 2026), archivado en archive/rama-materna-palladino-rossi.jpg; precisa los bisabuelos Juan Palladino × Inés Orso y Jacinto Rossi × María Magdalena Cadó, y los tatarabuelos Antonio Palladino × María Raimondo.
+0 @S004@ SOUR
+1 TITL Confirmaciones 1903–1922, Capilla de Yurriville (Inriville), Parroquia Ntra. Sra. del Rosario, Cruz Alta — 10 jul 1914
+1 REPO FamilySearch — Argentina, Córdoba, registros parroquiales, 1557-1974 (ARK S3HY-65J9-Z4L, Imagen 98, folios 176–177)
+1 TEXT Iglesia Católica, Parroquia Nuestra Señora del Rosario (Cruz Alta, Marcos Juárez, Córdoba), Libro de Confirmaciones 1903–1922, folios 176–177 (Capilla de Yurriville / Inriville, 10 jul 1914), confirmaciones de Juan Paladino (11 años), María Paladino (12 años) y Luís Paladino (9 años), hijos legítimos de Antonio Paladino y María Antonia Reimandi/Remondi/Remondo; imagen digital en FamilySearch (https://www.familysearch.org/ark:/61903/3:1:S3HY-65J9-Z4L).
+0 @S005@ SOUR
+1 TITL Confirmaciones 1903–1922, Capilla del Saladillo (Cruz Alta) — 10 jul 1914 (Inés Orso) + Árbol Orso–Dessotti (Carrara, Toscana)
+1 REPO FamilySearch — ARK S3HY-65J9-ZQL (folio 204, #68) y Matrimonio Cruz Alta 23 sep 1912 (Q2WG-Z7FP)
+1 TEXT Iglesia Católica, Parroquia Nuestra Señora del Rosario (Cruz Alta, Marcos Juárez, Córdoba), Libro de Confirmaciones 1903–1922, folio 204, entrada #68 (Capilla del Saladillo, 10 jul 1914), confirmación de Inés, hija de Juan B. Orso y Teresa Dessolti (Dessotti); imagen digital en FamilySearch (https://www.familysearch.org/ark:/61903/3:1:S3HY-65J9-ZQL).
+0 @S006@ SOUR
+1 TITL Italia, Campobasso, Stato Civile (Archivio di Stato), 1809–1918 — Nacimiento de Mariantonia Raimondo (11 jul 1882)
+1 REPO FamilySearch — Colección 1968528 (ARK KDG2-1T3; hermanos KDG2-N77, KDGL-QBM, KDGL-619)
+1 TEXT Archivio di Stato di Campobasso, Stato Civile, Nati 1882 (Campobasso, Molise, Italia), nacimiento de Mariantonia Raimondo (11 jul 1882), hija de Domenico Raimondo y Maria Di Biase; índice en FamilySearch (https://www.familysearch.org/ark:/61903/1:1:KDG2-1T3?lang=es). Corroborado por padrinazgo conjunto de Domingo Raimondi, María de Biasi y Luís Raimondi (n. 11 feb 1889 Campobasso, KDGL-619) en la confirmación de Inriville (10 jul 1914, S004).
+0 TRLR

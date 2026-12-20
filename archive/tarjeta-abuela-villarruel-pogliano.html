@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rama Villarruel – Pogliano (para validar)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 680px;
+    background: #faf8f4;
+    color: #1c1b18;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    padding: 26px 22px 26px;
+  }
+  .header {
+    text-align: center;
+    padding-bottom: 14px;
+    border-bottom: 1.5px solid #e4ddd0;
+    margin-bottom: 16px;
+  }
+  .kicker {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #2d5a43;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: #1c1b18;
+    line-height: 1.15;
+  }
+  .sub {
+    font-size: 13px;
+    color: #6b665c;
+    margin-top: 4px;
+  }
+
+  .tier-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7d776b;
+    margin: 2px 0 7px;
+  }
+
+  /* 4-column grid for Gen IV and Gen III so every couple is side-by-side */
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .grid-2-couples {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .couple-pair {
+    display: grid;
+    grid-template-columns: 1fr 18px 1fr;
+    align-items: stretch;
+  }
+  .marriage-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 100%;
+  }
+  .marriage-link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 2px;
+    background: #8c8577;
+  }
+  .marriage-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2d5a43;
+    position: relative;
+    z-index: 2;
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1.5px solid #c9c1b2;
+    border-radius: 11px;
+    padding: 10px 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 92px;
+  }
+  .card.cand {
+    background: #fdfaf2;
+    border: 1.5px dashed #2d5a43;
+    min-height: 94px;
+  }
+  .card.ghost {
+    background: transparent;
+    border: 1.5px dashed #ded7c9;
+    color: #9b9589;
+    min-height: 94px;
+  }
+  .card.root {
+    background: #eaf1ed;
+    border: 2px solid #2d5a43;
+    min-height: 76px;
+    padding: 12px 18px;
+  }
+
+  .card .name {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #1c1b18;
+    line-height: 1.22;
+  }
+  .card.lg .name { font-size: 16.5px; }
+  .card .date {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #2d5a43;
+    margin-top: 3px;
+  }
+  .card.lg .date { font-size: 13px; }
+  .card .place {
+    font-size: 10.5px;
+    color: #5f5a50;
+    margin-top: 2px;
+    line-height: 1.28;
+  }
+  .card.lg .place { font-size: 12px; }
+  .card.ghost .place { color: #9b9589; font-style: italic; }
+
+  .connector-svg {
+    display: block;
+    width: 100%;
+    height: 28px;
+    overflow: visible;
+  }
+
+  .abuelos-row {
+    display: grid;
+    grid-template-columns: 1fr 44px 1fr;
+    align-items: center;
+    padding: 0 36px;
+  }
+  .single-row {
+    display: flex;
+    justify-content: center;
+  }
+  .single-row .card {
+    width: 310px;
+  }
+
+  .questions {
+    margin-top: 18px;
+    background: #ffffff;
+    border: 1.5px solid #2d5a43;
+    border-radius: 12px;
+    padding: 13px 16px;
+  }
+  .questions h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15.5px;
+    color: #2d5a43;
+    margin-bottom: 6px;
+  }
+  .questions ol {
+    padding-left: 18px;
+    font-size: 12.8px;
+    color: #2a2824;
+    line-height: 1.48;
+  }
+  .questions li { margin-bottom: 4px; }
+
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: #6b665c;
+  }
+  .sw {
+    display: inline-block;
+    width: 15px;
+    height: 9px;
+    border-radius: 2px;
+    vertical-align: middle;
+    margin-right: 4px;
+  }
+  .sw-solid { background: #fff; border: 1.5px solid #8c8577; }
+  .sw-dash { background: #fdfaf2; border: 1.5px dashed #2d5a43; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">Árbol Familiar · Para validar</div>
+    <h1>Rama Villarruel – Pogliano</h1>
+    <div class="sub">Inriville, Córdoba · Matrimonios lado a lado para confirmar en familia</div>
+  </div>
+
+  <!-- GEN IV — TATARABUELOS -->
+  <div class="tier-label">Tatarabuelos (hallazgos en actas a confirmar)</div>
+  <div class="grid-4">
+    <div class="card cand">
+      <div class="name">Cipriano Villarruel<br/>× Irenea Ferreyra</div>
+      <div class="date">1866 / 1867 · m. 1885</div>
+      <div class="place">San Lorenzo / Carcarañá, SF</div>
+    </div>
+    <div class="card cand">
+      <div class="name">Rafael Geremía<br/>× Ángela Mariano</div>
+      <div class="date">Hijos: Juana, Filomena, Rafael</div>
+      <div class="place">Monte Maíz / Casilda</div>
+    </div>
+    <div class="card cand">
+      <div class="name">Ángel Pogliano<br/>× Anna Maria Cena</div>
+      <div class="date">1864 / 1867 · m. 1889</div>
+      <div class="place">Chivasso, Italia → Cruz Alta</div>
+    </div>
+    <div class="card ghost">
+      <div class="place">Padres de Daniele<br/>(a confirmar con la abuela)</div>
+    </div>
+  </div>
+
+  <!-- CONECTORES GEN IV -> GEN III -->
+  <svg class="connector-svg" viewBox="0 0 636 28">
+    <line x1="74" y1="0" x2="74" y2="28" stroke="#2d5a43" stroke-width="1.8" stroke-dasharray="4 3" />
+    <line x1="236" y1="0" x2="236" y2="28" stroke="#2d5a43" stroke-width="1.8" stroke-dasharray="4 3" />
+    <line x1="400" y1="0" x2="400" y2="28" stroke="#2d5a43" stroke-width="1.8" stroke-dasharray="4 3" />
+  </svg>
+
+  <!-- GEN III — BISABUELOS (MATRIMONIOS AL LADO!) -->
+  <div class="tier-label">Bisabuelos</div>
+  <div class="grid-2-couples">
+    <div class="couple-pair">
+      <div class="card">
+        <div class="name">José Deolindo<br/>Villarruel</div>
+        <div class="date">¿n. 22 mar 1894?</div>
+        <div class="place">Froilán Palacios / Serodino, SF</div>
+      </div>
+      <div class="marriage-link"><span class="marriage-dot"></span></div>
+      <div class="card">
+        <div class="name">Juana<br/>Geremia</div>
+        <div class="date">¿n. 24 jun 1904?</div>
+        <div class="place">Monte Maíz / Bell Ville, Cba.</div>
+      </div>
+    </div>
+
+    <div class="couple-pair">
+      <div class="card">
+        <div class="name">¿Nombre?<br/>Pogliano</div>
+        <div class="date">¿Alessio / Antonio / José?</div>
+        <div class="place">Hna: Teresa (m. 1912 Cruz Alta)</div>
+      </div>
+      <div class="marriage-link"><span class="marriage-dot"></span></div>
+      <div class="card">
+        <div class="name">¿Nombre?<br/>Daniele</div>
+        <div class="date">Esposa de Pogliano</div>
+        <div class="place">Marcos Juárez / Sur Italia</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONECTORES GEN III -> GEN II (bajan desde cada punto de matrimonio) -->
+  <svg class="connector-svg" viewBox="0 0 636 28">
+    <line x1="154" y1="0" x2="154" y2="28" stroke="#8c8577" stroke-width="2" />
+    <line x1="482" y1="0" x2="482" y2="28" stroke="#8c8577" stroke-width="2" />
+  </svg>
+
+  <!-- GEN II — ABUELOS (MATRIMONIO AL LADO!) -->
+  <div class="tier-label">Abuelos</div>
+  <div class="abuelos-row">
+    <div class="card lg">
+      <div class="name">Deolindo Eldo Villarruel</div>
+      <div class="date">c. 1938</div>
+      <div class="place">Inriville / Córdoba</div>
+    </div>
+    <div class="marriage-link"><span class="marriage-dot"></span></div>
+    <div class="card lg">
+      <div class="name">Olga Pogliano</div>
+      <div class="date">c. 1941</div>
+      <div class="place">Inriville / Córdoba</div>
+    </div>
+  </div>
+
+  <!-- CONECTOR GEN II -> GEN I -->
+  <svg class="connector-svg" viewBox="0 0 636 28">
+    <line x1="318" y1="0" x2="318" y2="28" stroke="#8c8577" stroke-width="2" />
+  </svg>
+
+  <!-- GEN I — PADRE -->
+  <div class="single-row">
+    <div class="card lg root">
+      <div class="name">José Luis Villarruel</div>
+      <div class="date">1963 · Inriville, Córdoba</div>
+    </div>
+  </div>
+
+  <!-- PREGUNTAS PARA LA ABUELA -->
+  <div class="questions">
+    <h2>Para confirmar con la abuela Olga:</h2>
+    <ol>
+      <li><strong>¿Cómo se llamaban tus papás</strong> (Pogliano y Daniele) y de qué pueblo venían?</li>
+      <li><strong>¿Te suenan Ángel Pogliano y Ana Cena</strong> (de Chivasso, Italia → Cruz Alta) o alguna tía <strong>Teresa Pogliano</strong>?</li>
+      <li>Del lado de <strong>Deolindo</strong>: ¿te suenan <strong>Cipriano Villarruel / Irenea Ferreyra</strong> o <strong>Rafael Geremía / Ángela Mariano</strong>?</li>
+    </ol>
+  </div>
+
+  <div class="legend">
+    <span><i class="sw sw-solid"></i> Dato familiar</span>
+    <span><i class="sw sw-dash"></i> Hallazgo en actas (a confirmar)</span>
+    <span><span class="marriage-dot" style="display:inline-block; vertical-align:middle; margin-right:4px;"></span> Matrimonio</span>
+  </div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "notes": "Registro de fotografías y documentos familiares con soporte de etiquetado facial validado por el árbol genealógico (alive-check).",
+  "photos": [
+    {
+      "id": "PH001",
+      "kind": "document",
+      "title": "Esquema manuscrito — Rama materna",
+      "caption": "Árbol manuscrito que precisa los bisabuelos Juan Palladino × Inés Orso y Jacinto Rossi × María Magdalena Cadó, y los tatarabuelos Antonio Palladino × María Raimondo.",
+      "estimated_date": "2026",
+      "place": "Córdoba, Argentina",
+      "source_file": "archive/rama-materna-palladino-rossi.jpg",
+      "public_path": "media/rama-materna-palladino-rossi.jpg",
+      "faces": []
+    }
+  ]
+}

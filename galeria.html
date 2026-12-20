@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" data-text-size="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galería y documentos — Archivo Familiar Villarruel Palladino</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="speculationrules">
+    {
+      "prerender": [{ "where": { "href_matches": "./*.html" }, "eagerness": "moderate" }]
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">❦</span>
+        <span>Archivo Villarruel Palladino</span>
+      </a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="index.html" class="nav-link">Inicio</a><a href="personas.html" class="nav-link">Personas</a><a href="arbol.html" class="nav-link">Árbol familiar</a><a href="galeria.html" class="nav-link is-active">Galería</a><a href="linea-de-tiempo.html" class="nav-link">Línea de tiempo</a>
+      </nav>
+      <div class="header-tools">
+        <button type="button" id="text-size-btn" class="tool-btn" aria-label="Cambiar tamaño de letra" title="Cambiar tamaño de letra">Aa</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    
+<section class="page-intro">
+  <h1>Galería y documentos</h1>
+  <p class="muted">Fotografías restauradas localmente (sin IA generativa) y documentos originales de la familia.</p>
+</section>
+
+<section class="gallery-grid">
+  
+    <figure class="gallery-item" data-full="media/rama-materna-palladino-rossi.jpg" data-caption="Esquema manuscrito — Rama materna — Árbol manuscrito que precisa los bisabuelos Juan Palladino × Inés Orso y Jacinto Rossi × María Magdalena Cadó, y los tatarabuelos Antonio Palladino × María Raimondo.">
+      <img src="media/rama-materna-palladino-rossi.jpg" alt="Esquema manuscrito — Rama materna" loading="lazy" />
+      <figcaption>
+        <strong>Esquema manuscrito — Rama materna</strong>
+        <span>2026 · Córdoba, Argentina</span>
+        <p>Árbol manuscrito que precisa los bisabuelos Juan Palladino × Inés Orso y Jacinto Rossi × María Magdalena Cadó, y los tatarabuelos Antonio Palladino × María Raimondo.</p>
+      </figcaption>
+    </figure>
+</section>
+
+<div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog">
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Cerrar">×</button>
+  <img id="lightbox-img" src="" alt="" />
+  <p id="lightbox-caption"></p>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Archivo familiar privado · Inriville, Córdoba · 20 personas registradas</span>
+      <span class="footer-links">
+        <a href="family.ged" download>Descargar GEDCOM (.ged)</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

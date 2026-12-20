@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rama Palladino – Orso – Rossi – Cadó (para validar)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 680px;
+    background: #faf8f4;
+    color: #1c1b18;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    padding: 26px 22px 26px;
+  }
+  .header {
+    text-align: center;
+    padding-bottom: 14px;
+    border-bottom: 1.5px solid #e4ddd0;
+    margin-bottom: 16px;
+  }
+  .kicker {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #2d5a43;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    font-weight: 600;
+    color: #1c1b18;
+    line-height: 1.15;
+  }
+  .sub {
+    font-size: 13px;
+    color: #6b665c;
+    margin-top: 4px;
+  }
+  .tier-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7d776b;
+    margin: 2px 0 7px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    align-items: stretch;
+  }
+  .grid-2-couples {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .couple-pair {
+    display: grid;
+    grid-template-columns: 1fr 18px 1fr;
+    align-items: stretch;
+  }
+  .marriage-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 100%;
+  }
+  .marriage-link::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 50%;
+    height: 2px;
+    background: #8c8577;
+  }
+  .marriage-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #2d5a43;
+    position: relative;
+    z-index: 2;
+  }
+  .card {
+    background: #ffffff;
+    border: 1.5px solid #c9c1b2;
+    border-radius: 11px;
+    padding: 10px 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 92px;
+  }
+  .card.cand {
+    background: #fdfaf2;
+    border: 1.5px dashed #2d5a43;
+    min-height: 98px;
+  }
+  .card.confirmed {
+    background: #f3f8f5;
+    border: 1.5px solid #2d5a43;
+    min-height: 98px;
+  }
+  .card.ghost {
+    background: transparent;
+    border: 1.5px dashed #ded7c9;
+    color: #9b9589;
+    min-height: 98px;
+  }
+  .card.root {
+    background: #eaf1ed;
+    border: 2px solid #2d5a43;
+    min-height: 74px;
+    padding: 12px 18px;
+  }
+  .card .name {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1c1b18;
+    line-height: 1.22;
+  }
+  .card.lg .name { font-size: 16.5px; }
+  .card .date {
+    font-size: 11.2px;
+    font-weight: 600;
+    color: #2d5a43;
+    margin-top: 3px;
+  }
+  .card.lg .date { font-size: 13px; }
+  .card .place {
+    font-size: 10.5px;
+    color: #5f5a50;
+    margin-top: 2px;
+    line-height: 1.28;
+  }
+  .card.lg .place { font-size: 12px; }
+  .card.ghost .place { color: #9b9589; font-style: italic; }
+
+  .connector-svg {
+    display: block;
+    width: 100%;
+    height: 26px;
+    overflow: visible;
+  }
+  .abuelos-row {
+    display: grid;
+    grid-template-columns: 1fr 44px 1fr;
+    align-items: center;
+    padding: 0 36px;
+  }
+  .single-row { display: flex; justify-content: center; }
+  .single-row .card { width: 350px; }
+
+  .questions {
+    margin-top: 16px;
+    background: #ffffff;
+    border: 1.5px solid #2d5a43;
+    border-radius: 12px;
+    padding: 13px 16px;
+  }
+  .questions h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15.5px;
+    color: #2d5a43;
+    margin-bottom: 6px;
+  }
+  .questions ol {
+    padding-left: 18px;
+    font-size: 12.6px;
+    color: #2a2824;
+    line-height: 1.46;
+  }
+  .questions li { margin-bottom: 4px; }
+
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 11px;
+    font-size: 11.2px;
+    color: #6b665c;
+  }
+  .sw {
+    display: inline-block;
+    width: 15px; height: 9px;
+    border-radius: 2px;
+    vertical-align: middle;
+    margin-right: 4px;
+  }
+  .sw-conf { background: #f3f8f5; border: 1.5px solid #2d5a43; }
+  .sw-solid { background: #fff; border: 1.5px solid #8c8577; }
+  .sw-dash { background: #fdfaf2; border: 1.5px dashed #2d5a43; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">Árbol Familiar · Rama Materna</div>
+    <h1>Palladino – Orso – Rossi – Cadó</h1>
+    <div class="sub">Inriville, Córdoba · Hallazgos en actas de 1914, Campobasso (Molise) y Carrara (Toscana)</div>
+  </div>
+
+  <!-- GEN IV — TATARABUELOS -->
+  <div class="tier-label">Tatarabuelos (actas confirmadas en Inriville / Campobasso y pistas de Carrara)</div>
+  <div class="grid-4">
+    <div class="card confirmed">
+      <div class="name">Antonio Palladino<br/>× M. Antonia Raimondo</div>
+      <div class="date">Conf. Inriville 1914 · n. 1882</div>
+      <div class="place">Campobasso, Molise → Inriville<br/>(Padres: Domenico × Maria Di Biase)</div>
+    </div>
+    <div class="card cand">
+      <div class="name">Juan B. Orso<br/>× Teresa Dessotti</div>
+      <div class="date">1887 / 1890 · m. 1912 Cruz Alta</div>
+      <div class="place">Abuelos: Giorgio Orso × Annunziata Maula (Carrara, barco Singapore 1885)</div>
+    </div>
+    <div class="card ghost">
+      <div class="place">Padres de Jacinto Rossi<br/>(a confirmar en familia)</div>
+    </div>
+    <div class="card ghost">
+      <div class="place">Padres de M. Magdalena Cadó<br/>(¿César Cadó / Villa María?)</div>
+    </div>
+  </div>
+
+  <!-- CONECTORES GEN IV -> GEN III -->
+  <svg class="connector-svg" viewBox="0 0 636 26">
+    <line x1="74" y1="0" x2="74" y2="26" stroke="#2d5a43" stroke-width="2" />
+    <line x1="236" y1="0" x2="236" y2="26" stroke="#2d5a43" stroke-width="1.8" stroke-dasharray="4 3" />
+  </svg>
+
+  <!-- GEN III — BISABUELOS (MATRIMONIOS AL LADO!) -->
+  <div class="tier-label">Bisabuelos</div>
+  <div class="grid-2-couples">
+    <div class="couple-pair">
+      <div class="card confirmed">
+        <div class="name">Juan<br/>Palladino</div>
+        <div class="date">c. 1903 · Conf. 1914</div>
+        <div class="place">Inriville (Hnos: María y Luís)</div>
+      </div>
+      <div class="marriage-link"><span class="marriage-dot"></span></div>
+      <div class="card">
+        <div class="name">Inés<br/>Orso</div>
+        <div class="date">¿c. 1913? · Conf. 1914*</div>
+        <div class="place">Saladillo / Cruz Alta, Cba.</div>
+      </div>
+    </div>
+
+    <div class="couple-pair">
+      <div class="card">
+        <div class="name">Jacinto<br/>Rossi</div>
+        <div class="date">s. XIX–XX</div>
+        <div class="place">Argentina / Italia</div>
+      </div>
+      <div class="marriage-link"><span class="marriage-dot"></span></div>
+      <div class="card">
+        <div class="name">María Magdalena<br/>Cadó</div>
+        <div class="date">s. XIX–XX</div>
+        <div class="place">Córdoba / Piamonte–Bretaña</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONECTORES GEN III -> GEN II -->
+  <svg class="connector-svg" viewBox="0 0 636 26">
+    <line x1="154" y1="0" x2="154" y2="26" stroke="#8c8577" stroke-width="2" />
+    <line x1="482" y1="0" x2="482" y2="26" stroke="#8c8577" stroke-width="2" />
+  </svg>
+
+  <!-- GEN II — ABUELOS -->
+  <div class="tier-label">Abuelos</div>
+  <div class="abuelos-row">
+    <div class="card lg">
+      <div class="name">Osvaldo Leoncio Palladino</div>
+      <div class="date">c. 1933</div>
+      <div class="place">Inriville / Córdoba</div>
+    </div>
+    <div class="marriage-link"><span class="marriage-dot"></span></div>
+    <div class="card lg">
+      <div class="name">Yudith (Judit) Rossi</div>
+      <div class="date">c. 1935</div>
+      <div class="place">Inriville / Córdoba</div>
+    </div>
+  </div>
+
+  <!-- CONECTOR GEN II -> GEN I -->
+  <svg class="connector-svg" viewBox="0 0 636 26">
+    <line x1="318" y1="0" x2="318" y2="26" stroke="#8c8577" stroke-width="2" />
+  </svg>
+
+  <!-- GEN I — MADRE -->
+  <div class="single-row">
+    <div class="card lg root">
+      <div class="name">Jaqueline María Alejandra Palladino</div>
+      <div class="date">1963 · Inriville, Córdoba</div>
+    </div>
+  </div>
+
+  <!-- PREGUNTAS PARA VALIDAR EN FAMILIA -->
+  <div class="questions">
+    <h2>Para confirmar en la familia materna:</h2>
+    <ol>
+      <li>De <strong>Inés Orso</strong>: ¿sus papás eran <strong>Juan Bautista Orso y Teresa Dessotti</strong> (de Saladillo / Cruz Alta)?</li>
+      <li>De <strong>Antonio Palladino</strong>: ¿también venía de <strong>Campobasso (Molise)</strong> como María Antonia Raimondo?</li>
+      <li>De <strong>Jacinto Rossi y María Magdalena Cadó</strong>: ¿dónde vivían y qué hermanos tenían (ej. algún <strong>César Cadó</strong> en Córdoba / Villa María)?</li>
+    </ol>
+  </div>
+
+  <div class="legend">
+    <span><i class="sw sw-conf"></i> Acta confirmada</span>
+    <span><i class="sw sw-solid"></i> Dato familiar</span>
+    <span><i class="sw sw-dash"></i> Hallazgo a confirmar</span>
+  </div>
+</body>
+</html>

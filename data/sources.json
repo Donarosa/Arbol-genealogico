@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "sources": [
+    {
+      "id": "S001",
+      "title": "Mapa Ancestral Villarruel Palladino (investigación inicial por apellidos)",
+      "type": "authored",
+      "information_type": "secondary",
+      "date_created": "2026-04-09",
+      "repository": "Archivo personal — mapa-ancestral-villarruel-palladino.html",
+      "citation_full": "Santiago Villarruel Palladino, 'Mapa Ancestral - Villarruel Palladino' (HTML interactivo, 9 abril 2026), archivo personal; compilación de memoria familiar y análisis onomástico de 10 apellidos.",
+      "reliability_notes": "Excelente estructura base de 4 generaciones y análisis etimológico/regional; las regiones italianas/españolas de Gen III-IV son hipótesis onomásticas pendientes de confirmación con actas primarias (CEMLA, Antenati, Registro Civil)."
+    },
+    {
+      "id": "S002",
+      "title": "Testimonio familiar directo de Santiago Villarruel Palladino (Gen I–III)",
+      "type": "original",
+      "information_type": "secondary",
+      "date_created": "2026-12-18",
+      "repository": "Sesión de carga directa en Bot Genealógico Villarruel Palladino",
+      "citation_full": "Santiago Villarruel Palladino, comunicación directa (18 diciembre 2026), archivo familiar digital; aporta nombres completos, años aproximados y localidad base (Inriville, Córdoba) de padres, abuelos y bisabuelos Villarruel–Geremia.",
+      "reliability_notes": "Alta fiabilidad para nombres de padres (información primaria/directa) y buena aproximación para abuelos y bisabuelos; pendiente corroborar fechas exactas, localidades de nacimiento y grafías con actas del Registro Civil de Inriville/Córdoba."
+    },
+    {
+      "id": "S003",
+      "title": "Diagrama familiar manuscrito — Rama materna Palladino / Orso / Rossi / Cadó",
+      "type": "original",
+      "information_type": "secondary",
+      "date_created": "2026-12-18",
+      "repository": "Archivo personal — archive/rama-materna-palladino-rossi.jpg",
+      "citation_full": "Esquema genealógico manuscrito de la rama materna de Jaqueline María Alejandra Palladino (entregado el 18 diciembre 2026), archivado en archive/rama-materna-palladino-rossi.jpg; precisa los bisabuelos Juan Palladino × Inés Orso y Jacinto Rossi × María Magdalena Cadó, y los tatarabuelos Antonio Palladino × María Raimondo.",
+      "reliability_notes": "Resuelve la ambigüedad del mapa base respecto al apellido Orso (Inés Orso era la esposa de Juan Palladino) y ubica correctamente a Antonio Palladino y María Raimondo en Gen IV (tatarabuelos). Pendiente corroborar fechas y localidades con actas."
+    },
+    {
+      "id": "S004",
+      "title": "Confirmaciones 1903–1922, Capilla de Yurriville (Inriville), Parroquia Ntra. Sra. del Rosario, Cruz Alta — 10 jul 1914",
+      "type": "original",
+      "information_type": "primary",
+      "date_created": "1914-07-10",
+      "repository": "FamilySearch — Argentina, Córdoba, registros parroquiales, 1557-1974 (ARK S3HY-65J9-Z4L, Imagen 98, folios 176–177)",
+      "citation_full": "Iglesia Católica, Parroquia Nuestra Señora del Rosario (Cruz Alta, Marcos Juárez, Córdoba), Libro de Confirmaciones 1903–1922, folios 176–177 (Capilla de Yurriville / Inriville, 10 jul 1914), confirmaciones de Juan Paladino (11 años), María Paladino (12 años) y Luís Paladino (9 años), hijos legítimos de Antonio Paladino y María Antonia Reimandi/Remondi/Remondo; imagen digital en FamilySearch (https://www.familysearch.org/ark:/61903/3:1:S3HY-65J9-Z4L).",
+      "reliability_notes": "Fuente primaria original no indexada hallada vía Full-Text Search. Confirma presencia en Inriville en 1914, segundo nombre de María Antonia Raimondo y nacimiento de Juan Palladino c. 1903."
+    },
+    {
+      "id": "S005",
+      "title": "Confirmaciones 1903–1922, Capilla del Saladillo (Cruz Alta) — 10 jul 1914 (Inés Orso) + Árbol Orso–Dessotti (Carrara, Toscana)",
+      "type": "original",
+      "information_type": "primary",
+      "date_created": "1914-07-10",
+      "repository": "FamilySearch — ARK S3HY-65J9-ZQL (folio 204, #68) y Matrimonio Cruz Alta 23 sep 1912 (Q2WG-Z7FP)",
+      "citation_full": "Iglesia Católica, Parroquia Nuestra Señora del Rosario (Cruz Alta, Marcos Juárez, Córdoba), Libro de Confirmaciones 1903–1922, folio 204, entrada #68 (Capilla del Saladillo, 10 jul 1914), confirmación de Inés, hija de Juan B. Orso y Teresa Dessolti (Dessotti); imagen digital en FamilySearch (https://www.familysearch.org/ark:/61903/3:1:S3HY-65J9-ZQL).",
+      "reliability_notes": "Fuente primaria original de altísima probabilidad para Inés Orso (n. c. 1913, edad ~20 años al nacer Osvaldo Leoncio Palladino ~1933); pendiente corroboración definitiva con acta de nacimiento de Osvaldo Palladino (~1933) en CiDi Córdoba."
+    },
+    {
+      "id": "S006",
+      "title": "Italia, Campobasso, Stato Civile (Archivio di Stato), 1809–1918 — Nacimiento de Mariantonia Raimondo (11 jul 1882)",
+      "type": "original",
+      "information_type": "primary",
+      "date_created": "1882-07-11",
+      "repository": "FamilySearch — Colección 1968528 (ARK KDG2-1T3; hermanos KDG2-N77, KDGL-QBM, KDGL-619)",
+      "citation_full": "Archivio di Stato di Campobasso, Stato Civile, Nati 1882 (Campobasso, Molise, Italia), nacimiento de Mariantonia Raimondo (11 jul 1882), hija de Domenico Raimondo y Maria Di Biase; índice en FamilySearch (https://www.familysearch.org/ark:/61903/1:1:KDG2-1T3?lang=es). Corroborado por padrinazgo conjunto de Domingo Raimondi, María de Biasi y Luís Raimondi (n. 11 feb 1889 Campobasso, KDGL-619) en la confirmación de Inriville (10 jul 1914, S004).",
+      "reliability_notes": "Prueba documental primaria que fija el comune exacto de la rama Raimondo en Campobasso, Molise, Italia (corrigiendo la hipótesis inicial por apellido que la situaba en Sicilia)."
+    }
+  ]
+}
