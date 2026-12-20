@@ -83,7 +83,7 @@ function getSpousesAndChildren(personId: string): { spouses: any[]; children: an
   return { spouses, children };
 }
 
-function layout(activeNav: string, title: string, content: string): string {
+function layout(activeNav: string, title: string, content: string, fullScreen = false): string {
   const nav = [
     { id: "inicio", href: "index.html", label: "Inicio" },
     { id: "personas", href: "personas.html", label: "Personas" },
@@ -96,7 +96,7 @@ function layout(activeNav: string, title: string, content: string): string {
 <html lang="es" data-text-size="normal">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=4.0" />
   <title>${esc(title)} — Archivo Familiar Villarruel Palladino</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -108,8 +108,11 @@ function layout(activeNav: string, title: string, content: string): string {
     }
   </script>
 </head>
-<body>
-  <header class="site-header">
+<body${fullScreen ? ' class="is-fullscreen-tree"' : ""}>
+  ${
+    fullScreen
+      ? ""
+      : `<header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="brand">
         <span class="brand-mark" aria-hidden="true">❦</span>
@@ -127,20 +130,25 @@ function layout(activeNav: string, title: string, content: string): string {
         <button type="button" id="text-size-btn" class="tool-btn" aria-label="Cambiar tamaño de letra" title="Cambiar tamaño de letra">Aa</button>
       </div>
     </div>
-  </header>
+  </header>`
+  }
 
-  <main class="page">
+  <main class="${fullScreen ? "tree-fullscreen-main" : "page"}">
     ${content}
   </main>
 
-  <footer class="site-footer">
+  ${
+    fullScreen
+      ? ""
+      : `<footer class="site-footer">
     <div class="footer-inner">
       <span>Archivo familiar privado · Inriville, Córdoba · ${tree.people.length} personas registradas</span>
       <span class="footer-links">
         <a href="family.ged" download>Descargar GEDCOM (.ged)</a>
       </span>
     </div>
-  </footer>
+  </footer>`
+  }
 
   <script src="app.js"></script>
 </body>
@@ -478,6 +486,26 @@ const singleParentEdges: { parentId: string; childId: string; candidate?: boolea
 
 const nodeMap = new Map(pedigreeNodes.map((n) => [n.id, n]));
 
+function branchTheme(id: string): string {
+  if (id === "I001") return "branch-gold";
+  if (/^(G15_|G14_|G13_|G12_|G11_|G10_|G9_|G8_|G7_(FRANCISCO|MAGDALENA|BENITO|LORENZA|MARIANO|TRINIDAD)|G6_(CIPRIANO|HILARIA|MANUEL|MARTINA)|G5_(JOSE|JACINTA|ROSARIO)|G4_(CIPRIANO|IRENEA)|I010|I004|I002)/.test(id)) {
+    return "branch-blue"; // Villarruel / Ludueña / Baigorri
+  }
+  if (/^(G5_(FELIS|FILOMENA)|G4_(RAFAEL|ANGELA)|I011)/.test(id)) {
+    return "branch-teal"; // Geremía
+  }
+  if (/^(G7_(ANT_CENA|MADD_CENA|GIOV_POG|AGNESE_POG)|G6_(MATTIA|MARIA_POG|FRANC_FOR|ROSA_BAIL)|G5_(ANTONIO_POG|VALEURA|ANT_CENA|MARGHERITA)|G4_(ANGEL|ANA)|I008|I009|I005)/.test(id)) {
+    return "branch-green"; // Pogliano / Cena / Daniele
+  }
+  if (/^(I019|I020|I017|I013|I012|I006|I003)/.test(id)) {
+    return "branch-red"; // Palladino / Raimondo / Di Biase
+  }
+  if (/^(G5_(GIORGIO_ORSO|ANNUNZIATA|PIETRO_DEZ|ADRIANNA)|G4_(JUAN_ORSO|TERESA_DES)|I018)/.test(id)) {
+    return "branch-plum"; // Orso / Dessotti
+  }
+  return "branch-amber"; // Rossi / Cadó
+}
+
 const svgLines = pedigreeMarriages
   .map((m) => {
     const L = nodeMap.get(m.leftId)!;
@@ -491,11 +519,12 @@ const svgLines = pedigreeMarriages
     const cx = C.x + NODE_W / 2;
     const cy = C.y;
     const midY = ly + (cy - ly) * 0.55;
-    const cls = m.candidate ? "branch branch-candidate" : "branch";
+    const theme = branchTheme(m.childId);
+    const cls = m.candidate ? `branch branch-candidate ${theme}` : `branch ${theme}`;
     return `
       <g class="edge-group${m.candidate ? " is-candidate" : ""}">
         <line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" class="${cls}" />
-        <circle cx="${midX}" cy="${ly}" r="4" class="marriage-dot${m.candidate ? " is-cand-dot" : ""}" />
+        <circle cx="${midX}" cy="${ly}" r="4.5" class="marriage-dot ${theme}" />
         <path d="M ${midX} ${ly} V ${midY} H ${cx} V ${cy}" class="${cls}" />
       </g>`;
   })
@@ -507,9 +536,9 @@ const svgSingleLines = singleParentEdges
     const C = nodeMap.get(e.childId)!;
     const px = P.x + NODE_W / 2;
     const py = P.y + NODE_H;
-    const cx = C.x + NODE_W / 2;
     const cy = C.y;
-    const cls = e.candidate ? "branch branch-candidate" : "branch";
+    const theme = branchTheme(e.childId);
+    const cls = e.candidate ? `branch branch-candidate ${theme}` : `branch ${theme}`;
     return `<g class="edge-group${e.candidate ? " is-candidate" : ""}"><path d="M ${px} ${py} V ${cy}" class="${cls}" /></g>`;
   })
   .join("");
@@ -517,10 +546,10 @@ const svgSingleLines = singleParentEdges
 const svgNodes = pedigreeNodes
   .map((n) => {
     const isCand = n.status === "candidate";
-    const isRoot = n.id === "I001";
-    const boxCls = isRoot ? "ped-box ped-root" : isCand ? "ped-box ped-candidate" : "ped-box";
+    const theme = branchTheme(n.id);
+    const boxCls = `ped-box ${theme}${isCand ? " ped-candidate" : ""}`;
     return `
-      <g class="ped-node${isCand ? " is-candidate" : ""}" transform="translate(${n.x}, ${n.y})"
+      <g class="ped-node ${theme}${isCand ? " is-candidate" : ""}" transform="translate(${n.x}, ${n.y})"
          tabindex="0" role="button"
          data-name="${esc(n.name)}"
          data-birth="${esc(n.birth)}"
@@ -529,42 +558,31 @@ const svgNodes = pedigreeNodes
          data-note="${esc(n.note ?? "")}"
          data-fs="${esc(n.fsUrl ?? "")}"
          data-pid="${esc(n.id)}">
-        <rect width="${NODE_W}" height="${NODE_H}" rx="10" class="${boxCls}" />
-        <text x="${NODE_W / 2}" y="29" text-anchor="middle" class="ped-name">${esc(n.name)}</text>
-        <text x="${NODE_W / 2}" y="49" text-anchor="middle" class="ped-birth">${esc(n.birth)}</text>
-        <text x="${NODE_W / 2}" y="67" text-anchor="middle" class="ped-place">${esc(n.place)}</text>
+        <rect width="${NODE_W}" height="${NODE_H}" rx="12" class="${boxCls}" />
+        <rect x="0" y="0" width="${NODE_W}" height="6" rx="3" class="ped-cap ${theme}" />
+        <text x="${NODE_W / 2}" y="31" text-anchor="middle" class="ped-name">${esc(n.name)}</text>
+        <text x="${NODE_W / 2}" y="50" text-anchor="middle" class="ped-birth ${theme}">${esc(n.birth)}</text>
+        <text x="${NODE_W / 2}" y="68" text-anchor="middle" class="ped-place">${esc(n.place)}</text>
       </g>`;
   })
   .join("");
 
 const treeHtml = `
-<section class="page-intro">
-  <div class="intro-row">
-    <div>
-      <h1>Árbol genealógico</h1>
-      <p class="muted">Cinco generaciones con nombres, fechas y lugares de nacimiento. Arrastrá para moverte o tocá cualquier persona para ver su detalle y fuente.</p>
+<section class="pedigree-stage is-pure-fullscreen" id="pedigree-stage">
+  <div class="floating-topbar">
+    <a href="index.html" class="float-pill float-back" aria-label="Volver al inicio">← Inicio</a>
+    <div class="float-jumps" role="group" aria-label="Ir a generación">
+      <button type="button" class="float-pill jump-btn is-active" data-jump="root">Yo / Abuelos</button>
+      <button type="button" class="float-pill jump-btn" data-jump="1914">1900s</button>
+      <button type="button" class="float-pill jump-btn" data-jump="1800">1800s</button>
+      <button type="button" class="float-pill jump-btn" data-jump="1500">1500s</button>
     </div>
-    <div class="tree-controls">
-      <label class="toggle-cand">
-        <input type="checkbox" id="toggle-candidates" checked />
-        <span>Mostrar candidatos FamilySearch</span>
-      </label>
-      <div class="zoom-group">
-        <button type="button" id="zoom-out" class="btn-subtle" aria-label="Alejar">−</button>
-        <button type="button" id="zoom-reset" class="btn-subtle">Ajustar</button>
-        <button type="button" id="zoom-in" class="btn-subtle" aria-label="Acercar">+</button>
-      </div>
-      <a href="family.ged" download class="btn-subtle">GEDCOM</a>
-    </div>
+    <label class="float-pill float-toggle" title="Mostrar candidatos FamilySearch">
+      <input type="checkbox" id="toggle-candidates" checked />
+      <span>FS</span>
+    </label>
   </div>
-  <div class="tree-legend">
-    <span><i class="swatch swatch-solid"></i> Confirmado / Memoria familiar</span>
-    <span><i class="swatch swatch-dashed"></i> Candidato hallado en FamilySearch (a confirmar con acta CiDi)</span>
-    <span class="muted">* Fecha/lugar de candidato FamilySearch</span>
-  </div>
-</section>
 
-<section class="pedigree-stage" id="pedigree-stage">
   <div class="pedigree-viewport" id="pedigree-viewport">
     <svg id="pedigree-svg" viewBox="0 0 3920 2690" xmlns="http://www.w3.org/2000/svg" class="pedigree-svg">
       <!-- Etiquetas de generación -->
@@ -588,6 +606,12 @@ const treeHtml = `
       ${svgSingleLines}
       ${svgNodes}
     </svg>
+  </div>
+
+  <div class="floating-zoom">
+    <button type="button" id="zoom-out" class="float-icon" aria-label="Alejar">−</button>
+    <button type="button" id="zoom-reset" class="float-icon" aria-label="Centrar en mí" title="Centrar en Yo">⊙</button>
+    <button type="button" id="zoom-in" class="float-icon" aria-label="Acercar">+</button>
   </div>
 
   <aside class="node-inspector" id="node-inspector" hidden>
@@ -914,102 +938,190 @@ img { max-width: 100%; display: block; }
 .person-note { font-size: 0.85rem; color: var(--muted); margin: 0.25rem 0 0; }
 .person-gap { font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 0.5rem; margin: auto 0 0; }
 
-/* Interactive Pedigree Tree (SVG) */
-.tree-controls { display: flex; gap: 0.65rem; align-items: center; flex-wrap: wrap; }
-.toggle-cand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.86rem;
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 0.48rem 0.85rem;
-  border-radius: 999px;
-  cursor: pointer;
-}
-.zoom-group { display: inline-flex; gap: 0.3rem; }
-.tree-legend {
-  display: flex;
-  gap: 1.25rem;
-  flex-wrap: wrap;
-  margin-top: 1rem;
-  font-size: 0.82rem;
-  color: var(--muted);
-  align-items: center;
-}
-.swatch { display: inline-block; width: 16px; height: 10px; border-radius: 3px; vertical-align: middle; margin-right: 0.35rem; }
-.swatch-solid { background: var(--surface); border: 1.5px solid #8a8375; }
-.swatch-dashed { background: #fdfaf2; border: 1.5px dashed var(--accent); }
-
-.pedigree-stage {
+/* Interactive Full-Screen Colorful Pedigree Tree (SVG) */
+body.is-fullscreen-tree { overflow: hidden; height: 100dvh; }
+.tree-fullscreen-main { width: 100vw; height: 100dvh; overflow: hidden; }
+.pedigree-stage.is-pure-fullscreen {
   position: relative;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  width: 100%;
+  height: 100dvh;
+  background: #f7f4ec;
+  border: 0;
+  border-radius: 0;
   overflow: hidden;
-  min-height: 540px;
 }
 .pedigree-viewport {
   width: 100%;
-  height: 70vh;
-  min-height: 540px;
+  height: 100%;
   overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y pinch-zoom;
   cursor: grab;
   background:
-    radial-gradient(circle at 1px 1px, rgba(28, 27, 24, 0.06) 1px, transparent 0);
+    radial-gradient(circle at 1px 1px, rgba(28, 27, 24, 0.08) 1px, transparent 0);
   background-size: 24px 24px;
 }
 .pedigree-viewport:active { cursor: grabbing; }
 .pedigree-svg {
   display: block;
-  width: 1550px;
+  width: 2400px;
   height: auto;
+  padding: 64px 40px 80px;
   transform-origin: 0 0;
-  transition: width 0.15s ease;
+  transition: width 0.16s ease;
 }
+
+/* Floating mobile-friendly controls */
+.floating-topbar {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  left: 10px;
+  right: 10px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  pointer-events: none;
+}
+.floating-topbar > * { pointer-events: auto; }
+.float-jumps {
+  display: flex;
+  gap: 0.3rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.float-jumps::-webkit-scrollbar { display: none; }
+.float-pill {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid #d9d1c3;
+  color: var(--ink);
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(28, 27, 24, 0.08);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+.float-pill:hover { text-decoration: none; background: #fff; }
+.float-pill.is-active { background: #1c1b18; color: #fff; border-color: #1c1b18; }
+.float-toggle input { accent-color: var(--accent); margin: 0; }
+
+.floating-zoom {
+  position: fixed;
+  right: 12px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.float-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid #d9d1c3;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(28, 27, 24, 0.12);
+}
+
 .gen-axis {
   font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
   letter-spacing: 0.08em;
-  fill: #9a9488;
+  fill: #847d70;
 }
-.branch { stroke: #b8b0a0; stroke-width: 1.8; fill: none; }
-.branch-candidate { stroke: var(--accent); stroke-dasharray: 5 4; stroke-opacity: 0.65; }
-.marriage-dot { fill: #8a8375; }
-.marriage-dot.is-cand-dot { fill: var(--accent); }
 
+/* Colorful branch themes */
+.branch { stroke-width: 2.2; fill: none; }
+.branch-candidate { stroke-dasharray: 6 4; stroke-opacity: 0.8; }
 .ped-node { cursor: pointer; }
-.ped-box { fill: #ffffff; stroke: #cfc8ba; stroke-width: 1.5; transition: stroke 0.15s ease, fill 0.15s ease; }
-.ped-node:hover .ped-box, .ped-node:focus .ped-box { stroke: var(--accent); fill: #f7faf8; outline: none; }
-.ped-root { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
-.ped-candidate { fill: #fdfaf2; stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 5 4; }
-.ped-name { font-family: var(--font-serif); font-size: 14.5px; font-weight: 600; fill: #1c1b18; }
-.ped-birth { font-family: var(--font-sans); font-size: 11.5px; font-weight: 500; fill: #2d5a43; }
-.ped-place { font-family: var(--font-sans); font-size: 10.5px; fill: #6b665c; }
+.ped-box { stroke-width: 1.8; transition: filter 0.15s ease; }
+.ped-node:hover .ped-box, .ped-node:focus .ped-box { filter: drop-shadow(0 6px 14px rgba(28,27,24,0.14)); outline: none; }
+.ped-candidate { stroke-dasharray: 6 4; }
+.ped-name { font-family: var(--font-serif); font-size: 14.5px; font-weight: 700; fill: #1c1b18; }
+.ped-birth { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; }
+.ped-place { font-family: var(--font-sans); font-size: 10.5px; fill: #555046; }
 .hide-candidates .is-candidate { display: none; }
 
+/* Gold (Yo) */
+.ped-box.branch-gold { fill: #fef6e4; stroke: #c48a1e; stroke-width: 2.4; }
+.ped-cap.branch-gold, .marriage-dot.branch-gold { fill: #c48a1e; }
+.branch.branch-gold { stroke: #c48a1e; }
+.ped-birth.branch-gold { fill: #91620c; }
+
+/* Blue (Villarruel / Ludueña / Baigorri) */
+.ped-box.branch-blue { fill: #edf5fd; stroke: #2b6cb0; }
+.ped-cap.branch-blue, .marriage-dot.branch-blue { fill: #2b6cb0; }
+.branch.branch-blue { stroke: #2b6cb0; }
+.ped-birth.branch-blue { fill: #205288; }
+
+/* Teal (Geremía) */
+.ped-box.branch-teal { fill: #e9f7f5; stroke: #1d8075; }
+.ped-cap.branch-teal, .marriage-dot.branch-teal { fill: #1d8075; }
+.branch.branch-teal { stroke: #1d8075; }
+.ped-birth.branch-teal { fill: #156259; }
+
+/* Green (Pogliano / Cena / Daniele) */
+.ped-box.branch-green { fill: #edf7ee; stroke: #2f7d36; }
+.ped-cap.branch-green, .marriage-dot.branch-green { fill: #2f7d36; }
+.branch.branch-green { stroke: #2f7d36; }
+.ped-birth.branch-green { fill: #215d26; }
+
+/* Red / Terracotta (Palladino / Raimondo / Di Biase) */
+.ped-box.branch-red { fill: #fdeeed; stroke: #c03f3a; }
+.ped-cap.branch-red, .marriage-dot.branch-red { fill: #c03f3a; }
+.branch.branch-red { stroke: #c03f3a; }
+.ped-birth.branch-red { fill: #962c28; }
+
+/* Plum (Orso / Dessotti) */
+.ped-box.branch-plum { fill: #f4eefb; stroke: #7446ad; }
+.ped-cap.branch-plum, .marriage-dot.branch-plum { fill: #7446ad; }
+.branch.branch-plum { stroke: #7446ad; }
+.ped-birth.branch-plum { fill: #573187; }
+
+/* Amber (Rossi / Cadó) */
+.ped-box.branch-amber { fill: #fef4e6; stroke: #c97716; }
+.ped-cap.branch-amber, .marriage-dot.branch-amber { fill: #c97716; }
+.branch.branch-amber { stroke: #c97716; }
+.ped-birth.branch-amber { fill: #99580c; }
+
 .node-inspector {
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-  width: min(360px, calc(100% - 2rem));
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.15rem 1.25rem;
-  box-shadow: 0 14px 36px rgba(28, 27, 24, 0.14);
-  z-index: 10;
+  position: fixed;
+  left: 12px;
+  right: 64px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  max-width: 390px;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  border: 1px solid #d9d1c3;
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+  box-shadow: 0 14px 36px rgba(28, 27, 24, 0.18);
+  z-index: 30;
 }
 .node-inspector[hidden] { display: none; }
 .inspector-close {
   position: absolute;
-  top: 0.6rem;
-  right: 0.75rem;
+  top: 0.55rem;
+  right: 0.7rem;
   border: 0;
   background: transparent;
-  font-size: 1.4rem;
+  font-size: 1.45rem;
   color: var(--muted);
   cursor: pointer;
 }
@@ -1020,11 +1132,11 @@ img { max-width: 100%; display: block; }
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent);
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.4rem;
 }
-.node-inspector h2 { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 500; margin: 0 0 0.25rem; }
-.inspector-meta { font-size: 0.88rem; color: var(--accent); margin: 0 0 0.55rem; font-weight: 500; }
-.inspector-note { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.85rem; }
+.node-inspector h2 { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; margin: 0 0 0.2rem; }
+.inspector-meta { font-size: 0.86rem; color: var(--accent); margin: 0 0 0.45rem; font-weight: 500; }
+.inspector-note { font-size: 0.83rem; color: var(--muted); margin: 0 0 0.75rem; }
 .inspector-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
 /* Surnames */
@@ -1199,21 +1311,45 @@ const js = `(() => {
   const insClose = document.getElementById("inspector-close");
 
   if (svg && viewport) {
-    let svgWidth = 1550;
+    const isMobile = window.innerWidth < 768;
+    let svgWidth = isMobile ? 2200 : 2500;
     const applyZoom = () => { svg.style.width = svgWidth + "px"; };
+    applyZoom();
 
-    if (zoomIn) zoomIn.addEventListener("click", () => { svgWidth = Math.min(2800, svgWidth + 280); applyZoom(); });
-    if (zoomOut) zoomOut.addEventListener("click", () => { svgWidth = Math.max(960, svgWidth - 280); applyZoom(); });
-    if (zoomReset) zoomReset.addEventListener("click", () => {
-      svgWidth = Math.max(1000, viewport.clientWidth - 16);
-      applyZoom();
-      viewport.scrollTo({ left: 0, top: 0, behavior: "smooth" });
+    // Enfocar en un punto normalizado del SVG (cx, cy en coordenadas del viewBox 3920x2690)
+    const focusPoint = (vx, vy, smooth = false) => {
+      const scale = svg.clientWidth / 3920;
+      const targetLeft = Math.max(0, vx * scale - viewport.clientWidth / 2);
+      const targetTop = Math.max(0, vy * scale - viewport.clientHeight / 2);
+      viewport.scrollTo({ left: targetLeft, top: targetTop, behavior: smooth ? "smooth" : "auto" });
+    };
+
+    const jumpTargets = {
+      root: [2390, 2360],
+      "1914": [2200, 1980],
+      "1800": [1100, 1520],
+      "1500": [680, 260],
+    };
+
+    // Centrar inicialmente en Yo / Padres / Abuelos (nunca en espacio vacío!)
+    requestAnimationFrame(() => focusPoint(2390, 2360, false));
+
+    document.querySelectorAll(".jump-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".jump-btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        const pt = jumpTargets[btn.dataset.jump];
+        if (pt) focusPoint(pt[0], pt[1], true);
+      });
     });
 
-    // Centrar inicialmente en la zona de padres/abuelos
-    setTimeout(() => {
-      viewport.scrollLeft = Math.max(0, (svg.clientWidth - viewport.clientWidth) / 2);
-    }, 50);
+    if (zoomIn) zoomIn.addEventListener("click", () => { svgWidth = Math.min(4200, svgWidth + 420); applyZoom(); });
+    if (zoomOut) zoomOut.addEventListener("click", () => { svgWidth = Math.max(1200, svgWidth - 420); applyZoom(); });
+    if (zoomReset) zoomReset.addEventListener("click", () => {
+      svgWidth = isMobile ? 2200 : 2500;
+      applyZoom();
+      setTimeout(() => focusPoint(2390, 2360, true), 40);
+    });
 
     // Drag-to-pan
     let dragging = false, startX = 0, startY = 0, sLeft = 0, sTop = 0;
@@ -1284,7 +1420,7 @@ const js = `(() => {
 await Promise.all([
   Bun.write(join(DIST, "index.html"), layout("inicio", "Inicio", homeHtml)),
   Bun.write(join(DIST, "personas.html"), layout("personas", "Personas", peopleHtml)),
-  Bun.write(join(DIST, "arbol.html"), layout("arbol", "Árbol familiar", treeHtml)),
+  Bun.write(join(DIST, "arbol.html"), layout("arbol", "Árbol familiar", treeHtml, true)),
   Bun.write(join(DIST, "galeria.html"), layout("galeria", "Galería y documentos", galleryHtml)),
   Bun.write(join(DIST, "linea-de-tiempo.html"), layout("linea", "Línea de tiempo", timelineHtml)),
   Bun.write(join(DIST, "styles.css"), css),

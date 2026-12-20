@@ -83,21 +83,45 @@
   const insClose = document.getElementById("inspector-close");
 
   if (svg && viewport) {
-    let svgWidth = 1550;
+    const isMobile = window.innerWidth < 768;
+    let svgWidth = isMobile ? 2200 : 2500;
     const applyZoom = () => { svg.style.width = svgWidth + "px"; };
+    applyZoom();
 
-    if (zoomIn) zoomIn.addEventListener("click", () => { svgWidth = Math.min(2800, svgWidth + 280); applyZoom(); });
-    if (zoomOut) zoomOut.addEventListener("click", () => { svgWidth = Math.max(960, svgWidth - 280); applyZoom(); });
-    if (zoomReset) zoomReset.addEventListener("click", () => {
-      svgWidth = Math.max(1000, viewport.clientWidth - 16);
-      applyZoom();
-      viewport.scrollTo({ left: 0, top: 0, behavior: "smooth" });
+    // Enfocar en un punto normalizado del SVG (cx, cy en coordenadas del viewBox 3920x2690)
+    const focusPoint = (vx, vy, smooth = false) => {
+      const scale = svg.clientWidth / 3920;
+      const targetLeft = Math.max(0, vx * scale - viewport.clientWidth / 2);
+      const targetTop = Math.max(0, vy * scale - viewport.clientHeight / 2);
+      viewport.scrollTo({ left: targetLeft, top: targetTop, behavior: smooth ? "smooth" : "auto" });
+    };
+
+    const jumpTargets = {
+      root: [2390, 2360],
+      "1914": [2200, 1980],
+      "1800": [1100, 1520],
+      "1500": [680, 260],
+    };
+
+    // Centrar inicialmente en Yo / Padres / Abuelos (nunca en espacio vacío!)
+    requestAnimationFrame(() => focusPoint(2390, 2360, false));
+
+    document.querySelectorAll(".jump-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".jump-btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        const pt = jumpTargets[btn.dataset.jump];
+        if (pt) focusPoint(pt[0], pt[1], true);
+      });
     });
 
-    // Centrar inicialmente en la zona de padres/abuelos
-    setTimeout(() => {
-      viewport.scrollLeft = Math.max(0, (svg.clientWidth - viewport.clientWidth) / 2);
-    }, 50);
+    if (zoomIn) zoomIn.addEventListener("click", () => { svgWidth = Math.min(4200, svgWidth + 420); applyZoom(); });
+    if (zoomOut) zoomOut.addEventListener("click", () => { svgWidth = Math.max(1200, svgWidth - 420); applyZoom(); });
+    if (zoomReset) zoomReset.addEventListener("click", () => {
+      svgWidth = isMobile ? 2200 : 2500;
+      applyZoom();
+      setTimeout(() => focusPoint(2390, 2360, true), 40);
+    });
 
     // Drag-to-pan
     let dragging = false, startX = 0, startY = 0, sLeft = 0, sTop = 0;
