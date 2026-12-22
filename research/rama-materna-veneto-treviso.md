@@ -40,8 +40,13 @@ Al cruzar el perfil argentino de **Adrianna Scudeler** (`9JBW-JM9`, esposa de **
   - **Domenego Bari** (1700–1780) × **Zaneta Vettorel** (1709–1742).
   - **Domenico Dal Bianco** (1701–1772) × **Orsola** (n. 1697).
   - **Angelo Dall'Armellina** (1689–1759) × **Catterina** (1700–1754).
-- **Gen XI (c. 1665–1675 · Treviso, República de Venecia):**
-  - **Antonio Scudeller** × **Orsola**; **Antonio Baldissin** × **Cecilia Cenedes**; **Franciscus Dal Bianco** × **Lucia De Siè**; **Iohannis Peruzzetto**; **Bartolomeo Pellizzon**; **Giacomo Feltrin**; **Zuane Bari**; **Vincenzo Vettorel**.
+- **Gen XI (1655–1688 · Treviso, República de Venecia):**
+  - **Antonio Scudeller** (1672–1751) × **Orsola** (1680–1740); **Iohannis Peruzzetto** (1655–1709); **Bartolomeo Pellizzon** (1665–1748); **Antonio Baldissin** (n. 1678) × **Cecilia Cenedes** (1683–1730); **Franciscus Dal Bianco** (1665–1741) × **Lucia De Siè** (1671–1741).
+- **Gen XII (c. 1635–1650 · Treviso, República de Venecia — techo actual en FamilySearch):**
+  - **Francesco Scudeller** × **Bernardina** (padres de Antonio Scudeller, `L1J1-TX5`).
+  - **Bortolamio Baldissin** (padre de Antonio Baldissin).
+  - **Joannes Dominicus De Bianco** × **Dominica** (padres de Franciscus Dal Bianco, `L1K4-BP3`).
+  - **Angelus De Siè** × **Margarita** (padres de Lucia De Siè).
 
 ---
 
