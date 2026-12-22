@@ -90,6 +90,7 @@ function layout(activeNav: string, title: string, content: string, fullScreen = 
     { id: "arbol", href: "arbol.html", label: "Árbol familiar" },
     { id: "galeria", href: "galeria.html", label: "Galería" },
     { id: "linea", href: "linea-de-tiempo.html", label: "Línea de tiempo" },
+    { id: "explorar", href: "explorar.html", label: "Explorar ✦" },
   ];
 
   return `<!DOCTYPE html>

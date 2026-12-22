@@ -7,7 +7,8 @@
     "validate": "bun run scripts/validate-tree.ts",
     "gedcom": "bun run scripts/export-gedcom.ts",
     "research": "bun run scripts/new-research-branch.ts",
-    "build": "bun run scripts/build-site.ts",
+    "build": "bun run scripts/build-site.ts && bun run scripts/build-explorer.ts",
+    "build:explorer": "bun run scripts/build-explorer.ts",
     "dev": "bun run scripts/serve.ts"
   }
 }

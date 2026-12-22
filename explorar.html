@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=4.0" />
+  <title>Explorar (16 Generaciones) — Archivo Villarruel Palladino</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f3;
+      --surface: #ffffff;
+      --surface-soft: #f2ede3;
+      --ink: #1c1b18;
+      --muted: #6e695e;
+      --border: #e3dcd0;
+      --accent: #2d5a43;
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; width: 100%; max-width: 100vw; overflow-x: hidden; background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+
+    /* Top Chrome */
+    .exp-topbar {
+      position: fixed; top: max(10px, env(safe-area-inset-top)); left: 12px; right: 12px; z-index: 30;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; pointer-events: none;
+    }
+    .exp-topbar > * { pointer-events: auto; }
+    .pill-btn {
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(10px);
+      border: 1px solid var(--border); color: var(--ink);
+      padding: 0.45rem 0.85rem; border-radius: 999px; font: inherit; font-size: 0.84rem; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(28,27,24,0.07);
+    }
+    .pill-btn:hover { background: #fff; }
+    .kbd { font-size: 0.72rem; color: var(--muted); background: var(--surface-soft); padding: 1px 6px; border-radius: 5px; }
+
+    /* Bottom Dock */
+    .exp-dock {
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: max(14px, env(safe-area-inset-bottom)); z-index: 35;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 4px; display: flex; gap: 2px;
+      box-shadow: 0 10px 30px rgba(28,27,24,0.12);
+      max-width: calc(100vw - 20px); overflow-x: auto; scrollbar-width: none;
+    }
+    .exp-dock::-webkit-scrollbar { display: none; }
+    .dock-tab {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 0.48rem 0.85rem; border-radius: 999px; font: inherit; font-size: 0.82rem; font-weight: 500;
+      cursor: pointer; white-space: nowrap; transition: background 0.15s, color 0.15s;
+    }
+    .dock-tab.is-active { background: var(--ink); color: #fff; }
+
+    /* Views */
+    .view-panel { display: none; min-height: 100dvh; }
+    .view-panel.is-active { display: block; }
+
+    /* 1. FAN CHART VIEW */
+    #view-fan { position: relative; width: 100vw; max-width: 100%; height: 100dvh; overflow: hidden; }
+    .fan-viewport {
+      position: relative; width: 100%; height: 100%; overflow: hidden; touch-action: none; user-select: none; cursor: grab;
+      background: radial-gradient(circle at 50% 82%, rgba(201,169,110,0.08), transparent 60%);
+    }
+    .fan-viewport:active { cursor: grabbing; }
+    .fan-svg { position: absolute; top: 0; left: 0; display: block; width: 1200px; height: 700px; transform-origin: 0 0; will-change: transform; }
+    .fan-wedge { stroke: #faf8f3; stroke-width: 1.2; cursor: pointer; transition: opacity 0.15s, filter 0.15s; }
+    .fan-wedge:hover { filter: brightness(0.93); }
+    .fan-wedge.is-candidate { stroke-dasharray: 3 2; }
+    .fan-label { font-family: var(--font-sans); fill: #1c1b18; pointer-events: none; font-weight: 500; }
+    .fan-controls {
+      position: fixed; right: 12px; bottom: max(70px, calc(env(safe-area-inset-bottom) + 58px)); z-index: 30;
+      display: flex; gap: 6px; align-items: center;
+    }
+    .fan-tooltip {
+      position: fixed; z-index: 45; pointer-events: none;
+      background: #1c1b18; color: #fff; font-size: 0.78rem; padding: 5px 10px; border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2); white-space: nowrap;
+    }
+    .fan-tooltip[hidden] { display: none; }
+
+    /* 2. ARTIFACTS VIEW */
+    .content-wrap { max-width: 980px; margin: 0 auto; padding: 76px 18px 100px; }
+    .view-head { margin-bottom: 1.6rem; }
+    .view-head h1 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 0.25rem; }
+    .view-head p { color: var(--muted); margin: 0; font-size: 0.94rem; }
+    .doc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .doc-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; display: flex; flex-direction: column;
+    }
+    .doc-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(28,27,24,0.08); }
+    .doc-thumb { height: 150px; background: #efe9dc; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .doc-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .doc-thumb-folio {
+      padding: 1rem; font-family: var(--font-serif); font-style: italic; color: #5b5447; font-size: 0.9rem; text-align: center;
+      background: repeating-linear-gradient(0deg, #f4efe4, #f4efe4 22px, #e8e0cf 23px); width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .doc-body { padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
+    .doc-meta { font-size: 0.76rem; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .doc-body h3 { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; margin: 0; }
+    .doc-body p { font-size: 0.86rem; color: var(--muted); margin: 0; line-height: 1.5; }
+
+    /* Dark-Room Document Modal */
+    .dark-modal {
+      position: fixed; inset: 0; z-index: 60; background: #141311; color: #f3efe7;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; overflow: hidden;
+    }
+    .dark-modal[hidden] { display: none; }
+    .dm-left { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; background: #0e0d0c; position: relative; overflow: auto; }
+    .dm-left img { max-width: 100%; max-height: 76vh; border-radius: 8px; }
+    .dm-manuscript-box { max-width: 520px; background: #1d1b18; border: 1px solid #33302a; border-radius: 12px; padding: 1.8rem; font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.7; color: #ebe4d6; }
+    .dm-right { padding: 1.8rem 1.5rem; overflow-y: auto; border-left: 1px solid #2b2824; display: flex; flex-direction: column; gap: 1rem; }
+    .dm-close { position: absolute; top: 14px; right: 16px; background: rgba(255,255,255,0.1); border: 0; color: #fff; width: 36px; height: 36px; border-radius: 999px; font-size: 1.3rem; cursor: pointer; z-index: 5; }
+    .fact-chips, .linked-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .fact-chip { font-size: 0.78rem; padding: 0.3rem 0.65rem; border-radius: 999px; background: #26231f; border: 1px solid #3b3630; color: #e2dacb; }
+    .linked-chip { font-size: 0.78rem; padding: 0.32rem 0.7rem; border-radius: 999px; background: #2d5a43; color: #fff; border: 0; cursor: pointer; }
+    .dm-cite { font-size: 0.78rem; color: #9c9589; border-top: 1px solid #2b2824; padding-top: 0.8rem; }
+
+    /* 3. TIMELINE VIEW */
+    .seg-toggle { display: inline-flex; background: var(--surface-soft); padding: 3px; border-radius: 999px; margin-top: 0.8rem; }
+    .seg-btn { border: 0; background: transparent; padding: 0.38rem 0.9rem; border-radius: 999px; font: inherit; font-size: 0.82rem; cursor: pointer; color: var(--muted); }
+    .seg-btn.is-active { background: var(--surface); color: var(--ink); font-weight: 500; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .tl-feed { position: relative; margin-top: 1.5rem; padding-left: 24px; border-left: 2px solid var(--border); display: flex; flex-direction: column; gap: 1.8rem; }
+    .tl-entry { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem 1.3rem; }
+    .tl-entry::before { content: ""; position: absolute; left: -31px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+    .tl-year { font-family: var(--font-serif); font-size: 1.25rem; color: var(--accent); font-weight: 600; }
+    .tl-entry h3 { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 500; margin: 0.2rem 0 0.45rem; }
+    .tl-entry p { margin: 0 0 0.8rem; color: var(--ink); font-size: 0.93rem; line-height: 1.6; }
+    .person-tag { font-size: 0.78rem; padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--surface-soft); border: 1px solid var(--border); color: var(--ink); cursor: pointer; }
+    .person-tag:hover { border-color: var(--accent); }
+
+    /* 4. PLACES MAP VIEW */
+    .places-layout { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 1.25rem; align-items: start; }
+    .map-canvas {
+      background: #e9f1f5; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; position: relative;
+    }
+    .map-svg { display: block; width: 100%; height: auto; }
+    .map-pin { cursor: pointer; }
+    .map-pin circle { transition: transform 0.15s; transform-box: fill-box; transform-origin: center; }
+    .map-pin:hover circle { transform: scale(1.15); }
+    .place-drawer {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem;
+      max-height: 70vh; overflow-y: auto;
+    }
+    .place-drawer h2 { font-family: var(--font-serif); margin: 0 0 0.2rem; font-size: 1.4rem; }
+    .place-person-row {
+      padding: 0.65rem 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer;
+    }
+    .place-person-row:hover strong { color: var(--accent); }
+
+    /* 5. SUMMARY ESSAY VIEW */
+    .essay { max-width: 680px; margin: 0 auto; font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.8; color: #24221e; }
+    .essay h1 { font-size: clamp(2rem, 4.5vw, 2.7rem); font-weight: 500; line-height: 1.15; margin: 0 0 0.5rem; }
+    .essay .deck { font-family: var(--font-sans); font-size: 0.94rem; color: var(--muted); margin-bottom: 2rem; }
+    .essay h2 { font-size: 1.45rem; font-weight: 600; margin: 2.2rem 0 0.6rem; color: var(--accent); }
+    .fn { font-family: var(--font-sans); font-size: 0.72rem; font-weight: 600; color: var(--accent); cursor: pointer; padding: 0 2px; }
+    .footnotes { margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--border); font-family: var(--font-sans); font-size: 0.82rem; color: var(--muted); }
+    .footnotes li { margin-bottom: 0.45rem; }
+
+    /* PERSON DRAWER (Right / Bottom Sheet) */
+    .person-drawer {
+      position: fixed; right: 14px; top: 64px; bottom: 74px; width: min(380px, calc(100vw - 28px));
+      z-index: 50; background: rgba(255,255,255,0.98); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem;
+      box-shadow: 0 18px 46px rgba(28,27,24,0.18); overflow-y: auto; display: flex; flex-direction: column; gap: 0.85rem;
+    }
+    .person-drawer[hidden] { display: none; }
+    .pd-head { display: flex; gap: 0.85rem; align-items: center; padding-right: 28px; }
+    .pd-avatar {
+      width: 46px; height: 46px; border-radius: 50%; background: var(--surface-soft); border: 1.5px solid var(--accent);
+      display: grid; place-items: center; font-family: var(--font-serif); font-weight: 700; color: var(--accent); flex-shrink: 0;
+    }
+    .pd-head h2 { font-family: var(--font-serif); font-size: 1.28rem; font-weight: 600; margin: 0; line-height: 1.2; }
+    .pd-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .pd-close { position: absolute; top: 12px; right: 14px; border: 0; background: transparent; font-size: 1.5rem; color: var(--muted); cursor: pointer; }
+    .pd-path { background: var(--surface-soft); border-radius: 10px; padding: 0.65rem 0.8rem; font-size: 0.8rem; color: var(--ink); line-height: 1.5; }
+    .pd-path summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+    .pd-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    .pd-tab { border: 0; background: transparent; padding: 0.35rem 0.7rem; border-radius: 8px; font: inherit; font-size: 0.82rem; color: var(--muted); cursor: pointer; }
+    .pd-tab.is-active { background: var(--surface-soft); color: var(--ink); font-weight: 600; }
+    .pd-body { font-size: 0.88rem; line-height: 1.6; color: var(--ink); }
+    .pd-link-row { display: flex; flex-direction: column; gap: 0.45rem; }
+    .pd-rel-btn { text-align: left; background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 0.55rem 0.75rem; font: inherit; font-size: 0.84rem; cursor: pointer; }
+    .pd-rel-btn:hover { border-color: var(--accent); }
+
+    /* Command Search Modal (⌘K) */
+    .cmd-modal {
+      position: fixed; inset: 0; z-index: 70; background: rgba(20,19,17,0.45); backdrop-filter: blur(4px);
+      display: flex; align-items: flex-start; justify-content: center; padding: 12vh 14px 20px;
+    }
+    .cmd-modal[hidden] { display: none; }
+    .cmd-box {
+      width: min(520px, 100%); background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.22); overflow: hidden;
+    }
+    .cmd-input { width: 100%; padding: 1rem 1.1rem; border: 0; border-bottom: 1px solid var(--border); font: inherit; font-size: 0.98rem; outline: none; }
+    .cmd-results { max-height: 55vh; overflow-y: auto; }
+    .cmd-item {
+      width: 100%; text-align: left; border: 0; background: transparent; padding: 0.75rem 1.1rem;
+      border-bottom: 1px solid var(--surface-soft); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; font: inherit;
+    }
+    .cmd-item:hover { background: var(--bg); }
+    .cmd-item strong { font-family: var(--font-serif); font-size: 1rem; display: block; }
+    .cmd-item span { font-size: 0.78rem; color: var(--muted); }
+
+    @media (max-width: 820px) {
+      .places-layout { grid-template-columns: 1fr; }
+      .dark-modal { grid-template-columns: 1fr; grid-template-rows: 42vh 1fr; }
+      .dm-right { border-left: 0; border-top: 1px solid #2b2824; }
+      .person-drawer { left: 10px; right: 10px; top: auto; bottom: 72px; width: auto; max-height: 62dvh; }
+      .kbd { display: none; }
+    }
+    @media (max-width: 640px) {
+      .hide-mobile { display: none; }
+      .pill-btn { padding: 0.42rem 0.72rem; font-size: 0.8rem; }
+      .exp-dock { padding: 3px; gap: 1px; max-width: calc(100vw - 14px); }
+      .dock-tab { padding: 0.44rem 0.62rem; font-size: 0.75rem; }
+      .fan-controls { right: 10px; left: auto; bottom: max(66px, calc(env(safe-area-inset-bottom) + 56px)); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Top Bar -->
+  <header class="exp-topbar">
+    <a href="index.html" class="pill-btn">← Archivo</a>
+    <div style="display:flex; gap:6px;">
+      <button type="button" id="open-search" class="pill-btn">🔍 Buscar <span class="kbd">⌘K</span></button>
+      <a href="arbol.html" class="pill-btn hide-mobile">Árbol clásico</a>
+    </div>
+  </header>
+
+  <!-- 1. ABANICO RADIAL (FAN CHART) -->
+  <section id="view-fan" class="view-panel is-active">
+    <div class="fan-viewport" id="fan-viewport">
+      <svg id="fan-svg" class="fan-svg" viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div class="fan-controls">
+      <select id="fan-depth" class="pill-btn" aria-label="Generaciones visibles">
+        <option value="6" selected>6 gen · 1800</option>
+        <option value="10">10 gen · 1650</option>
+        <option value="16">16 gen · 1500</option>
+      </select>
+      <button type="button" id="fan-reset" class="pill-btn" title="Centrar abanico">⊙</button>
+    </div>
+    <div id="fan-tooltip" class="fan-tooltip" hidden></div>
+  </section>
+
+  <!-- 2. DOCUMENTOS (ARTIFACTS) -->
+  <section id="view-docs" class="view-panel">
+    <div class="content-wrap">
+      <div class="view-head">
+        <h1>Documentos y fuentes primarias</h1>
+        <p>Actas parroquiales, registros civiles italianos y esquemas familiares. Tocá cualquiera para abrir el visor de análisis.</p>
+      </div>
+      <div class="doc-grid" id="doc-grid"></div>
+    </div>
+  </section>
+
+  <!-- 3. LÍNEA DE TIEMPO -->
+  <section id="view-timeline" class="view-panel">
+    <div class="content-wrap">
+      <div class="view-head">
+        <h1>Línea de tiempo</h1>
+        <p>Cinco siglos conectando España, Madeira, Piamonte, Molise, Toscana, Santa Fe y Córdoba.</p>
+        <div class="seg-toggle">
+          <button type="button" class="seg-btn is-active" data-tl="all">Todo</button>
+          <button type="button" class="seg-btn" data-tl="story">Solo historias</button>
+        </div>
+      </div>
+      <div class="tl-feed" id="tl-feed"></div>
+    </div>
+  </section>
+
+  <!-- 4. LUGARES (MAPA HISTÓRICO) -->
+  <section id="view-places" class="view-panel">
+    <div class="content-wrap">
+      <div class="view-head">
+        <h1>Lugares de la familia</h1>
+        <p>Tocá cualquier pin numerado para ver todas las personas y fechas vinculadas a esa localidad.</p>
+      </div>
+      <div class="places-layout">
+        <div class="map-canvas">
+          <svg id="places-svg" class="map-svg" viewBox="0 0 800 540" xmlns="http://www.w3.org/2000/svg">
+            <!-- Siluetas estilizadas América del Sur y Europa Occidental -->
+            <rect width="800" height="540" fill="#e6eff4" />
+            <!-- Sudamérica (simplificada) -->
+            <path d="M 190 250 L 290 230 L 385 280 L 420 355 L 365 445 L 310 515 L 265 525 L 245 455 L 220 385 L 185 320 Z" fill="#f5f1e6" stroke="#cfc6b5" stroke-width="1.5" />
+            <!-- Europa Occidental / Italia / España -->
+            <path d="M 520 120 L 620 95 L 720 115 L 745 165 L 700 205 L 675 185 L 640 165 L 615 170 L 585 205 L 535 198 L 525 160 Z" fill="#f5f1e6" stroke="#cfc6b5" stroke-width="1.5" />
+            <!-- Rutas migratorias -->
+            <path d="M 565 176 Q 430 240 266 418" fill="none" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.7" />
+            <path d="M 626 146 Q 490 290 336 458" fill="none" stroke="#2f7d36" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.7" />
+            <path d="M 676 178 Q 520 320 315 465" fill="none" stroke="#c03f3a" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.7" />
+            <path d="M 643 158 Q 505 305 336 458" fill="none" stroke="#7446ad" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.7" />
+            <text x="275" y="340" font-size="11" fill="#8b8477" font-weight="600" letter-spacing="2">ARGENTINA</text>
+            <text x="600" y="128" font-size="11" fill="#8b8477" font-weight="600" letter-spacing="2">EUROPA</text>
+            <g id="map-pins"></g>
+          </svg>
+        </div>
+        <aside class="place-drawer" id="place-drawer"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. HISTORIA (ENSAYO NARRATIVO) -->
+  <section id="view-story" class="view-panel">
+    <div class="content-wrap">
+      <article class="essay">
+        <h1>Cinco siglos hasta Inriville</h1>
+        <p class="deck">Crónica documental de la familia Villarruel Palladino · 1500 – 2026</p>
+
+        <h2>I. Raíces coloniales: de Castilla y Madeira a Córdoba y Rosario (1500–1894)</h2>
+        <p>
+          La línea más antigua documentada en este archivo comienza hacia el año 1500 en <strong>Ocaña (Toledo)</strong> y <strong>Valladolid</strong>, donde las licencias de pasajeros a Indias de 1559 registran a los padres de <strong>Pedro de Ludueña Gómez</strong> y <strong>Juana de Arroyo</strong>.<sup class="fn" data-fn="1">[1]</sup> En 1573, el capitán granadino <strong>Blas de Rosales</strong> participa en la co-fundación de la ciudad de Córdoba, y pocos años después su hija Isabel se casa en la Catedral con el capitán <strong>Juan de Ludueña</strong>. A esa misma Córdoba colonial llega desde Funchal (isla de Madeira, Portugal) <strong>Manuel Rodríguez Ravanal</strong>, cuyo testamento de 1648 en Río Segundo une definitivamente estas ramas.
+        </p>
+        <p>
+          El 5 de noviembre de 1718, en la Catedral Todos los Santos de Santa Fe, <strong>Joseph González de Villarroel</strong> se casa con <strong>Ana Francisca Ludueña</strong>.<sup class="fn" data-fn="2">[2]</sup> Sus familias se establecen a orillas del arroyo que hoy lleva el nombre de <em>Ludueña</em>, en el antiguo Pago de los Arroyos (origen de Rosario). Durante cinco generaciones sus descendientes —Villarroel, Moreyra, Ayrala, Medina y Baigorri— permanecen en el sur santafesino hasta el nacimiento de <strong>José Deolindo Villarroel</strong> en Froilán Palacios (bautizado en Serodino en 1894).<sup class="fn" data-fn="3">[3]</sup>
+        </p>
+
+        <h2>II. La gran ola italiana: Chivasso, Campobasso y Carrara (1880–1914)</h2>
+        <p>
+          Entre 1880 y 1910 convergen en el corredor Córdoba–Santa Fe las tres grandes corrientes italianas de la familia. Desde <strong>Chivasso (Torino, Piamonte)</strong> —donde los registros de la Diócesis de Ivrea documentan a <strong>Mattia Cena</strong> ya en 1786— emigran <strong>Angelo Pogliano</strong> y <strong>Anna Maria Cena</strong> tras casarse el 28 de abril de 1889.<sup class="fn" data-fn="4">[4]</sup> Desde <strong>Carrara (Toscana)</strong> zarpan <strong>Giorgio Orso</strong> y <strong>Annunziata Maula</strong> el 7 de enero de 1885 a bordo del vapor <em>Singapore</em>. Y desde <strong>Campobasso (Molise)</strong> llegan <strong>Domenico Raimondo</strong> y <strong>Maria Di Biase</strong> junto a su hija <strong>Mariantonia Raimondo</strong> (nacida el 11 de julio de 1882).<sup class="fn" data-fn="5">[5]</sup>
+        </p>
+
+        <h2>III. El 10 de julio de 1914 en Inriville y Saladillo</h2>
+        <p>
+          Un hallazgo extraordinario en los libros parroquiales no indexados de Cruz Alta fotografió en una sola jornada el encuentro de estas familias: el <strong>10 de julio de 1914</strong>, en la capilla de Inriville (<em>Yurriville</em>), se confirman <strong>Juan Paladino</strong> (11 años) y sus hermanos junto a sus abuelos Raimondo–Di Biase; ese mismo día, en la vecina capilla del Saladillo, se confirma <strong>Inés Orso</strong>, hija de Juan B. Orso y Teresa Dessotti.<sup class="fn" data-fn="6">[6]</sup> Dos décadas más tarde, en Inriville nacen los cuatro abuelos y, en 1963, José Luis Villarruel y Jaqueline María Alejandra Palladino.
+        </p>
+
+        <ol class="footnotes">
+          <li id="fn-1">FamilySearch Tree: <code>KP7W-G6H</code>, <code>LTY5-C9G</code> (Licencia Casa de Contratación, 25 nov 1559) y <code>LBPD-948</code> (Testamento de Manuel Rodríguez, 1648).</li>
+          <li id="fn-2">Catedral Todos los Santos, Santa Fe, Matrimonios 1718, Im. 134 (ARK <code>S3HT-65P9-Y7Q</code>).</li>
+          <li id="fn-3">Parroquia San José, Serodino, Bautismos 1894 (ARK <code>QGX6-T4BN</code>) y Tarjeta Militar <code>6TH9-GTL8</code> (candidato a confirmar con acta CiDi 1938).</li>
+          <li id="fn-4">Diocesi di Ivrea y Torino Stato Civile: <code>G7Z5-6F1</code> (Mattia Cena 1786–1858) y <code>PWK5-PL6</code> (Anna Maria Cena, m. 28 abr 1889 Chivasso).</li>
+          <li id="fn-5">Archivio di Stato di Campobasso, Stato Civile, Nati 1882 (ARK <code>KDG2-1T3</code>).</li>
+          <li id="fn-6">Parroquia Ntra. Sra. del Rosario, Cruz Alta, Confirmaciones 1903–1922, folios 176–177 y 204 (ARKs <code>S3HY-65J9-Z4L</code> y <code>S3HY-65J9-ZQL</code>).</li>
+        </ol>
+      </article>
+    </div>
+  </section>
+
+  <!-- Floating Bottom Mode Dock -->
+  <nav class="exp-dock" aria-label="Vistas del explorador">
+    <button type="button" class="dock-tab is-active" data-view="fan">Abanico</button>
+    <button type="button" class="dock-tab" data-view="docs">Documentos</button>
+    <button type="button" class="dock-tab" data-view="timeline">Línea de tiempo</button>
+    <button type="button" class="dock-tab" data-view="places">Lugares</button>
+    <button type="button" class="dock-tab" data-view="story">Historia</button>
+  </nav>
+
+  <!-- Rich Person Drawer -->
+  <aside id="person-drawer" class="person-drawer" hidden>
+    <button type="button" class="pd-close" id="pd-close" aria-label="Cerrar">×</button>
+    <div class="pd-head">
+      <div class="pd-avatar" id="pd-avatar"></div>
+      <div>
+        <h2 id="pd-name"></h2>
+        <div class="pd-sub" id="pd-sub"></div>
+      </div>
+    </div>
+    <details class="pd-path" open>
+      <summary id="pd-path-title">Camino hasta Santiago</summary>
+      <div id="pd-path-body" style="margin-top:6px;"></div>
+    </details>
+    <div class="pd-tabs">
+      <button type="button" class="pd-tab is-active" data-pdtab="bio">Historia</button>
+      <button type="button" class="pd-tab" data-pdtab="fam">Familia</button>
+      <button type="button" class="pd-tab" data-pdtab="src">Fuentes</button>
+    </div>
+    <div class="pd-body" id="pd-body"></div>
+  </aside>
+
+  <!-- Dark-Room Document Inspector -->
+  <div id="dark-modal" class="dark-modal" hidden role="dialog" aria-modal="true">
+    <button type="button" class="dm-close" id="dm-close" aria-label="Cerrar">×</button>
+    <div class="dm-left" id="dm-left"></div>
+    <div class="dm-right" id="dm-right"></div>
+  </div>
+
+  <!-- Command Search Modal (⌘K) -->
+  <div id="cmd-modal" class="cmd-modal" hidden role="dialog" aria-modal="true">
+    <div class="cmd-box">
+      <input type="search" id="cmd-input" class="cmd-input" placeholder="Buscar persona, apellido, año o lugar (ej. Campobasso, 1556, Chivasso)..." />
+      <div class="cmd-results" id="cmd-results"></div>
+    </div>
+  </div>
+
+  <script>
+    const PEOPLE = [{"id":"I001","ahnen":1,"name":"Santiago Villarruel Palladino","dates":"Actual","place":"Córdoba, Argentina","placeId":"cordoba","quadrant":"root","status":"confirmed","relation":"Raíz del archivo","bio":"Impulsor del Archivo Familiar Villarruel Palladino. Convergencia de raíces coloniales hispano-argentinas (1500–1718) y la gran inmigración italiana del Piamonte, Molise y Toscana (1880–1920)."},{"id":"I002","ahnen":2,"name":"José Luis Villarruel","dates":"n. 1963","place":"Inriville, Córdoba","placeId":"inriville","quadrant":"villarruel","status":"confirmed","relation":"Padre","bio":"Nacido en 1963 en Inriville, Departamento Marcos Juárez, Córdoba. Hijo de Deolindo Eldo Villarruel y Olga Pogliano.","sourceRef":"S002 · Testimonio familiar"},{"id":"I003","ahnen":3,"name":"Jaqueline María Alejandra Palladino","dates":"n. 1963","place":"Inriville, Córdoba","placeId":"inriville","quadrant":"palladino","status":"confirmed","relation":"Madre","bio":"Nacida en 1963 en Inriville, Departamento Marcos Juárez, Córdoba. Hija de Osvaldo Leoncio Palladino y Yudith (Judit) Rossi.","sourceRef":"S002 · Testimonio familiar"},{"id":"I004","ahnen":4,"name":"Deolindo Eldo Villarruel","dates":"c. 1938","place":"Inriville / Córdoba","placeId":"inriville","quadrant":"villarruel","status":"family","relation":"Abuelo paterno","bio":"Hijo de José Deolindo Villarruel y Juana Geremia. Casado con Olga Pogliano en la región de Inriville.","sourceRef":"S002 · Memoria familiar"},{"id":"I005","ahnen":5,"name":"Olga Pogliano","dates":"c. 1941","place":"Inriville / Córdoba","placeId":"inriville","quadrant":"pogliano","status":"family","relation":"Abuela paterna","bio":"Hija de la línea Pogliano (Piamonte/Lombardía) y Daniele (Sur de Italia). Casada con Deolindo Eldo Villarruel.","sourceRef":"S002 · Memoria familiar"},{"id":"I006","ahnen":6,"name":"Osvaldo Leoncio Palladino","dates":"c. 1933","place":"Inriville / Córdoba","placeId":"inriville","quadrant":"palladino","status":"family","relation":"Abuelo materno","bio":"Hijo de Juan Palladino e Inés Orso (confirmado por el diagrama familiar manuscrito S003). Casado con Yudith Rossi.","sourceRef":"S002 + S003"},{"id":"I007","ahnen":7,"name":"Yudith (Judit) Rossi","dates":"c. 1935","place":"Inriville / Córdoba","placeId":"inriville","quadrant":"rossi","status":"family","relation":"Abuela materna","bio":"Hija de Jacinto Rossi y María Magdalena Cadó (confirmado en S003). Casada con Osvaldo Leoncio Palladino.","sourceRef":"S002 + S003"},{"id":"I010","ahnen":8,"name":"José Deolindo Villarruel","dates":"c. 22 mar 1894*","place":"Froilán Palacios / Serodino, SF*","placeId":"rosario","quadrant":"villarruel","status":"family","relation":"Bisabuelo paterno","bio":"Nombre confirmado por familia (S002). Candidato de altísima probabilidad en FamilySearch: nacido el 22 mar 1894 en Froilán Palacios, bautizado en Serodino (8 abr 1894) y enrolado en San Lorenzo de Santa Fe.","fsUrl":"https://www.familysearch.org/ark:/61903/1:1:QGX6-T4BN?lang=es","sourceRef":"S002 + FS QGX6-T4BN / 6TH9-GTL8"},{"id":"I011","ahnen":9,"name":"Juana Geremia","dates":"c. 24 jun 1904*","place":"Monte Maíz / Bell Ville, Cba.*","placeId":"bellville","quadrant":"villarruel","status":"family","relation":"Bisabuela paterna","bio":"Nombre confirmado por familia (S002). Candidata de altísima probabilidad en FamilySearch: nacida y bautizada el 24 jun 1904 en Monte Maíz (parroquia de Bell Ville), hija de Rafael Geremía y Ángela Mariano.","fsUrl":"https://www.familysearch.org/ark:/61903/1:1:VKMH-HGS?lang=es","sourceRef":"S002 + FS VKMH-HGS"},{"id":"I008","ahnen":10,"name":"Pogliano (¿nombre?)","dates":"s. XIX–XX","place":"Marcos Juárez / Chivasso*","placeId":"cruzalta","quadrant":"pogliano","status":"family","relation":"Bisabuelo paterno","bio":"Padre de Olga Pogliano. Pendiente de confirmar nombre de pila; posibles hermanos/candidatos hijos de Ángel Pogliano × Anna Maria Cena: Alessio (1890), Antonio (1890) y José Isidro (1896, Totoras).","fsUrl":"https://www.familysearch.org/es/tree/person/details/G5T8-1KQ","sourceRef":"S001 + FS Q2WG-CRC9"},{"id":"I009","ahnen":11,"name":"Daniele (¿nombre?)","dates":"s. XIX–XX","place":"Marcos Juárez / Sur Italia","placeId":"cruzalta","quadrant":"pogliano","status":"family","relation":"Bisabuela paterna","bio":"Madre de Olga Pogliano. Apellido con fuerte presencia en Cruz Alta y Marcos Juárez desde 1895.","sourceRef":"S001"},{"id":"I012","ahnen":12,"name":"Juan Palladino","dates":"c. 1903","place":"Inriville, Córdoba (conf. 1914)","placeId":"inriville","quadrant":"palladino","status":"confirmed","relation":"Bisabuelo materno","bio":"Confirmado documentalmente en la Capilla de Yurriville (Inriville) el 10 de julio de 1914 con 11 años junto a sus hermanos María (12) y Luís (9), hijos de Antonio Paladino y María Antonia Raimondo.","fsUrl":"https://www.familysearch.org/ark:/61903/3:1:S3HY-65J9-Z4L","sourceRef":"S003 + S004 (Confirmaciones Inriville 1914)"},{"id":"I018","ahnen":13,"name":"Inés Orso","dates":"c. 1913*","place":"Saladillo / Cruz Alta, Cba.*","placeId":"cruzalta","quadrant":"palladino","status":"family","relation":"Bisabuela materna","bio":"Esposa de Juan Palladino (S003). El 10 de julio de 1914 fue confirmada en la Capilla del Saladillo (Cruz Alta) Inés, hija de Juan B. Orso y Teresa Dessotti.","fsUrl":"https://www.familysearch.org/ark:/61903/3:1:S3HY-65J9-ZQL","sourceRef":"S003 + S005 (Confirmaciones Saladillo 1914)"},{"id":"I014","ahnen":14,"name":"Jacinto Rossi","dates":"s. XIX–XX","place":"Argentina / Italia","placeId":"inriville","quadrant":"rossi","status":"family","relation":"Bisabuelo materno","bio":"Esposo de María Magdalena Cadó y padre de Yudith (Judit) Rossi según el diagrama familiar S003.","sourceRef":"S003"},{"id":"I015","ahnen":15,"name":"María Magdalena Cadó","dates":"s. XIX–XX","place":"Córdoba / Piamonte–Bretaña","placeId":"inriville","quadrant":"rossi","status":"family","relation":"Bisabuela materna","bio":"Esposa de Jacinto Rossi (S003). Apellido poco frecuente (con tilde: Cadó); parientes detectados en Córdoba Capital y Villa María.","sourceRef":"S003"},{"id":"G4_CIPRIANO","ahnen":16,"name":"José Cipriano Villaruel","dates":"1866","place":"Barrancas / San Lorenzo, SF","placeId":"rosario","quadrant":"villarruel","status":"candidate","relation":"Tatarabuelo (candidato FS)","bio":"Bautizado el 16 sep 1868 en Barrancas, Santa Fe; casado el 9 sep 1885 en San Lorenzo con Irenea Ferreyra; censado en 1895 en Carcarañá.","fsUrl":"https://www.familysearch.org/es/tree/person/details/2769-ZCT","sourceRef":"FS 2769-ZCT · QGV6-661B · MWZQ-WNK"},{"id":"G4_IRENEA","ahnen":17,"name":"Irenea Ferreyra","dates":"1867","place":"San Lorenzo / Carcarañá, SF","placeId":"rosario","quadrant":"villarruel","status":"candidate","relation":"Tatarabuela (candidata FS)","bio":"Casada el 9 sep 1885 en San Lorenzo Mártir con José Cipriano Villaruel; madre de 7 hijos registrados en Santa Fe.","fsUrl":"https://www.familysearch.org/es/tree/person/details/L4R2-JV9","sourceRef":"FS L4R2-JV9 · MWZQ-WNH"},{"id":"G4_RAFAEL","ahnen":18,"name":"Rafael Geremía","dates":"c. 1864","place":"Monte Maíz / Casilda","placeId":"bellville","quadrant":"villarruel","status":"candidate","relation":"Tatarabuelo (candidato FS)","bio":"Padre de Juana (1904, Monte Maíz), Filomena (1906, San José de la Esquina) y Rafael Félix (1907, Casilda). Probable matrimonio previo en Casilda en 1888.","fsUrl":"https://www.familysearch.org/ark:/61903/1:1:VKMH-HGS?lang=es","sourceRef":"FS VKMH-HGS · 6TH8-X2MB"},{"id":"G4_ANGELA","ahnen":19,"name":"Ángela Mariano","dates":"s. XIX","place":"Monte Maíz / Casilda","placeId":"bellville","quadrant":"villarruel","status":"candidate","relation":"Tatarabuela (candidata FS)","bio":"Esposa de Rafael Geremía y madre de Juana, Filomena y Rafael Félix Geremia.","fsUrl":"https://www.familysearch.org/ark:/61903/1:1:VKMH-HGS?lang=es","sourceRef":"FS VKMH-HGS · 6TH8-X2MB"},{"id":"G4_ANGEL","ahnen":20,"name":"Ángel (Angelo) Pogliano","dates":"n. 1864","place":"Torino → Chivasso → Cruz Alta","placeId":"chivasso","quadrant":"pogliano","status":"candidate","relation":"Tatarabuelo (candidato FS)","bio":"Nacido en 1864 en Torino, Piamonte; casado el 28 abr 1889 en Chivasso con Anna Maria Cena; emigró a Serodino (1894), Totoras (1896) y Cruz Alta (1912).","fsUrl":"https://www.familysearch.org/es/tree/person/details/27TN-W9S","sourceRef":"FS 27TN-W9S · Q2WG-CRC9"},{"id":"G4_ANA","ahnen":21,"name":"Anna Maria Cena (Chena)","dates":"n. 4 ene 1867","place":"Chivasso, Torino, Italia","placeId":"chivasso","quadrant":"pogliano","status":"candidate","relation":"Tatarabuela (candidata FS)","bio":"Nacida en Chivasso, Torino (11 fuentes italianas y argentinas); casada el 28 abr 1889 en Chivasso con Angelo Pogliano.","fsUrl":"https://www.familysearch.org/es/tree/person/details/PWK5-PL6","sourceRef":"FS PWK5-PL6 (11 fuentes)"},{"id":"I017","ahnen":24,"name":"Antonio Palladino","dates":"doc. 1914–1925","place":"Campobasso* → Inriville, Cba.","placeId":"inriville","quadrant":"palladino","status":"confirmed","relation":"Tatarabuelo materno","bio":"Confirmado en Inriville (10 jul 1914, S004) y en 4 escrituras notariales de Cruz Alta / Marcos Juárez (1917–1925, incluida compra a la familia Araya).","fsUrl":"https://www.familysearch.org/ark:/61903/3:1:S3HY-65J9-Z4L","sourceRef":"S003 + S004 + Índices Notariales Cba."},{"id":"I013","ahnen":25,"name":"María Antonia Raimondo","dates":"n. 11 jul 1882","place":"Campobasso, Molise, Italia","placeId":"campobasso","quadrant":"palladino","status":"confirmed","relation":"Tatarabuela materna","bio":"Nacida como Mariantonia Raimondo el 11 jul 1882 en Campobasso, Molise (Archivio di Stato, S006), hija de Domenico Raimondo y Maria Di Biase. Confirmada como madre en Inriville en 1914.","fsUrl":"https://www.familysearch.org/ark:/61903/1:1:KDG2-1T3?lang=es","sourceRef":"S004 + S006 (Campobasso Stato Civile)"},{"id":"G4_JUAN_ORSO","ahnen":26,"name":"Juan Bautista Orso","dates":"n. 22 mar 1887","place":"Santa Teresa, SF → Cruz Alta","placeId":"cruzalta","quadrant":"palladino","status":"candidate","relation":"Tatarabuelo (candidato FS)","bio":"Nacido el 22 mar 1887 en Santa Teresa, Santa Fe; casado el 23 sep 1912 en Cruz Alta con Teresa Dessotti; padre de Inés Orso (confirmada en Saladillo, 1914).","fsUrl":"https://www.familysearch.org/ark:/61903/1:1:Q2WG-Z7FP","sourceRef":"FS G3H8-96Y · Q2WG-Z7FP"},{"id":"G4_TERESA_DES","ahnen":27,"name":"Teresa Dessotti","dates":"1890 – 1970","place":"San José de la Esquina → Cruz Alta","placeId":"cruzalta","quadrant":"palladino","status":"candidate","relation":"Tatarabuela (candidata FS)","bio":"Nacida el 18 may 1890 en San José de la Esquina, Santa Fe; hija de Pietro Dezzotti y Adrianna Scudeler.","fsUrl":"https://www.familysearch.org/es/tree/person/details/LT4N-312","sourceRef":"FS LT4N-312 · Q2WG-Z7FP"},{"id":"G5_JOSE","ahnen":32,"name":"José Villarroel","dates":"s. XIX","place":"Rosario, Santa Fe","placeId":"rosario","quadrant":"villarruel","status":"candidate","relation":"Trastatarabuelo (FS)","bio":"Hijo de Cipriano Villarroel y María Hilaria Medina; casado con María Jacinta Baigorry (6 hijos).","fsUrl":"https://www.familysearch.org/es/tree/person/details/KGTV-F7C","sourceRef":"FS KGTV-F7C · QGV6-661B"},{"id":"G5_JACINTA","ahnen":33,"name":"María Jacinta Baigorry","dates":"n. 1836","place":"Rosario, Santa Fe","placeId":"rosario","quadrant":"villarruel","status":"candidate","relation":"Trastatarabuela (FS)","bio":"Bautizada el 19 may 1837 en Nuestra Señora del Rosario, Santa Fe.","fsUrl":"https://www.familysearch.org/es/tree/person/details/KG52-G4F","sourceRef":"FS KG52-G4F"},{"id":"G5_ROSARIO","ahnen":35,"name":"María del Rosario Ferreyra","dates":"s. XIX","place":"San Lorenzo, Santa Fe","placeId":"rosario","quadrant":"villarruel","status":"candidate","relation":"Trastatarabuela (FS)","bio":"Madre de Irenea Ferreyra (confirmada en acta matrimonial de 1885 en San Lorenzo).","fsUrl":"https://www.familysearch.org/es/tree/person/details/GR9Q-CBQ","sourceRef":"FS GR9Q-CBQ"},{"id":"G5_FELIS","ahnen":36,"name":"Felis Geremia","dates":"s. XIX","place":"Italia → Casilda*","placeId":"bellville","quadrant":"villarruel","status":"candidate","relation":"Trastatarabuelo (pista FS)","bio":"Padre de Rafael Geremia en matrimonio de Casilda (30 dic 1888).","fsUrl":"https://www.familysearch.org/ark:/61903/1:1:QGX6-5JHR?lang=es","sourceRef":"FS QGX6-5JHR"},{"id":"G5_FILOMENA","ahnen":37,"name":"Filomena Vallante","dates":"s. XIX","place":"Italia → Casilda*","placeId":"bellville","quadrant":"villarruel","status":"candidate","relation":"Trastatarabuela (pista FS)","bio":"Madre de Rafael Geremia en matrimonio de Casilda (1888).","fsUrl":"https://www.familysearch.org/ark:/61903/1:1:QGX6-5JHR?lang=es","sourceRef":"FS QGX6-5JHR"},{"id":"G5_ANTONIO_POG","ahnen":40,"name":"Antonio Pogliano","dates":"s. XIX","place":"Torino, Piamonte, Italia","placeId":"chivasso","quadrant":"pogliano","status":"candidate","relation":"Trastatarabuelo (FS)","bio":"Padre de Angelo Pogliano (1864, Torino).","fsUrl":"https://www.familysearch.org/es/tree/person/details/PWK9-TSH","sourceRef":"FS PWK9-TSH"},{"id":"G5_VALEURA","ahnen":41,"name":"Valeura","dates":"s. XIX","place":"Torino, Piamonte, Italia","placeId":"chivasso","quadrant":"pogliano","status":"candidate","relation":"Trastatarabuela (FS)","bio":"Madre de Angelo Pogliano según el acta civil de 1889 en Torino.","fsUrl":"https://www.familysearch.org/es/tree/person/details/PWKS-FR8","sourceRef":"FS PWKS-FR8"},{"id":"G5_ANT_CENA","ahnen":42,"name":"Antonio Cena","dates":"baut. 24 nov 1839","place":"Chivasso, Torino, Italia","placeId":"chivasso","quadrant":"pogliano","status":"candidate","relation":"Trastatarabuelo (FS)","bio":"Bautizado en Chivasso (Diócesis de Ivrea); casado el 26 abr 1864 en Santa Maria Assunta, Chivasso con Margherita Foresto (12 hijos; varios emigraron a Santa Fe y Córdoba).","fsUrl":"https://www.familysearch.org/es/tree/person/details/LDDP-XT8","sourceRef":"FS LDDP-XT8 (13 fuentes)"},{"id":"G5_MARGHERITA","ahnen":43,"name":"Margherita Foresto","dates":"n. 1840","place":"Chivasso, Torino, Italia","placeId":"chivasso","quadrant":"pogliano","status":"candidate","relation":"Trastatarabuela (FS)","bio":"Contadina nacida en Chivasso, Torino; hija de Francesco Foresto y Rosa Bailetto.","fsUrl":"https://www.familysearch.org/es/tree/person/details/GSRQ-XB7","sourceRef":"FS GSRQ-XB7 (12 fuentes)"},{"id":"I019","ahnen":50,"name":"Domenico Raimondo","dates":"s. XIX","place":"Campobasso, Molise → Inriville","placeId":"campobasso","quadrant":"palladino","status":"confirmed","relation":"Trastatarabuelo materno","bio":"Padre de Mariantonia (1882) y Luigi Raimondo (1889) en Campobasso, Molise; padrino de sus nietos Paladino en Inriville el 10 jul 1914.","fsUrl":"https://www.familysearch.org/es/tree/person/details/GL3F-55F","sourceRef":"S004 + S006 (FS GL3F-55F)"},{"id":"I020","ahnen":51,"name":"Maria Di Biase","dates":"s. XIX","place":"Campobasso, Molise → Inriville","placeId":"campobasso","quadrant":"palladino","status":"confirmed","relation":"Trastatarabuela materna","bio":"Madre de Mariantonia Raimondo (1882, Campobasso); madrina en Inriville el 10 jul 1914; hermana de Juana Di Biase.","fsUrl":"https://www.familysearch.org/es/tree/person/details/GL3F-JFZ","sourceRef":"S004 + S006 (FS GL3F-JFZ)"},{"id":"G5_GIORGIO_ORSO","ahnen":52,"name":"Giorgio Orso","dates":"1843 – post 1895","place":"Carrara, Toscana, Italia","placeId":"carrara","quadrant":"palladino","status":"candidate","relation":"Trastatarabuelo (FS)","bio":"Nacido en Carrara, Toscana; arribó el 7 de enero de 1885 de Génova a Buenos Aires en el vapor Singapore; censado en 1895 en Melincué, Santa Fe.","fsUrl":"https://www.familysearch.org/es/tree/person/details/G34S-2SC","sourceRef":"FS G34S-2SC · Barco Singapore 1885"},{"id":"G5_ANNUNZIATA","ahnen":53,"name":"Annunziata Maula","dates":"n. 1854","place":"Carrara, Toscana, Italia","placeId":"carrara","quadrant":"palladino","status":"candidate","relation":"Trastatarabuela (FS)","bio":"Nacida en Carrara, Toscana; viajó a Argentina con Giorgio Orso en 1885.","fsUrl":"https://www.familysearch.org/es/tree/person/details/G34S-VMR","sourceRef":"FS G34S-VMR (8 fuentes)"},{"id":"G5_PIETRO_DEZ","ahnen":54,"name":"Pietro Dezzotti","dates":"1860 – 1950","place":"Italia → S. José de la Esquina","placeId":"cruzalta","quadrant":"palladino","status":"candidate","relation":"Trastatarabuelo (FS)","bio":"Inmigrante italiano radicado en San José de la Esquina, Santa Fe.","fsUrl":"https://www.familysearch.org/es/tree/person/details/LT4N-3DK","sourceRef":"FS LT4N-3DK (9 fuentes)"},{"id":"G5_ADRIANNA","ahnen":55,"name":"Adrianna Scudeler","dates":"1860 – 1950","place":"Italia → S. José de la Esquina","placeId":"cruzalta","quadrant":"palladino","status":"candidate","relation":"Trastatarabuela (FS)","bio":"Esposa de Pietro Dezzotti en San José de la Esquina.","fsUrl":"https://www.familysearch.org/es/tree/person/details/9JBW-JM9","sourceRef":"FS 9JBW-JM9 (9 fuentes)"},{"id":"G6_CIPRIANO_1799","ahnen":64,"name":"Cipriano Villarroel","dates":"1799 – 1841","place":"Rosario, Santa Fe","placeId":"rosario","quadrant":"villarruel","status":"candidate","relation":"6.ª generación (FS)","bio":"Bautizado el 24 oct 1799 en Ntra. Sra. del Rosario; casado el 5 ago 1830 con María Hilaria Medina; fallecido el 22 jul 1841.","fsUrl":"https://www.familysearch.org/es/tree/person/details/LDB1-334","sourceRef":"FS LDB1-334 (13 fuentes)"},{"id":"G6_HILARIA","ahnen":65,"name":"María Hilaria Medina","dates":"baut. 3 ago 1810","place":"Barrancas → Rosario, SF","placeId":"rosario","quadrant":"villarruel","status":"candidate","relation":"6.ª generación (FS)","bio":"Bautizada en San Jerónimo, Barrancas; casada en Rosario en 1830.","fsUrl":"https://www.familysearch.org/es/tree/person/details/KGFB-KQD","sourceRef":"FS KGFB-KQD (13 fuentes)"},{"id":"G6_MANUEL","ahnen":66,"name":"Manuel Baigorri","dates":"baut. 13 jun 1803","place":"Barrancas / Coronda, SF","placeId":"rosario","quadrant":"villarruel","status":"candidate","relation":"6.ª generación (FS)","bio":"Bautizado en San Jerónimo, Barrancas; padre de María Jacinta Baigorry.","fsUrl":"https://www.familysearch.org/es/tree/person/details/KG52-G4N","sourceRef":"FS KG52-G4N (13 fuentes)"},{"id":"G6_MARTINA","ahnen":67,"name":"María Martina Gómez","dates":"baut. 21 jul 1815","place":"Barrancas / Coronda, SF","placeId":"rosario","quadrant":"villarruel","status":"candidate","relation":"6.ª generación (FS)","bio":"Bautizada en San Jerónimo, Barrancas; madre de María Jacinta Baigorry.","fsUrl":"https://www.familysearch.org/es/tree/person/details/KG5X-6TR","sourceRef":"FS KG5X-6TR (13 fuentes)"},{"id":"G6_MATTIA_CENA","ahnen":84,"name":"Mattia Cena","dates":"1786 – 1858","place":"Chivasso, Torino, Italia","placeId":"chivasso","quadrant":"pogliano","status":"candidate","relation":"6.ª generación (FS)","bio":"Nacido el 29 nov 1786 y fallecido el 1 feb 1858 en Chivasso; casado el 19 abr 1830 con Maria Pogliano.","fsUrl":"https://www.familysearch.org/es/tree/person/details/G7Z5-6F1","sourceRef":"FS G7Z5-6F1 (Diocesi di Ivrea)"},{"id":"G6_MARIA_POG","ahnen":85,"name":"Maria Pogliano","dates":"s. XIX","place":"Chivasso, Torino, Italia","placeId":"chivasso","quadrant":"pogliano","status":"candidate","relation":"6.ª generación (FS)","bio":"Hija de Giovanni Pogliano; casada con Mattia Cena en 1830 en Chivasso.","fsUrl":"https://www.familysearch.org/es/tree/person/details/GC9B-2QR","sourceRef":"FS GC9B-2QR"},{"id":"G6_FRANC_FOR","ahnen":86,"name":"Francesco Foresto","dates":"f. 13 sep 1859","place":"Chivasso, Torino, Italia","placeId":"chivasso","quadrant":"pogliano","status":"candidate","relation":"6.ª generación (FS)","bio":"Padre de Margherita Foresto en Chivasso.","fsUrl":"https://www.familysearch.org/es/tree/person/details/GQKC-C3K","sourceRef":"FS GQKC-C3K"},{"id":"G6_ROSA_BAIL","ahnen":87,"name":"Rosa Bailetto","dates":"1800 – 1892","place":"Chivasso, Torino, Italia","placeId":"chivasso","quadrant":"pogliano","status":"candidate","relation":"6.ª generación (FS)","bio":"Contadina fallecida en Chivasso el 17 nov 1892 a los 92 años.","fsUrl":"https://www.familysearch.org/es/tree/person/details/GC9B-93M","sourceRef":"FS GC9B-93M"},{"id":"G7_FRANCISCO","ahnen":128,"name":"Francisco Villarroel Moreyra","dates":"c. 1760 – 1816","place":"Rosario, Santa Fe","placeId":"rosario","quadrant":"villarruel","status":"candidate","relation":"7.ª generación (FS)","bio":"45 fuentes parroquiales en Rosario; casado el 17 jun 1787 con María Magdalena Ayrala.","fsUrl":"https://www.familysearch.org/es/tree/person/details/KGRV-Y9N","sourceRef":"FS KGRV-Y9N (45 fuentes)"},{"id":"G7_MAGDALENA","ahnen":129,"name":"María Magdalena Ayrala","dates":"1769 – 1842","place":"Rosario, Santa Fe","placeId":"rosario","quadrant":"villarruel","status":"candidate","relation":"7.ª generación (FS)","bio":"31 fuentes parroquiales en Rosario; nacida el 31 jul 1769.","fsUrl":"https://www.familysearch.org/es/tree/person/details/KGRV-Y9V","sourceRef":"FS KGRV-Y9V (31 fuentes)"},{"id":"G7_BENITO","ahnen":130,"name":"Benito Medina","dates":"n. 1775","place":"Coronda, Santa Fe","placeId":"rosario","quadrant":"villarruel","status":"candidate","relation":"7.ª generación (FS)","bio":"Casado el 4 ago 1802 en Coronda con María Lorenza Gómez.","fsUrl":"https://www.familysearch.org/es/tree/person/details/GJTB-RS8","sourceRef":"FS GJTB-RS8"},{"id":"G7_LORENZA","ahnen":131,"name":"María Lorenza Gómez","dates":"n. 1780","place":"Coronda, Santa Fe","placeId":"rosario","quadrant":"villarruel","status":"candidate","relation":"7.ª generación (FS)","bio":"Madre de María Hilaria Medina (1810).","fsUrl":"https://www.familysearch.org/es/tree/person/details/GJTB-NWV","sourceRef":"FS GJTB-NWV"},{"id":"G7_MARIANO","ahnen":132,"name":"José Mariano Baigorri","dates":"n. 1770","place":"Coronda, Santa Fe","placeId":"rosario","quadrant":"villarruel","status":"candidate","relation":"7.ª generación (FS)","bio":"Casado el 24 ene 1791 en Coronda con María de la Trinidad Leiva.","fsUrl":"https://www.familysearch.org/es/tree/person/details/G7TF-8NR","sourceRef":"FS G7TF-8NR"},{"id":"G7_TRINIDAD","ahnen":133,"name":"María de la Trinidad Leiva","dates":"n. 1771","place":"Coronda, Santa Fe","placeId":"rosario","quadrant":"villarruel","status":"candidate","relation":"7.ª generación (FS)","bio":"Madre de Manuel Baigorri (1803).","fsUrl":"https://www.familysearch.org/es/tree/person/details/G7TF-RHL","sourceRef":"FS G7TF-RHL"},{"id":"G7_ANT_CENA_SR","ahnen":168,"name":"Antonio Cena","dates":"s. XVIII","place":"Chivasso, Torino, Italia","placeId":"chivasso","quadrant":"pogliano","status":"candidate","relation":"7.ª generación (FS)","bio":"Padre de Mattia Cena (1786) en registros parroquiales de la Diócesis de Ivrea.","fsUrl":"https://www.familysearch.org/es/tree/person/details/P3DR-YB4","sourceRef":"FS P3DR-YB4"},{"id":"G7_MADD_CENA","ahnen":169,"name":"Maddalena Cena","dates":"s. XVIII","place":"Chivasso, Torino, Italia","placeId":"chivasso","quadrant":"pogliano","status":"candidate","relation":"7.ª generación (FS)","bio":"Madre de Mattia Cena (1786) en Chivasso.","fsUrl":"https://www.familysearch.org/es/tree/person/details/P3DT-QHT","sourceRef":"FS P3DT-QHT"},{"id":"G7_GIOV_POG","ahnen":170,"name":"Giovanni Pogliano","dates":"s. XVIII–XIX","place":"Chivasso, Torino, Italia","placeId":"chivasso","quadrant":"pogliano","status":"candidate","relation":"7.ª generación (FS)","bio":"Padre de Maria Pogliano en Chivasso (pista Diocesi di Ivrea con Agnese Pogliano).","fsUrl":"https://www.familysearch.org/es/tree/person/details/P3DT-7MD","sourceRef":"FS P3DT-7MD"},{"id":"G7_AGNESE_POG","ahnen":171,"name":"Agnese Pogliano","dates":"s. XVIII–XIX","place":"Chivasso, Torino, Italia","placeId":"chivasso","quadrant":"pogliano","status":"candidate","relation":"7.ª generación (pista)","bio":"Pista de cónyuge de Giovanni Pogliano en la Diócesis de Ivrea.","fsUrl":"https://www.familysearch.org/es/tree/person/research-help/P3DT-7MD","sourceRef":"FS P3DT-7MD hint"},{"id":"G8_IGNACIO","ahnen":256,"name":"Ignacio Villarroel Ludueña","dates":"baut. 9 sep 1731","place":"Rosario, Santa Fe","placeId":"rosario","quadrant":"villarruel","status":"candidate","relation":"8.ª generación (FS)","bio":"Bautizado en Ntra. Sra. del Rosario en 1731 (17 fuentes); casado en 1752 con María Josefa Moreyra.","fsUrl":"https://www.familysearch.org/es/tree/person/details/G3CW-7Y4","sourceRef":"FS G3CW-7Y4 (17 fuentes)"},{"id":"G8_MJOSEFA","ahnen":257,"name":"María Josefa Moreyra","dates":"c. 1732 – 1761","place":"Rosario, Santa Fe","placeId":"rosario","quadrant":"villarruel","status":"candidate","relation":"8.ª generación (FS)","bio":"Fallecida el 8 nov 1761 en Rosario (9 fuentes).","fsUrl":"https://www.familysearch.org/es/tree/person/details/GZGQ-LL1","sourceRef":"FS GZGQ-LL1"},{"id":"G9_JOSEPH_VIL","ahnen":512,"name":"Joseph González de Villarroel","dates":"c. 1690 – 1769","place":"Santa Fe → Rosario","placeId":"rosario","quadrant":"villarruel","status":"candidate","relation":"9.ª generación (FS)","bio":"Casado el 5 nov 1718 en la Catedral Todos los Santos de Santa Fe con Ana Francisca Ludueña; poblador temprano del Pago de los Arroyos; fallecido el 25 oct 1769 en Rosario.","fsUrl":"https://www.familysearch.org/es/tree/person/details/GHFG-HP5","sourceRef":"FS GHFG-HP5 (11 fuentes · Acta 1718)"},{"id":"G9_ANA_LUD","ahnen":513,"name":"Ana Francisca Ludueña","dates":"c. 1699","place":"Córdoba → Santa Fe / Rosario","placeId":"cordoba","quadrant":"villarruel","status":"candidate","relation":"9.ª generación (FS)","bio":"Hija de Antonio Ludueña (familia que dio nombre al Arroyo Ludueña en Rosario) y Ana Álvarez de Irala.","fsUrl":"https://www.familysearch.org/es/tree/person/details/GHFG-CZ4","sourceRef":"FS GHFG-CZ4 (11 fuentes)"},{"id":"G10_ANT_LUD","ahnen":1026,"name":"Antonio Ludueña","dates":"c. 1655 – 1743","place":"Córdoba colonial","placeId":"cordoba","quadrant":"villarruel","status":"candidate","relation":"10.ª generación (FS)","bio":"Poblador del Pago de los Arroyos junto a los Villarroel hacia 1718; dio nombre al Arroyo Ludueña.","fsUrl":"https://www.familysearch.org/es/tree/person/details/LYV8-C7Y","sourceRef":"FS LYV8-C7Y (10 fuentes)"},{"id":"G10_ANA_IRALA","ahnen":1027,"name":"Ana Álvarez de Irala","dates":"c. 1660","place":"Paraguay / Córdoba","placeId":"cordoba","quadrant":"villarruel","status":"candidate","relation":"10.ª generación (FS)","bio":"Esposa de Antonio Ludueña (7 fuentes).","fsUrl":"https://www.familysearch.org/es/tree/person/details/LYV8-89D","sourceRef":"FS LYV8-89D"},{"id":"G11_JUAN_LUD","ahnen":2052,"name":"Juan de Ludueña R. Arroyo","dates":"n. 1613","place":"Córdoba colonial","placeId":"cordoba","quadrant":"villarruel","status":"candidate","relation":"11.ª generación (FS)","bio":"Casado el 30 ago 1650 en la Catedral Ntra. Sra. de la Asunción, Córdoba con Pascuala Gutiérrez Jacome.","fsUrl":"https://www.familysearch.org/es/tree/person/details/2H27-SNS","sourceRef":"FS 2H27-SNS (8 fuentes)"},{"id":"G11_PASCUALA","ahnen":2053,"name":"Pascuala Gutiérrez Jacome","dates":"n. 1630","place":"Córdoba colonial","placeId":"cordoba","quadrant":"villarruel","status":"candidate","relation":"11.ª generación (FS)","bio":"Hija de Blas Gutiérrez y María Jacome; casada en 1650 en la Catedral de Córdoba.","fsUrl":"https://www.familysearch.org/es/tree/person/details/99RN-6M6","sourceRef":"FS 99RN-6M6 (8 fuentes)"},{"id":"G12_MANUEL_RAV","ahnen":4104,"name":"Manuel Rodríguez Ravanal","dates":"1568 – 1648","place":"Funchal, Madeira → Río Segundo","placeId":"madeira","quadrant":"villarruel","status":"candidate","relation":"12.ª generación (FS)","bio":"Nacido en Funchal, Madeira (Portugal); dote de 1590, protocolo AGN 1630 y testamento en Río Segundo, Córdoba (1648).","fsUrl":"https://www.familysearch.org/es/tree/person/details/LBPD-948","sourceRef":"FS LBPD-948 (7 fuentes coloniales)"},{"id":"G12_JUANA_ARROYO","ahnen":4105,"name":"Juana de Arroyo (Ludueña)","dates":"c. 1576 – 1625","place":"Córdoba colonial","placeId":"cordoba","quadrant":"villarruel","status":"candidate","relation":"12.ª generación (FS)","bio":"Casada el 21 sep 1590 en Córdoba con Manuel Rodríguez Ravanal.","fsUrl":"https://www.familysearch.org/es/tree/person/details/M2JZ-R2Q","sourceRef":"FS M2JZ-R2Q (8 fuentes)"},{"id":"G12_BLAS_GUT","ahnen":4106,"name":"Blas Gutiérrez","dates":"c. 1600","place":"Córdoba colonial","placeId":"cordoba","quadrant":"villarruel","status":"candidate","relation":"12.ª generación (FS)","bio":"Documentado en 11 registros parroquiales coloniales de Córdoba.","fsUrl":"https://www.familysearch.org/es/tree/person/details/G46Y-YLR","sourceRef":"FS G46Y-YLR (11 fuentes)"},{"id":"G12_MARIA_JAC","ahnen":4107,"name":"María Jacome","dates":"c. 1604","place":"Córdoba colonial","placeId":"cordoba","quadrant":"villarruel","status":"candidate","relation":"12.ª generación (FS)","bio":"Esposa de Blas Gutiérrez (8 fuentes).","fsUrl":"https://www.familysearch.org/es/tree/person/details/G46B-S9B","sourceRef":"FS G46B-S9B"},{"id":"G13_MANUEL_ROD","ahnen":8208,"name":"Manuel Rodrigues","dates":"c. 1540","place":"Arco da Calheta, Madeira","placeId":"madeira","quadrant":"villarruel","status":"candidate","relation":"13.ª generación (FS)","bio":"Padre de Manuel Rodríguez Ravanal en la isla de Madeira, Portugal.","fsUrl":"https://www.familysearch.org/es/tree/person/details/LHCX-8MJ","sourceRef":"FS LHCX-8MJ (4 fuentes)"},{"id":"G13_INACIA_GOM","ahnen":8209,"name":"Inácia Gomes","dates":"c. 1550","place":"Madeira, Portugal","placeId":"madeira","quadrant":"villarruel","status":"candidate","relation":"13.ª generación (FS)","bio":"Esposa de Manuel Rodrigues en Madeira.","fsUrl":"https://www.familysearch.org/es/tree/person/details/LHCX-8MV","sourceRef":"FS LHCX-8MV"},{"id":"G13_JUAN_LUD","ahnen":8210,"name":"Capt. Juan de Ludueña","dates":"baut. 1556 – 1625","place":"Medina de Rioseco, Valladolid → Cba.","placeId":"espana","quadrant":"villarruel","status":"candidate","relation":"13.ª generación (FS)","bio":"Bautizado el 21 sep 1556 en Medina de Rioseco, Valladolid; licencia de la Casa de Contratación de Sevilla (25 nov 1559); fallecido en Córdoba en 1625.","fsUrl":"https://www.familysearch.org/es/tree/person/details/LTY5-C9G","sourceRef":"FS LTY5-C9G (6 fuentes)"},{"id":"G13_ISABEL_ROS","ahnen":8211,"name":"Isabel de Rosales","dates":"1559 – c. 1582","place":"Santiago del Estero → Córdoba","placeId":"cordoba","quadrant":"villarruel","status":"candidate","relation":"13.ª generación (FS)","bio":"Hija del Capt. Blas de Rosales; casada el 2 nov 1576 en la Catedral de Córdoba con el Capt. Juan de Ludueña.","fsUrl":"https://www.familysearch.org/es/tree/person/details/KJ4G-BYZ","sourceRef":"FS KJ4G-BYZ"},{"id":"G14_PEDRO_LUD","ahnen":16420,"name":"Pedro de Ludueña Gómez","dates":"1522 – 1579","place":"Ocaña, Toledo → Córdoba","placeId":"espana","quadrant":"villarruel","status":"candidate","relation":"14.ª generación (FS)","bio":"Nacido en Ocaña, Toledo; Regidor y Tesorero del Cabildo de Córdoba; fallecido en Córdoba en 1579.","fsUrl":"https://www.familysearch.org/es/tree/person/details/KP7W-G6H","sourceRef":"FS KP7W-G6H (11 fuentes)"},{"id":"G14_JUANA_ARR","ahnen":16421,"name":"Juana de Arroyo Sánchez","dates":"c. 1522","place":"Valladolid, España","placeId":"espana","quadrant":"villarruel","status":"candidate","relation":"14.ª generación (FS)","bio":"Casada c. 1543 en Valladolid con Pedro de Ludueña Gómez.","fsUrl":"https://www.familysearch.org/es/tree/person/details/KJ4G-BQH","sourceRef":"FS KJ4G-BQH (9 fuentes)"},{"id":"G14_BLAS_ROS","ahnen":16422,"name":"Capt. Blas de Rosales","dates":"1514 – 1574","place":"Granada, España → Córdoba","placeId":"espana","quadrant":"villarruel","status":"candidate","relation":"14.ª generación (FS)","bio":"Nacido en Granada; co-fundador de la ciudad de Córdoba junto a Jerónimo Luis de Cabrera en 1573; muerto en Ongamira el 14 feb 1574.","fsUrl":"https://www.familysearch.org/es/tree/person/details/LV8Q-RM7","sourceRef":"FS LV8Q-RM7"},{"id":"G15_LORENZO_LUD","ahnen":32840,"name":"Lorenzo de Ludueña","dates":"c. 1500","place":"Ocaña, Toledo, España","placeId":"espana","quadrant":"villarruel","status":"candidate","relation":"15.ª generación (FS)","bio":"Nombrado en la licencia de pasajeros a Indias de Sevilla (25 nov 1559).","fsUrl":"https://www.familysearch.org/es/tree/person/details/KJ4G-BDR","sourceRef":"Licencia Sevilla 1559"},{"id":"G15_ISABEL_GOM","ahnen":32841,"name":"Isabel Gómez","dates":"c. 1500","place":"Ocaña, Toledo, España","placeId":"espana","quadrant":"villarruel","status":"candidate","relation":"15.ª generación (FS)","bio":"Esposa de Lorenzo de Ludueña en Ocaña, Toledo.","fsUrl":"https://www.familysearch.org/es/tree/person/details/KJ4G-1QC","sourceRef":"Licencia Sevilla 1559"},{"id":"G15_MIGUEL_ARR","ahnen":32842,"name":"Miguel de Arroyo","dates":"c. 1504","place":"Valladolid, España","placeId":"espana","quadrant":"villarruel","status":"candidate","relation":"15.ª generación (FS)","bio":"Padre de Juana de Arroyo Sánchez en Valladolid.","fsUrl":"https://www.familysearch.org/es/tree/person/details/KHBM-CKV","sourceRef":"Licencia Sevilla 1559"},{"id":"G15_CATALINA_SAN","ahnen":32843,"name":"Catalina Sánchez","dates":"c. 1506","place":"Valladolid, España","placeId":"espana","quadrant":"villarruel","status":"candidate","relation":"15.ª generación (FS)","bio":"Madre de Juana de Arroyo Sánchez en Valladolid.","fsUrl":"https://www.familysearch.org/es/tree/person/details/KFNT-8M6","sourceRef":"Licencia Sevilla 1559"}];
+    const ARTIFACTS = [{"id":"DOC01","type":"Esquema familiar","date":"Dic 2026","title":"Diagrama manuscrito — Rama materna","image":"media/rama-materna-palladino-rossi.jpg","summary":"Mapa dibujado a mano por la familia que destrabó la relación exacta entre Juan Palladino × Inés Orso, Antonio Palladino × María Raimondo y Jacinto Rossi × María Magdalena Cadó.","facts":["Juan Palladino × Inés Orso","Antonio Palladino × María Raimondo","Jacinto Rossi × María Magdalena Cadó","Resuelve origen de Orso"],"transcription":"Rama de Jaqui (Jaqueline Palladino) × José: padres Osvaldo Palladino y Judit Rossi. Padres de Osvaldo: Juan Palladino e Inés Orso. Padres de Juan: Antonio Palladino y María Raimondo. Padres de Judit: Jacinto Rossi y María Magdalena Cadó.","citation":"Archivo personal · archive/rama-materna-palladino-rossi.jpg (Fuente S003)","linkedIds":["I003","I006","I007","I012","I018","I017","I013","I014","I015"]},{"id":"DOC02","type":"Confirmación parroquial","date":"10 jul 1914","title":"Capilla de Inriville (Yurriville) — Familia Paladino","image":"","summary":"Registro original no indexado hallado por Full-Text Search en el libro de Confirmaciones de Cruz Alta (folios 176–177), donde se confirman juntos tres hijos de Antonio Paladino y María Antonia Raimondo.","facts":["10 de julio de 1914","Juan Paladino (11 años · c. 1903)","María (12) y Luís (9)","Padrinos: Domingo Raimondi y María de Biasi"],"transcription":"Capilla de Yurriville (Inriville), 10 de julio de 1914: Juan Paladino (11 años), María Paladino (12 años) y Luís Paladino (9 años), hijos legítimos de Antonio Paladino y María Antonia Reimandi/Remondi/Remondo. Padrinos: Domingo Raimondi, María de Biasi y Luís Remonde (24 años).","citation":"FamilySearch · Parroquia Ntra. Sra. del Rosario, Cruz Alta, Confirmaciones 1903–1922, Im. 98 (ARK S3HY-65J9-Z4L)","url":"https://www.familysearch.org/ark:/61903/3:1:S3HY-65J9-Z4L","linkedIds":["I012","I017","I013","I019","I020"]},{"id":"DOC03","type":"Registro civil italiano","date":"11 jul 1882","title":"Nacimiento de Mariantonia Raimondo en Campobasso","image":"","summary":"Acta civil del Archivio di Stato di Campobasso (Molise, Italia) que fija el comune exacto de la rama Raimondo–Di Biase y conecta con su hermano Luigi (1889), padrino en Inriville en 1914.","facts":["11 de julio de 1882","Campobasso, Molise, Italia","Padres: Domenico Raimondo × Maria Di Biase","4 hermanos documentados (1881–1889)"],"transcription":"Stato Civile di Campobasso, Nati 1882: Mariantonia Raimondo, nacida el 11 de julio de 1882 en Campobasso, hija de Domenico Raimondo y Maria Di Biase. Hermanos registrados en el mismo comune: Luigi (1881), Pasquale (1886) y Luigi (1889).","citation":"FamilySearch · Italia, Campobasso, Stato Civile 1809–1918 (ARK KDG2-1T3)","url":"https://www.familysearch.org/ark:/61903/1:1:KDG2-1T3?lang=es","linkedIds":["I013","I019","I020"]},{"id":"DOC04","type":"Confirmación parroquial","date":"10 jul 1914","title":"Capilla del Saladillo — Inés Orso (y origen Carrara)","image":"","summary":"Confirmación realizada el mismo día que los Paladino en la capilla vecina del Saladillo (folio 204, #68), registrando a Inés, hija de Juan B. Orso y Teresa Dessotti.","facts":["10 de julio de 1914","Capilla del Saladillo, Cruz Alta","Juan B. Orso × Teresa Dessotti","Abuelos de Carrara · Barco Singapore (1885)"],"transcription":"Capilla del Saladillo, 10 de julio de 1914, entrada #68: Inés, hija de Juan B. Orso (n. 1887 Santa Teresa) y Teresa Dessotti (n. 1890 San José de la Esquina, casados en Cruz Alta en 1912). Nietos de Giorgio Orso y Annunziata Maula (Carrara, Toscana, arribados el 7 ene 1885 en el barco Singapore).","citation":"FamilySearch · Cruz Alta, Confirmaciones 1903–1922, folio 204 (ARK S3HY-65J9-ZQL)","url":"https://www.familysearch.org/ark:/61903/3:1:S3HY-65J9-ZQL","linkedIds":["I018","G4_JUAN_ORSO","G4_TERESA_DES","G5_GIORGIO_ORSO","G5_ANNUNZIATA"]},{"id":"DOC05","type":"Matrimonio colonial","date":"5 nov 1718","title":"Catedral de Santa Fe — Joseph González de Villarroel × Ana Ludueña","image":"","summary":"Manuscrito original colonial leído directamente de la imagen 134 (DGS 004482420). Une el linaje Villarroel con la familia de Antonio Ludueña en el nacimiento del Pago de los Arroyos (Rosario).","facts":["5 de noviembre de 1718","Catedral Todos los Santos, Santa Fe","Testigos: Jerónimo Barreto y Bernardina de Almirón","Defunción 1769 en Rosario"],"transcription":"«En sinco dias del mes de Nouiembre de 1718 case y uele... a Joseph Gonzalez de Villa Roel con Ana de Ludueña... testigos Jeronimo Barreto, Bernardina de Almiron su muger». Firma: Mro. Gonzalez Bautista.","citation":"FamilySearch · Santa Fe, Registros Parroquiales 1634–2003, Im. 134 (ARK S3HT-65P9-Y7Q)","url":"https://www.familysearch.org/ark:/61903/3:1:S3HT-65P9-Y7Q?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3AXF51-NYR&action=view","linkedIds":["G9_JOSEPH_VIL","G9_ANA_LUD","G10_ANT_LUD","G8_IGNACIO"]}];
+    const PLACES = [{"id":"inriville","short":"Inriville","name":"Inriville","region":"Depto. Marcos Juárez, Córdoba","span":"1914 – 2026","x":300,"y":482,"dx":0,"dy":26,"note":"Corazón moderno de las cuatro ramas familiares. Confirmación de los Paladino en 1914 y nacimiento de José Luis y Jaqueline en 1963."},{"id":"cruzalta","short":"Cruz Alta","name":"Cruz Alta / Saladillo","region":"Marcos Juárez, Cba. · S. José de la Esquina, SF","span":"1890 – 1925","x":365,"y":472,"dx":26,"dy":22,"note":"Parroquia cabecera donde se casaron Teresa Pogliano (1912) y Juan B. Orso × Teresa Dessotti (1912), y donde se confirmó Inés Orso (1914)."},{"id":"bellville","short":"Monte Maíz","name":"Monte Maíz / Bell Ville / Casilda","region":"Corredor Unión (Cba.) – Caseros (SF)","span":"1888 – 1907","x":245,"y":454,"dx":-26,"dy":22,"note":"Corredor de la familia Geremía–Mariano: Juana bautizada en Monte Maíz/Bell Ville (1904), Filomena en San José de la Esquina (1906) y Rafael Félix en Casilda (1907)."},{"id":"rosario","short":"Rosario","name":"Rosario / Serodino / San Lorenzo","region":"Sur de Santa Fe (Pago de los Arroyos)","span":"1718 – 1898","x":382,"y":418,"dx":26,"dy":4,"note":"Asentamiento histórico de los Villarroel, Ludueña, Baigorri y Medina desde 1718; bautismo de José Deolindo Villarroel en Serodino (1894)."},{"id":"cordoba","short":"Córdoba","name":"Córdoba Colonial","region":"Ciudad de Córdoba y Río Segundo","span":"1573 – 1700","x":256,"y":392,"dx":-16,"dy":-20,"note":"Co-fundación en 1573 (Blas de Rosales), Cabildo (Pedro de Ludueña), matrimonios en la Catedral en 1576, 1590 y 1650."},{"id":"espana","short":"España","name":"Ocaña, Valladolid y Granada","region":"Castilla y Andalucía, España","span":"1500 – 1559","x":552,"y":174,"dx":-12,"dy":-20,"note":"Raíz ibérica más antigua documentada: Lorenzo de Ludueña (Ocaña ~1500), Miguel de Arroyo (Valladolid ~1504), Blas de Rosales (Granada 1514) y licencia de Indias de 1559."},{"id":"madeira","short":"Madeira","name":"Funchal / Arco da Calheta","region":"Isla de Madeira, Portugal","span":"1540 – 1568","x":486,"y":224,"dx":0,"dy":26,"note":"Origen portugués de Manuel Rodrigues (~1540) y su hijo Manuel Rodríguez Ravanal (1568), emigrado a Córdoba antes de 1590."},{"id":"chivasso","short":"Chivasso","name":"Chivasso, Torino","region":"Piamonte, Italia","span":"1750 – 1889","x":622,"y":122,"dx":0,"dy":-20,"note":"Cuna de los Cena, Pogliano y Foresto (Diócesis de Ivrea). Matrimonio de Angelo Pogliano × Anna Maria Cena el 28 abr 1889 antes de viajar a Argentina."},{"id":"carrara","short":"Carrara","name":"Carrara, Massa-Carrara","region":"Toscana, Italia","span":"1843 – 1885","x":660,"y":158,"dx":34,"dy":-6,"note":"Origen de Giorgio Orso (1843) y Annunziata Maula (1854), emigrados desde Génova a Buenos Aires en el vapor Singapore (7 ene 1885)."},{"id":"campobasso","short":"Campobasso","name":"Campobasso","region":"Molise, Italia","span":"1850 – 1890","x":702,"y":196,"dx":0,"dy":26,"note":"Origen confirmado de Domenico Raimondo × Maria Di Biase y nacimiento de Mariantonia Raimondo (11 jul 1882) y Luigi (1889)."}];
+    const TIMELINE = [{"year":"1500 – 1559","title":"De Toledo, Valladolid y Madeira hacia América","kind":"story","text":"Lorenzo de Ludueña en Ocaña y Miguel de Arroyo en Valladolid aparecen en la licencia de pasajeros a Indias de 1559. En 1573 el capitán Blas de Rosales co-funda la ciudad de Córdoba, y en 1590 Manuel Rodríguez Ravanal (nacido en Madeira) se casa en Córdoba con Juana de Arroyo.","ids":["G15_LORENZO_LUD","G14_PEDRO_LUD","G14_BLAS_ROS","G12_MANUEL_RAV"]},{"year":"1718","title":"El Arroyo Ludueña y el Pago de los Arroyos","kind":"story","text":"El 5 de noviembre de 1718 se casan en la Catedral de Santa Fe Joseph González de Villarroel y Ana Francisca Ludueña. Sus familias se asientan juntas en el futuro Rosario, donde durante cinco generaciones permanecen los Villarroel, Moreyra, Ayrala, Medina y Baigorri.","ids":["G9_JOSEPH_VIL","G9_ANA_LUD","G10_ANT_LUD","G7_FRANCISCO","G6_CIPRIANO_1799"]},{"year":"1786 – 1889","title":"Un siglo en Chivasso, Piamonte","kind":"story","text":"En Chivasso (Torino) nacen Mattia Cena (1786), su hijo Antonio Cena (1839) y su nieta Anna Maria Cena (1867). El 28 de abril de 1889 Anna Maria se casa allí con Angelo Pogliano antes de cruzar el Atlántico hacia Santa Fe y Cruz Alta.","ids":["G6_MATTIA_CENA","G5_ANT_CENA","G4_ANA","G4_ANGEL"]},{"year":"1882 – 1885","title":"Campobasso y el vapor Singapore desde Carrara","kind":"story","text":"En 1882 nace Mariantonia Raimondo en Campobasso (Molise), hija de Domenico Raimondo y Maria Di Biase. Tres años después, el 7 de enero de 1885, Giorgio Orso y Annunziata Maula (de Carrara, Toscana) desembarcan en Buenos Aires a bordo del Singapore.","ids":["I013","I019","I020","G5_GIORGIO_ORSO","G5_ANNUNZIATA"]},{"year":"1894 – 1904","title":"El corredor Serodino – Monte Maíz – Cruz Alta","kind":"event","text":"En 1894 nacen en la misma parroquia de Serodino José Deolindo Villarroel (marzo) y Teresa Poliano Cena (agosto). En 1904 nace Juana Geremía en Monte Maíz (a 25 km de Inriville).","ids":["I010","I011","G4_RAFAEL"]},{"year":"10 jul 1914","title":"Un mismo día en las capillas de Inriville y Saladillo","kind":"story","text":"El 10 de julio de 1914 el obispo visita las capillas rurales de Cruz Alta: en Inriville (Yurriville) se confirman Juan Paladino (11 años) y sus hermanos junto a sus abuelos Raimondo–Di Biase; ese mismo día, en el vecino Saladillo, se confirma Inés Orso (futura esposa de Juan).","ids":["I012","I017","I013","I018","G4_JUAN_ORSO"]},{"year":"1933 – 1963","title":"Las cuatro ramas convergen en Inriville","kind":"event","text":"Nacen los cuatro abuelos —Osvaldo Palladino (~1933), Yudith Rossi (~1935), Deolindo Eldo Villarruel (~1938) y Olga Pogliano (~1941)— y en 1963 nacen en Inriville José Luis Villarruel y Jaqueline María Alejandra Palladino.","ids":["I004","I005","I006","I007","I002","I003","I001"]}];
+
+    const byId = new Map(PEOPLE.map(p => [p.id, p]));
+    const byAhnen = new Map(PEOPLE.map(p => [p.ahnen, p]));
+
+    const QUAD_COLORS = {
+      root: ["#fef6e4", "#c48a1e"],
+      villarruel: ["#dfeefb", "#2b6cb0"],
+      pogliano: ["#e2f3e4", "#2f7d36"],
+      palladino: ["#fbe4e3", "#c03f3a"],
+      rossi: ["#fcedd6", "#c97716"],
+    };
+
+    // 1. DOCK NAVIGATION
+    const dockTabs = document.querySelectorAll(".dock-tab");
+    const panels = document.querySelectorAll(".view-panel");
+    function switchView(name, updateHash = true) {
+      const valid = ["fan", "docs", "timeline", "places", "story"];
+      if (!valid.includes(name)) name = "fan";
+      dockTabs.forEach(t => t.classList.toggle("is-active", t.dataset.view === name));
+      panels.forEach(p => p.classList.toggle("is-active", p.id === "view-" + name));
+      if (updateHash && location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+      if (name === "fan") requestAnimationFrame(resetFan);
+    }
+    dockTabs.forEach(t => t.addEventListener("click", () => switchView(t.dataset.view)));
+    window.addEventListener("hashchange", () => switchView(location.hash.replace("#", ""), false));
+
+    // 2. SEMICIRCULAR RADIAL FAN CHART (16 GENERACIONES)
+    const fanSvg = document.getElementById("fan-svg");
+    const fanViewport = document.getElementById("fan-viewport");
+    const fanDepthSel = document.getElementById("fan-depth");
+    const fanTooltip = document.getElementById("fan-tooltip");
+
+    function polar(cx, cy, r, angleDeg) {
+      const rad = (angleDeg * Math.PI) / 180;
+      return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+    }
+
+    function wedgePath(cx, cy, rIn, rOut, a0, a1) {
+      const [x0, y0] = polar(cx, cy, rOut, a0);
+      const [x1, y1] = polar(cx, cy, rOut, a1);
+      const [x2, y2] = polar(cx, cy, rIn, a1);
+      const [x3, y3] = polar(cx, cy, rIn, a0);
+      const large = Math.abs(a1 - a0) > 180 ? 1 : 0;
+      return `M ${x0} ${y0} A ${rOut} ${rOut} 0 ${large} 1 ${x1} ${y1} L ${x2} ${y2} A ${rIn} ${rIn} 0 ${large} 0 ${x3} ${y3} Z`;
+    }
+
+    function renderFan(maxGen) {
+      const cx = 600, cy = 620;
+      const baseR = maxGen <= 6 ? 78 : 64;
+      const ringW = maxGen <= 6 ? 88 : maxGen <= 10 ? 52 : 34;
+      let out = "";
+
+      // Anillos guía sutiles
+      for (let g = 1; g < maxGen; g++) {
+        const r = baseR + g * ringW;
+        out += `<path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="#e6dfd1" stroke-width="0.9" stroke-dasharray="3 3" />`;
+      }
+
+      // Dibujar cada persona real según su número Ahnentafel
+      for (const p of PEOPLE) {
+        const gen = Math.floor(Math.log2(p.ahnen));
+        if (gen >= maxGen) continue;
+        const [fill, stroke] = QUAD_COLORS[p.quadrant] || ["#eee", "#666"];
+
+        if (p.ahnen === 1) {
+          out += `
+            <g class="fan-node" data-id="${p.id}">
+              <circle cx="${cx}" cy="${cy}" r="${baseR}" fill="${fill}" stroke="${stroke}" stroke-width="2.5" style="cursor:pointer;" />
+              <text x="${cx}" y="${cy - 6}" text-anchor="middle" font-family="Newsreader,serif" font-size="${maxGen <= 6 ? 16 : 14}" font-weight="700" fill="#1c1b18">Santiago</text>
+              <text x="${cx}" y="${cy + 13}" text-anchor="middle" font-size="${maxGen <= 6 ? 11.5 : 10}" fill="#7a5410" font-weight="600">Villarruel Palladino</text>
+            </g>`;
+          continue;
+        }
+
+        const slots = Math.pow(2, gen);
+        const idx = p.ahnen - slots;
+        const rawSpan = 180 / slots;
+        const rawCenter = 180 + (idx + 0.5) * rawSpan;
+        const visualSpan = Math.max(rawSpan, gen >= 8 ? 5.5 : rawSpan);
+        const a0 = Math.max(180, rawCenter - visualSpan / 2);
+        const a1 = Math.min(360, rawCenter + visualSpan / 2);
+
+        const rIn = baseR + (gen - 1) * ringW;
+        const rOut = baseR + gen * ringW;
+        const midR = (rIn + rOut) / 2;
+        const d = wedgePath(cx, cy, rIn, rOut, a0, a1);
+        const midA = (a0 + a1) / 2;
+        const [lx, ly] = polar(cx, cy, midR, midA);
+
+        // Decidir orientación y truncamiento estricto para CERO superposiciones
+        const arcLen = midR * ((a1 - a0) * Math.PI / 180);
+        let labelMarkup = "";
+
+        if (gen <= 3) {
+          const fs = maxGen <= 6 ? (gen === 1 ? 13 : gen === 2 ? 12 : 10.5) : (gen === 1 ? 10.5 : 8.8);
+          const maxChars = Math.max(6, Math.floor((arcLen - 12) / (fs * 0.56)));
+          const rot = midA - 270;
+          const cleanName = p.name.replace(/\s*\([^)]*\)/g, "");
+          const txt = cleanName.length > maxChars ? cleanName.slice(0, maxChars - 1) + "…" : cleanName;
+          const showYear = maxGen <= 6 && gen <= 2;
+          labelMarkup = showYear
+            ? `<text x="${lx}" y="${ly - 6}" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rot}, ${lx}, ${ly})" class="fan-label" font-size="${fs}" font-weight="600">${txt}</text><text x="${lx}" y="${ly + 10}" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rot}, ${lx}, ${ly})" class="fan-label" font-size="${fs - 2}" fill="#5b5447">${p.dates}</text>`
+            : `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rot}, ${lx}, ${ly})" class="fan-label" font-size="${fs}">${txt}</text>`;
+        } else if ((maxGen <= 6 && gen <= 5) || (maxGen <= 10 && gen === 4)) {
+          // Orientación RADIAL para anillos 4-5: cero colisiones entre vecinos
+          const fs = maxGen <= 6 ? (gen === 4 ? 9.5 : 8.2) : 7.4;
+          const maxChars = Math.max(5, Math.floor((ringW - 10) / (fs * 0.54)));
+          const cleanName = p.name.replace(/\s*\([^)]*\)/g, "");
+          const txt = cleanName.length > maxChars ? cleanName.slice(0, maxChars - 1) + "…" : cleanName;
+          const radialRot = midA < 270 ? midA - 180 : midA;
+          labelMarkup = `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" transform="rotate(${radialRot}, ${lx}, ${ly})" class="fan-label" font-size="${fs}">${txt}</text>`;
+        }
+
+        out += `
+          <g class="fan-node" data-id="${p.id}">
+            <path d="${d}" fill="${fill}" stroke="${stroke}" class="fan-wedge${p.status === 'candidate' ? ' is-candidate' : ''}" />
+            ${labelMarkup}
+          </g>`;
+      }
+
+      fanSvg.innerHTML = out;
+      fanSvg.querySelectorAll(".fan-node").forEach((el) => {
+        const p = byId.get(el.dataset.id);
+        if (!p) return;
+        el.addEventListener("click", (e) => { if (!fanMoved) { e.stopPropagation(); openPerson(p.id); } });
+        el.addEventListener("mouseenter", (e) => {
+          fanTooltip.textContent = `${p.name} · ${p.dates} · ${p.place}`;
+          fanTooltip.hidden = false;
+        });
+        el.addEventListener("mousemove", (e) => {
+          fanTooltip.style.left = Math.min(window.innerWidth - 260, e.clientX + 12) + "px";
+          fanTooltip.style.top = Math.max(12, e.clientY - 34) + "px";
+        });
+        el.addEventListener("mouseleave", () => { fanTooltip.hidden = true; });
+      });
+    }
+
+    // 60fps Pinch-to-Zoom + Pan para el Abanico
+    let fScale = 1, fTx = 0, fTy = 0, fanMoved = false;
+    function applyFan(anim = false) {
+      fanSvg.style.transition = anim ? "transform 260ms cubic-bezier(0.22,1,0.36,1)" : "none";
+      fanSvg.style.transform = `translate3d(${fTx}px, ${fTy}px, 0) scale(${fScale})`;
+    }
+    function resetFan() {
+      const vw = fanViewport.clientWidth;
+      const vh = fanViewport.clientHeight;
+      fScale = Math.min((vw - 16) / 1180, (vh - 110) / 650);
+      fScale = Math.max(0.32, Math.min(1.15, fScale));
+      fTx = (vw - 1200 * fScale) / 2;
+      fTy = (vh - 680 * fScale) / 2 + 12;
+      applyFan(true);
+    }
+    fanDepthSel.addEventListener("change", () => { renderFan(Number(fanDepthSel.value)); resetFan(); });
+    document.getElementById("fan-reset").addEventListener("click", resetFan);
+
+    let fDrag = false, fSx = 0, fSy = 0, fPinchD = 0, fMidX = 0, fMidY = 0;
+    fanViewport.addEventListener("mousedown", (e) => { fDrag = true; fanMoved = false; fSx = e.clientX; fSy = e.clientY; });
+    window.addEventListener("mouseup", () => { fDrag = false; });
+    window.addEventListener("mousemove", (e) => {
+      if (!fDrag) return;
+      const dx = e.clientX - fSx, dy = e.clientY - fSy;
+      if (Math.hypot(dx, dy) > 3) fanMoved = true;
+      fTx += dx; fTy += dy; fSx = e.clientX; fSy = e.clientY; applyFan(false);
+    });
+    fanViewport.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const factor = Math.exp(-e.deltaY * 0.002);
+      const next = Math.min(3.5, Math.max(0.28, fScale * factor));
+      const r = next / fScale;
+      const rect = fanViewport.getBoundingClientRect();
+      const cx = e.clientX - rect.left, cy = e.clientY - rect.top;
+      fTx = cx - (cx - fTx) * r; fTy = cy - (cy - fTy) * r; fScale = next; applyFan(false);
+    }, { passive: false });
+
+    fanViewport.addEventListener("touchstart", (e) => {
+      fanMoved = false;
+      if (e.touches.length === 1) { fSx = e.touches[0].clientX; fSy = e.touches[0].clientY; }
+      else if (e.touches.length === 2) {
+        fanMoved = true;
+        fPinchD = Math.hypot(e.touches[1].clientX - e.touches[0].clientX, e.touches[1].clientY - e.touches[0].clientY);
+        fMidX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        fMidY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+      }
+    }, { passive: true });
+    fanViewport.addEventListener("touchmove", (e) => {
+      e.preventDefault();
+      if (e.touches.length === 1) {
+        const dx = e.touches[0].clientX - fSx, dy = e.touches[0].clientY - fSy;
+        if (Math.hypot(dx, dy) > 3) fanMoved = true;
+        fTx += dx; fTy += dy; fSx = e.touches[0].clientX; fSy = e.touches[0].clientY; applyFan(false);
+      } else if (e.touches.length === 2) {
+        const d = Math.hypot(e.touches[1].clientX - e.touches[0].clientX, e.touches[1].clientY - e.touches[0].clientY);
+        const mx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        const my = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        if (fPinchD > 0) {
+          const next = Math.min(3.5, Math.max(0.28, fScale * (d / fPinchD)));
+          const r = next / fScale;
+          fTx = mx - (fMidX - fTx) * r; fTy = my - (fMidY - fTy) * r; fScale = next; applyFan(false);
+        }
+        fPinchD = d; fMidX = mx; fMidY = my;
+      }
+    }, { passive: false });
+
+    // 3. PERSON DRAWER (con "Camino hasta Santiago" + Historia / Familia / Fuentes)
+    const drawer = document.getElementById("person-drawer");
+    let currentPerson = null, currentPdTab = "bio";
+
+    function buildPathToRoot(person) {
+      const chain = [];
+      let cur = person.ahnen;
+      while (cur >= 1) {
+        const node = byAhnen.get(cur);
+        if (node) chain.push(node);
+        cur = Math.floor(cur / 2);
+      }
+      return chain;
+    }
+
+    function renderPersonTab() {
+      if (!currentPerson) return;
+      const body = document.getElementById("pd-body");
+      const p = currentPerson;
+      if (currentPdTab === "bio") {
+        body.innerHTML = `<p style="margin:0 0 0.7rem;">${p.bio}</p><p style="margin:0; font-size:0.8rem; color:var(--muted);">Lugar: <strong>${p.place}</strong></p>`;
+      } else if (currentPdTab === "fam") {
+        const father = byAhnen.get(p.ahnen * 2);
+        const mother = byAhnen.get(p.ahnen * 2 + 1);
+        const child = p.ahnen > 1 ? byAhnen.get(Math.floor(p.ahnen / 2)) : null;
+        const spouse = p.ahnen > 1 ? byAhnen.get(p.ahnen % 2 === 0 ? p.ahnen + 1 : p.ahnen - 1) : null;
+        const rows = [
+          father ? ["Padre", father] : null,
+          mother ? ["Madre", mother] : null,
+          spouse ? ["Cónyuge", spouse] : null,
+          child ? ["Hijo/a", child] : null,
+        ].filter(Boolean);
+        body.innerHTML = rows.length
+          ? `<div class="pd-link-row">${rows.map(([lbl, rel]) => `<button type="button" class="pd-rel-btn" data-open="${rel.id}"><strong>${lbl}:</strong> ${rel.name} <span style="color:var(--muted)">(${rel.dates})</span></button>`).join("")}</div>`
+          : `<p style="color:var(--muted)">Sin vínculos adicionales cargados en este nivel.</p>`;
+        body.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => openPerson(b.dataset.open)));
+      } else {
+        body.innerHTML = `
+          <p style="margin:0 0 0.7rem;"><strong>Referencia:</strong> ${p.sourceRef || "Archivo familiar"}</p>
+          ${p.fsUrl ? `<a href="${p.fsUrl}" target="_blank" rel="noopener" class="pill-btn" style="background:var(--accent);color:#fff;border-color:var(--accent);">Ver acta en FamilySearch ↗</a>` : ""}
+        `;
+      }
+    }
+
+    function openPerson(id) {
+      const p = byId.get(id);
+      if (!p) return;
+      currentPerson = p;
+      const initials = p.name.split(" ").filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+      document.getElementById("pd-avatar").textContent = initials;
+      document.getElementById("pd-name").textContent = p.name;
+      document.getElementById("pd-sub").textContent = `${p.relation} · ${p.dates}`;
+      const chain = buildPathToRoot(p);
+      document.getElementById("pd-path-title").textContent = `Camino hasta Santiago (${chain.length - 1} saltos)`;
+      document.getElementById("pd-path-body").innerHTML = chain.map((n, i) => `${i > 0 ? " → " : ""}<a href="#" data-jump-id="${n.id}">${n.name}</a>`).join("");
+      document.getElementById("pd-path-body").querySelectorAll("[data-jump-id]").forEach(a => {
+        a.addEventListener("click", (e) => { e.preventDefault(); openPerson(a.dataset.jumpId); });
+      });
+      renderPersonTab();
+      drawer.hidden = false;
+    }
+
+    document.getElementById("pd-close").addEventListener("click", () => { drawer.hidden = true; });
+    document.querySelectorAll(".pd-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".pd-tab").forEach(t => t.classList.remove("is-active"));
+        tab.classList.add("is-active");
+        currentPdTab = tab.dataset.pdtab;
+        renderPersonTab();
+      });
+    });
+
+    // 4. DOCUMENTOS & DARK-ROOM MODAL
+    const docGrid = document.getElementById("doc-grid");
+    const darkModal = document.getElementById("dark-modal");
+    docGrid.innerHTML = ARTIFACTS.map(d => `
+      <article class="doc-card" data-doc="${d.id}">
+        <div class="doc-thumb">
+          ${d.image ? `<img src="${d.image}" alt="${d.title}" loading="lazy" />` : `<div class="doc-thumb-folio">“${d.transcription.slice(0, 120)}…”</div>`}
+        </div>
+        <div class="doc-body">
+          <div class="doc-meta">${d.type} · ${d.date}</div>
+          <h3>${d.title}</h3>
+          <p>${d.summary}</p>
+        </div>
+      </article>`).join("");
+
+    docGrid.querySelectorAll(".doc-card").forEach(c => {
+      c.addEventListener("click", () => {
+        const d = ARTIFACTS.find(x => x.id === c.dataset.doc);
+        if (!d) return;
+        document.getElementById("dm-left").innerHTML = d.image
+          ? `<img src="${d.image}" alt="${d.title}" />`
+          : `<div class="dm-manuscript-box"><div style="font-family:Inter,sans-serif;font-size:0.75rem;color:#a89f8f;text-transform:uppercase;margin-bottom:0.7rem;">Transcripción verificada</div>${d.transcription}</div>`;
+        document.getElementById("dm-right").innerHTML = `
+          <div><div class="doc-meta" style="color:#89c2a3;">${d.type} · ${d.date}</div><h2 style="font-family:var(--font-serif);margin:4px 0 6px;">${d.title}</h2><p style="font-size:0.88rem;color:#c9c1b4;margin:0;">${d.summary}</p></div>
+          <div><div style="font-size:0.75rem;text-transform:uppercase;color:#9c9589;margin-bottom:6px;">Hechos clave</div><div class="fact-chips">${d.facts.map(f => `<span class="fact-chip">◎ ${f}</span>`).join("")}</div></div>
+          <div><div style="font-size:0.75rem;text-transform:uppercase;color:#9c9589;margin-bottom:6px;">Personas vinculadas</div><div class="linked-chips">${d.linkedIds.map(id => { const p = byId.get(id); return p ? `<button type="button" class="linked-chip" data-p="${p.id}">${p.name}</button>` : ""; }).join("")}</div></div>
+          ${d.url ? `<div><a href="${d.url}" target="_blank" rel="noopener" class="pill-btn" style="background:#2d5a43;color:#fff;border-color:#2d5a43;">Abrir imagen original en FamilySearch ↗</a></div>` : ""}
+          <div class="dm-cite">${d.citation}</div>
+        `;
+        document.getElementById("dm-right").querySelectorAll("[data-p]").forEach(b => {
+          b.addEventListener("click", () => { darkModal.hidden = true; openPerson(b.dataset.p); });
+        });
+        darkModal.hidden = false;
+      });
+    });
+    document.getElementById("dm-close").addEventListener("click", () => { darkModal.hidden = true; });
+
+    // 5. TIMELINE
+    const tlFeed = document.getElementById("tl-feed");
+    function renderTimeline(filter) {
+      const list = filter === "story" ? TIMELINE.filter(x => x.kind === "story") : TIMELINE;
+      tlFeed.innerHTML = list.map(ev => `
+        <article class="tl-entry">
+          <div class="tl-year">${ev.year}</div>
+          <h3>${ev.title}</h3>
+          <p>${ev.text}</p>
+          <div class="fact-chips">${ev.ids.map(id => { const p = byId.get(id); return p ? `<button type="button" class="person-tag" data-p="${p.id}">${p.name}</button>` : ""; }).join("")}</div>
+        </article>`).join("");
+      tlFeed.querySelectorAll("[data-p]").forEach(b => b.addEventListener("click", () => openPerson(b.dataset.p)));
+    }
+    document.querySelectorAll("[data-tl]").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("[data-tl]").forEach(x => x.classList.remove("is-active"));
+      b.classList.add("is-active");
+      renderTimeline(b.dataset.tl);
+    }));
+
+    // 6. PLACES MAP & DRAWER
+    const mapPinsG = document.getElementById("map-pins");
+    const placeDrawer = document.getElementById("place-drawer");
+    let activePlaceId = "inriville";
+
+    function renderPlaces() {
+      mapPinsG.innerHTML = PLACES.map(pl => {
+        const count = PEOPLE.filter(p => p.placeId === pl.id).length;
+        const isSel = pl.id === activePlaceId;
+        return `
+          <g class="map-pin" data-pl="${pl.id}" transform="translate(${pl.x}, ${pl.y})">
+            <circle r="${isSel ? 16 : 12.5}" fill="${isSel ? '#a66b24' : '#252420'}" stroke="#fff" stroke-width="2" />
+            <text y="4" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">${count}</text>
+            <text x="${pl.dx || 0}" y="${pl.dy || 26}" text-anchor="middle" fill="#1c1b18" font-size="11" font-weight="600" paint-order="stroke" stroke="#e6eff4" stroke-width="3">${pl.short || pl.name}</text>
+          </g>`;
+      }).join("");
+      mapPinsG.querySelectorAll(".map-pin").forEach(g => g.addEventListener("click", () => { activePlaceId = g.dataset.pl; renderPlaces(); }));
+
+      const pl = PLACES.find(x => x.id === activePlaceId) || PLACES[0];
+      const rel = PEOPLE.filter(p => p.placeId === pl.id);
+      placeDrawer.innerHTML = `
+        <div class="doc-meta">${pl.region} · ${pl.span}</div>
+        <h2>${pl.name}</h2>
+        <p style="font-size:0.86rem;color:var(--muted);margin:0.3rem 0 0.9rem;">${pl.note}</p>
+        <div style="font-size:0.76rem;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">${rel.length} personas vinculadas</div>
+        ${rel.map(p => `<div class="place-person-row" data-p="${p.id}"><div><strong>${p.name}</strong><div style="font-size:0.78rem;color:var(--muted);">${p.relation}</div></div><span style="font-size:0.78rem;color:var(--accent);font-weight:600;">${p.dates}</span></div>`).join("")}
+      `;
+      placeDrawer.querySelectorAll("[data-p]").forEach(r => r.addEventListener("click", () => openPerson(r.dataset.p)));
+    }
+
+    // 7. FOOTNOTES IN STORY
+    document.querySelectorAll(".fn").forEach(el => {
+      el.addEventListener("click", () => {
+        const target = document.getElementById("fn-" + el.dataset.fn);
+        if (target) { target.scrollIntoView({ behavior: "smooth", block: "center" }); target.style.color = "#1c1b18"; setTimeout(() => { target.style.color = ""; }, 1800); }
+      });
+    });
+
+    // 8. COMMAND SEARCH (⌘K)
+    const cmdModal = document.getElementById("cmd-modal");
+    const cmdInput = document.getElementById("cmd-input");
+    const cmdResults = document.getElementById("cmd-results");
+
+    function renderSearch(q) {
+      const s = (q || "").trim().toLowerCase();
+      const hits = PEOPLE.filter(p => !s || `${p.name} ${p.dates} ${p.place} ${p.relation}`.toLowerCase().includes(s)).slice(0, 14);
+      cmdResults.innerHTML = hits.map(p => `
+        <button type="button" class="cmd-item" data-p="${p.id}">
+          <div><strong>${p.name}</strong><span>${p.relation} · ${p.place}</span></div>
+          <span style="color:var(--accent);font-weight:600;">${p.dates}</span>
+        </button>`).join("") || `<div style="padding:1rem;color:var(--muted);font-size:0.88rem;">Sin resultados para "${q}"</div>`;
+      cmdResults.querySelectorAll("[data-p]").forEach(b => b.addEventListener("click", () => { cmdModal.hidden = true; openPerson(b.dataset.p); }));
+    }
+
+    function openSearch() { cmdModal.hidden = false; cmdInput.value = ""; renderSearch(""); setTimeout(() => cmdInput.focus(), 30); }
+    document.getElementById("open-search").addEventListener("click", openSearch);
+    cmdInput.addEventListener("input", () => renderSearch(cmdInput.value));
+    cmdModal.addEventListener("click", (e) => { if (e.target === cmdModal) cmdModal.hidden = true; });
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); }
+      if (e.key === "Escape") { cmdModal.hidden = true; darkModal.hidden = true; drawer.hidden = true; }
+    });
+
+    // INIT
+    renderFan(6);
+    resetFan();
+    renderTimeline("all");
+    renderPlaces();
+    if (location.hash) switchView(location.hash.replace("#", ""), false);
+    window.addEventListener("resize", () => { if (document.getElementById("view-fan").classList.contains("is-active")) resetFan(); });
+  </script>
+</body>
+</html>
