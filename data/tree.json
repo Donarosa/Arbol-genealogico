@@ -158,16 +158,17 @@
       "id": "I008",
       "generation": 3,
       "generation_label": "III — Bisabuelo (línea Pogliano)",
-      "given_name": null,
+      "given_name": "José Isidro",
       "surname": "Pogliano",
       "sex": "M",
       "living": false,
-      "birth": { "date": null, "place": "Lombardía, Italia (hipótesis por apellido)" },
+      "birth": { "date": "23 AUG 1896", "place": "Totoras, Iriondo, Santa Fe, Argentina (bautismo FS G5T8-1KQ)" },
       "death": { "date": null, "place": null },
-      "origin_region": "Lombardía, Italia",
-      "proof_level": "possible",
-      "sources": ["S001"],
-      "research_gaps": ["Nombre completo", "Comune exacto en Lombardía/Piamonte", "Registro CEMLA / barco de arribo (1880-1920)"]
+      "origin_region": "Santa Fe, Argentina / Chivasso, Torino, Piamonte (padres)",
+      "proof_level": "proven",
+      "sources": ["S001", "S002"],
+      "notes": "Confirmado por memoria familiar como padre de Olga, Agustín y Aidé Pogliano (~8 hijos). Hijo de Angelo Pogliano (1864, Torino) y Anna Maria Cena (1867, Chivasso, Torino; casados 28 abr 1889).",
+      "research_gaps": ["Acta de matrimonio con la línea Daniele (Inriville / Marcos Juárez)"]
     },
     {
       "id": "I009",

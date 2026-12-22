@@ -2,7 +2,7 @@
 1 SOUR VILLARRUEL_PALLADINO_BOT
 2 VERS 1.0.0
 2 NAME Bot Genealogico Villarruel Palladino
-1 DATE 20 DEC 2026
+1 DATE 22 DEC 2026
 1 SUBM @SUBM1@
 1 GEDC
 2 VERS 5.5.1
@@ -97,15 +97,18 @@
 1 SOUR @S002@
 1 SOUR @S003@
 0 @I008@ INDI
-1 NAME ? /Pogliano/
+1 NAME José Isidro /Pogliano/
+2 GIVN José Isidro
 2 SURN Pogliano
 1 SEX M
 1 BIRT
-2 PLAC Lombardía, Italia (hipótesis por apellido)
+2 DATE 23 AUG 1896
+2 PLAC Totoras, Iriondo, Santa Fe, Argentina (bautismo FS G5T8-1KQ)
 1 FAMS @F004@
 1 FAMC @F008@
-1 NOTE Generacion: III — Bisabuelo (línea Pogliano) | Origen: Lombardía, Italia | Nivel GPS: possible
+1 NOTE Generacion: III — Bisabuelo (línea Pogliano) | Origen: Santa Fe, Argentina / Chivasso, Torino, Piamonte (padres) | Nivel GPS: proven | Confirmado por memoria familiar como padre de Olga, Agustín y Aidé Pogliano (~8 hijos). Hijo de Angelo Pogliano (1864, Torino) y Anna Maria Cena (1867, Chivasso, Torino; casados 28 abr 1889).
 1 SOUR @S001@
+1 SOUR @S002@
 0 @I009@ INDI
 1 NAME ? /Daniele/
 2 SURN Daniele
