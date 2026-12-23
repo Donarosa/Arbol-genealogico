@@ -175,6 +175,38 @@ const people: ExplorerPerson[] = [
   { id: "G15_ISABEL_GOM", ahnen: 32841, name: "Isabel Gómez", dates: "c. 1500", place: "Ocaña, Toledo, España", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "15.ª generación (FS)", bio: "Esposa de Lorenzo de Ludueña en Ocaña, Toledo.", fsUrl: "https://www.familysearch.org/es/tree/person/details/KJ4G-1QC", sourceRef: "Licencia Sevilla 1559" },
   { id: "G15_MIGUEL_ARR", ahnen: 32842, name: "Miguel de Arroyo", dates: "c. 1504", place: "Valladolid, España", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "15.ª generación (FS)", bio: "Padre de Juana de Arroyo Sánchez en Valladolid.", fsUrl: "https://www.familysearch.org/es/tree/person/details/KHBM-CKV", sourceRef: "Licencia Sevilla 1559" },
   { id: "G15_CATALINA_SAN", ahnen: 32843, name: "Catalina Sánchez", dates: "c. 1506", place: "Valladolid, España", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "15.ª generación (FS)", bio: "Madre de Juana de Arroyo Sánchez en Valladolid.", fsUrl: "https://www.familysearch.org/es/tree/person/details/KFNT-8M6", sourceRef: "Licencia Sevilla 1559" },
+
+  // Gen VIII → Gen XVII · Línea Baigorri → Tejeda → Juan de Garay → Suárez de Toledo / Sanabria (1456–1787 · con fuentes reales en cada generación)
+  { id: "G8_JC_BAIG", ahnen: 264, name: "Juan Clemente Baigorri", dates: "1725 – 1787", place: "Córdoba → Coronda, Santa Fe", placeId: "rosario", quadrant: "villarruel", status: "candidate", relation: "8.ª generación (FS)", bio: "Hijo de José de Baigorri y Tejeda y Mariana Bazán de Córdoba; casado con Rosa Oroño; padre de José Mariano Baigorri (20 fuentes parroquiales).", fsUrl: "https://www.familysearch.org/es/tree/person/details/G7TY-S6W", sourceRef: "FS G7TY-S6W (20 fuentes)" },
+  { id: "G8_ROSA_ORO", ahnen: 265, name: "Rosa Oroño", dates: "1729 – 1819", place: "Santa Fe / Coronda", placeId: "rosario", quadrant: "villarruel", status: "candidate", relation: "8.ª generación (FS)", bio: "Hija del Cap. Esteban de Oroño y Calderón y Gerarda Godoy; esposa de Juan Clemente Baigorri (21 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/LK4X-QRC", sourceRef: "FS LK4X-QRC (21 fuentes)" },
+  { id: "G9_JOSE_BAIG", ahnen: 528, name: "José de Baigorri y Tejeda", dates: "1684 – 1740", place: "Córdoba colonial", placeId: "cordoba", quadrant: "villarruel", status: "candidate", relation: "9.ª generación (FS)", bio: "Hijo de Juan Clemente de Baigorrí y Brizuela y Gabriela de Tejeda y Garay; casado con Mariana Bazán de Córdoba.", fsUrl: "https://www.familysearch.org/es/tree/person/details/LY92-R1C", sourceRef: "FS LY92-R1C (5 fuentes)" },
+  { id: "G9_MARIANA_BAZ", ahnen: 529, name: "Mariana Bazán de Córdoba", dates: "c. 1700", place: "Córdoba colonial", placeId: "cordoba", quadrant: "villarruel", status: "candidate", relation: "9.ª generación (FS)", bio: "Esposa de José de Baigorri y Tejeda en Córdoba colonial.", fsUrl: "https://www.familysearch.org/es/tree/person/details/LY9L-9FL", sourceRef: "FS LY9L-9FL" },
+  { id: "G9_ESTEBAN_ORO", ahnen: 530, name: "Cap. Esteban de Oroño", dates: "1693 – 1751", place: "Santa Fe colonial", placeId: "rosario", quadrant: "villarruel", status: "candidate", relation: "9.ª generación (FS)", bio: "Capitán Esteban de Oroño y Calderón; casado con Gerarda Godoy (18 fuentes coloniales).", fsUrl: "https://www.familysearch.org/es/tree/person/details/LCTG-LD2", sourceRef: "FS LCTG-LD2 (18 fuentes)" },
+  { id: "G9_GERARDA_GOD", ahnen: 531, name: "Gerarda Godoy", dates: "n. 1698", place: "Santa Fe colonial", placeId: "rosario", quadrant: "villarruel", status: "candidate", relation: "9.ª generación (FS)", bio: "Esposa del Cap. Esteban de Oroño y madre de Rosa Oroño (22 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/GR9K-TDG", sourceRef: "FS GR9K-TDG (22 fuentes)" },
+  { id: "G10_JC_BAIG_BRIZ", ahnen: 1056, name: "Juan C. de Baigorrí y Brizuela", dates: "1658 – 1723", place: "Córdoba / La Rioja colonial", placeId: "cordoba", quadrant: "villarruel", status: "candidate", relation: "10.ª generación (FS)", bio: "Hijo de Juan Martínez de Baigorri Elso y Paula María de Brizuela y Doria; casado con Gabriela de Tejeda y Garay (15 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/L83K-3PM", sourceRef: "FS L83K-3PM (15 fuentes)" },
+  { id: "G10_GAB_TEJ", ahnen: 1057, name: "Gabriela de Tejeda y Garay", dates: "1667 – 1726", place: "Córdoba colonial", placeId: "cordoba", quadrant: "villarruel", status: "candidate", relation: "10.ª generación (FS)", bio: "Hija de Juan de Tejeda Garay y Francisca de Cárdenas Figueroa; une el linaje Baigorri con los Tejeda y los Garay (7 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/K1KW-NK9", sourceRef: "FS K1KW-NK9 (7 fuentes)" },
+  { id: "G11_JUAN_BAIG_ELSO", ahnen: 2112, name: "Juan M. de Baigorri Elso", dates: "1632 – 1678", place: "Navarra → Córdoba colonial", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "11.ª generación (FS)", bio: "Juan Martínez de Baigorri y Elso; casado con Paula María de Brizuela y Doria (5 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/L83K-3TW", sourceRef: "FS L83K-3TW (5 fuentes)" },
+  { id: "G11_PAULA_BRIZ", ahnen: 2113, name: "Paula M. de Brizuela y Doria", dates: "n. 1638", place: "La Rioja / Córdoba colonial", placeId: "cordoba", quadrant: "villarruel", status: "candidate", relation: "11.ª generación (FS)", bio: "Hija del Gral. Pedro Nicolás Gómez de Brizuela y Mariana Doria Salcedo (4 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/L83K-3YK", sourceRef: "FS L83K-3YK (4 fuentes)" },
+  { id: "G11_JUAN_TEJ", ahnen: 2114, name: "Juan de Tejeda Garay", dates: "n. 1628", place: "Córdoba colonial", placeId: "cordoba", quadrant: "villarruel", status: "candidate", relation: "11.ª generación (FS)", bio: "Hijo de Hernando de Tejeda Mexía Mirabal e Isabel de Garay Saavedra; casado con Francisca de Cárdenas Figueroa (13 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/MX9B-RHL", sourceRef: "FS MX9B-RHL (13 fuentes)" },
+  { id: "G11_FRANC_CARD", ahnen: 2115, name: "Francisca de Cárdenas Figueroa", dates: "n. 1643", place: "Córdoba colonial", placeId: "cordoba", quadrant: "villarruel", status: "candidate", relation: "11.ª generación (FS)", bio: "Esposa de Juan de Tejeda Garay (8 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/L6G6-W5D", sourceRef: "FS L6G6-W5D (8 fuentes)" },
+  { id: "G12_HERN_TEJ", ahnen: 4228, name: "Hernando de Tejeda Mirabal", dates: "1590 – 1665", place: "Córdoba colonial", placeId: "cordoba", quadrant: "villarruel", status: "candidate", relation: "12.ª generación (FS)", bio: "Hijo del co-fundador de Córdoba Tristán de Tejeda y Clara Leonor Mexía Mirabal; casado con Isabel de Garay Saavedra (11 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/KDBJ-RRC", sourceRef: "FS KDBJ-RRC (11 fuentes)" },
+  { id: "G12_ISAB_GARAY", ahnen: 4229, name: "Isabel de Garay Saavedra", dates: "n. 1595", place: "Santa Fe / Córdoba colonial", placeId: "cordoba", quadrant: "villarruel", status: "candidate", relation: "12.ª generación (FS)", bio: "Hija del Gral. Juan de Garay Becerra y Juana de Saavedra y Sanabria; nieta de Juan de Garay (fundador de Santa Fe y Buenos Aires) y sobrina de Hernandarias (8 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/L83K-Q3C", sourceRef: "FS L83K-Q3C (8 fuentes)" },
+  { id: "G13_TRISTAN_TEJ", ahnen: 8456, name: "Cap. Tristán de Tejeda", dates: "1532 – 1617", place: "España → Co-fund. Córdoba 1573", placeId: "cordoba", quadrant: "villarruel", status: "candidate", relation: "13.ª generación (FS)", bio: "Capitán Tristán de Tejeda y Ocález; co-fundador de la ciudad de Córdoba en 1573 junto a Jerónimo Luis de Cabrera; casado con Clara Leonor Mexía Mirabal (19 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/L83K-7HJ", sourceRef: "FS L83K-7HJ (19 fuentes)" },
+  { id: "G13_CLARA_MEX", ahnen: 8457, name: "Clara Leonor Mexía Mirabal", dates: "1550 – 1612", place: "Santiago del Estero → Córdoba", placeId: "cordoba", quadrant: "villarruel", status: "candidate", relation: "13.ª generación (FS)", bio: "Esposa del Cap. Tristán de Tejeda en Córdoba (5 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/LDMD-R9B", sourceRef: "FS LDMD-R9B (5 fuentes)" },
+  { id: "G13_JGARAY_MOZO", ahnen: 8458, name: "Gral. Juan de Garay Becerra", dates: "1568 – 1638", place: "Santa Fe / Asunción", placeId: "rosario", quadrant: "villarruel", status: "candidate", relation: "13.ª generación (FS)", bio: "Hijo de Juan de Garay e Isabel de Becerra y Contreras Mendoza; casado con Juana de Saavedra y Sanabria.", fsUrl: "https://www.familysearch.org/es/tree/person/details/LD5W-N16", sourceRef: "FS LD5W-N16" },
+  { id: "G13_JUANA_SAA", ahnen: 8459, name: "Juana de Saavedra y Sanabria", dates: "1575 – 1640", place: "Asunción → Santa Fe", placeId: "rosario", quadrant: "villarruel", status: "candidate", relation: "13.ª generación (FS)", bio: "Hija de Martín Suárez de Toledo y María de Sanabria Calderón; hermana del gobernador Hernandarias.", fsUrl: "https://www.familysearch.org/es/tree/person/details/PXGR-JKT", sourceRef: "FS PXGR-JKT" },
+  { id: "G14_JUAN_GARAY", ahnen: 16916, name: "Juan de Garay", dates: "1528 – 1583", place: "Orduña / Burgos → Fund. Sta. Fe y Bs. As.", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "14.ª generación (FS)", bio: "Conquistador y explorador español; fundador de Santa Fe (1573) y de la segunda Buenos Aires (1580). Casado con Isabel de Becerra y Contreras Mendoza (6 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/L6NB-GMZ", sourceRef: "FS L6NB-GMZ (6 fuentes)" },
+  { id: "G14_ISAB_BEC", ahnen: 16917, name: "Isabel de Becerra y Mendoza", dates: "1529 – 1615", place: "Cáceres, España → Santa Fe", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "14.ª generación (FS)", bio: "Esposa de Juan de Garay (3 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/LJ5Z-PWQ", sourceRef: "FS LJ5Z-PWQ (3 fuentes)" },
+  { id: "G14_MARTIN_SUA", ahnen: 16918, name: "Martín Suárez de Toledo", dates: "1520 – 1584", place: "Sevilla → Gob. Río de la Plata", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "14.ª generación (FS)", bio: "Nacido en Sevilla; Gobernador del Río de la Plata y del Paraguay (1572–1574); esposo de María de Sanabria Calderón y padre de Hernandarias y de Juana de Saavedra (17 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/LD53-CX9", sourceRef: "FS LD53-CX9 (17 fuentes)" },
+  { id: "G14_MARIA_SAN", ahnen: 16919, name: "María de Sanabria Calderón", dates: "1533 – 1614", place: "Medellín, España → Asunción", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "14.ª generación (FS)", bio: "Hija del Adelantado Juan de Sanabria y Mencía Calderón; esposa de Martín Suárez de Toledo y madre de Hernandarias (18 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/LD73-SJH", sourceRef: "FS LD73-SJH (18 fuentes)" },
+  { id: "G15_CAT_MEND", ahnen: 33833, name: "Catalina de Mendieta y Zárate", dates: "n. 1512", place: "Orduña / Álava, País Vasco", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "15.ª generación (FS)", bio: "Madre de Juan de Garay; hija de Lope Ortiz de Mendieta y Juana Ortiz de Zárate.", fsUrl: "https://www.familysearch.org/es/tree/person/details/LX7T-PTD", sourceRef: "FS LX7T-PTD" },
+  { id: "G15_JUAN_SAN", ahnen: 33838, name: "Juan de Sanabria", dates: "1504 – 1549", place: "Medellín, Extremadura, España", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "15.ª generación (FS)", bio: "Nombrado Adelantado del Río de la Plata por Carlos V en 1547; esposo de Mencía Calderón Ocampo (5 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/G57G-YHS", sourceRef: "FS G57G-YHS (5 fuentes)" },
+  { id: "G15_MENCIA_CAL", ahnen: 33839, name: "Mencía Calderón Ocampo", dates: "1514 – 1593", place: "Extremadura → Asunción", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "15.ª generación (FS)", bio: "Conocida como «La Adelantada»: tras la muerte de su esposo Juan de Sanabria, lideró la expedición femenina de 1550 hacia el Río de la Plata y Asunción (8 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/KN68-GM8", sourceRef: "FS KN68-GM8 (8 fuentes)" },
+  { id: "G16_LOPE_MEND", ahnen: 67666, name: "Lope Ortiz de Mendieta", dates: "1488 – 1553", place: "Álava / Vizcaya, País Vasco", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "16.ª generación (FS)", bio: "Lope Ortiz de Mendieta y Sáenz de Angulo; abuelo materno de Juan de Garay (4 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/KH99-TLT", sourceRef: "FS KH99-TLT (4 fuentes)" },
+  { id: "G16_JUANA_ZAR", ahnen: 67667, name: "Juana Ortiz de Zárate", dates: "n. 1489", place: "Álava, País Vasco, España", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "16.ª generación (FS)", bio: "Esposa de Lope Ortiz de Mendieta y abuela materna de Juan de Garay (2 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/KJ45-CHX", sourceRef: "FS KJ45-CHX (2 fuentes)" },
+  { id: "G17_LOPE_SR", ahnen: 135332, name: "Lope Ortiz de Mendieta (Sr.)", dates: "c. 1460", place: "País Vasco, España", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "17.ª generación (FS)", bio: "Ancestro vasco documentado más antiguo con fuentes en la rama Garay–Mendieta; padre de Lope Ortiz de Mendieta (1488) (2 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/MQ8C-X73", sourceRef: "FS MQ8C-X73 (2 fuentes)" },
+  { id: "G17_ELVIRA_ANG", ahnen: 135333, name: "Elvira Sáenz de Angulo", dates: "c. 1464", place: "País Vasco, España", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "17.ª generación (FS)", bio: "Esposa de Lope Ortiz de Mendieta (1460) (2 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/KCKD-BNC", sourceRef: "FS KCKD-BNC (2 fuentes)" },
+  { id: "G17_JUANA_HDEZ", ahnen: 135335, name: "Juana Hdez. de Zárate y Ugarte", dates: "c. 1456", place: "Álava, País Vasco, España", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "17.ª generación (FS)", bio: "Madre de Juana Ortiz de Zárate (1489) en el País Vasco; ancestro documentado más antiguo del archivo (c. 1456, 2 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/G3SN-GT8", sourceRef: "FS G3SN-GT8 (2 fuentes)" },
 ];
 
 const artifacts = [
@@ -299,6 +331,7 @@ const places = [
 ];
 
 const timelineStories = [
+  { year: "1456 – 1583", title: "País Vasco, Extremadura y los fundadores (Garay, Tejeda, Suárez de Toledo)", kind: "story", text: "Por la rama Baigorri–Tejeda, el archivo asciende hasta el País Vasco de 1456 (Juana Hernández de Zárate y Lope Ortiz de Mendieta, abuelos de Juan de Garay) y Extremadura (Mencía Calderón «La Adelantada», 1514). En América confluyen Juan de Garay (fundador de Santa Fe 1573 y Buenos Aires 1580), Tristán de Tejeda (co-fundador de Córdoba 1573) y Martín Suárez de Toledo (padre de Hernandarias).", ids: ["G17_JUANA_HDEZ", "G17_LOPE_SR", "G15_MENCIA_CAL", "G14_JUAN_GARAY", "G14_MARTIN_SUA", "G13_TRISTAN_TEJ"] },
   { year: "1500 – 1559", title: "De Toledo, Valladolid y Madeira hacia América", kind: "story", text: "Lorenzo de Ludueña en Ocaña y Miguel de Arroyo en Valladolid aparecen en la licencia de pasajeros a Indias de 1559. En 1573 el capitán Blas de Rosales co-funda la ciudad de Córdoba, y en 1590 Manuel Rodríguez Ravanal (nacido en Madeira) se casa en Córdoba con Juana de Arroyo.", ids: ["G15_LORENZO_LUD", "G14_PEDRO_LUD", "G14_BLAS_ROS", "G12_MANUEL_RAV"] },
   { year: "1665 – 1874", title: "Seis generaciones en la República de Venecia (Treviso)", kind: "story", text: "En Mareno di Piave (Treviso, Véneto) los libros parroquiales documentan a los Scudeller, Dal Bianco, Valeri y De Zotti desde ~1665 (Antonio Scudeller y Franciscus Dal Bianco) hasta el matrimonio de Pietro Dezzotti × Andreanna Margarita Scudeller el 11 de febrero de 1874, antes de emigrar a San José de la Esquina (Santa Fe).", ids: ["G11_ANT_SCUD", "G10_CARLO_SCUD", "G6_BERN_SCUD", "G5_ADRIANNA", "G5_PIETRO_DEZ"] },
   { year: "1718", title: "El Arroyo Ludueña y el Pago de los Arroyos", kind: "story", text: "El 5 de noviembre de 1718 se casan en la Catedral de Santa Fe Joseph González de Villarroel y Ana Francisca Ludueña. Sus familias se asientan juntas en el futuro Rosario, donde durante cinco generaciones permanecen los Villarroel, Moreyra, Ayrala, Medina y Baigorri.", ids: ["G9_JOSEPH_VIL", "G9_ANA_LUD", "G10_ANT_LUD", "G7_FRANCISCO", "G6_CIPRIANO_1799"] },
@@ -556,7 +589,7 @@ const html = `<!DOCTYPE html>
       <select id="fan-depth" class="pill-btn" aria-label="Generaciones visibles">
         <option value="6">6 gen · 1800</option>
         <option value="10">10 gen · 1650</option>
-        <option value="16" selected>16 gen · 1500</option>
+        <option value="18" selected>18 gen · 1456</option>
       </select>
       <button type="button" id="fan-reset" class="pill-btn" title="Centrar abanico">⊙</button>
     </div>
@@ -756,8 +789,8 @@ const html = `<!DOCTYPE html>
 
     function renderFan(maxGen) {
       const cx = 900, cy = 945;
-      const baseR = maxGen <= 6 ? 115 : maxGen <= 10 ? 90 : 72;
-      const ringW = maxGen <= 6 ? 132 : maxGen <= 10 ? 84 : 54;
+      const baseR = maxGen <= 6 ? 115 : maxGen <= 10 ? 90 : 62;
+      const ringW = maxGen <= 6 ? 132 : maxGen <= 10 ? 84 : 48;
       let out = "";
 
       // Anillos guía sutiles + marcas de siglo en el borde derecho
@@ -765,8 +798,9 @@ const html = `<!DOCTYPE html>
         3: "Gen III · 1900",
         6: "Gen VI · 1800",
         9: "Gen IX · 1690",
-        12: "Gen XII · 1570",
+        12: "Gen XII · 1590",
         15: "Gen XV · 1500",
+        17: "Gen XVII · 1456",
       };
       for (let g = 1; g < maxGen; g++) {
         const r = baseR + g * ringW;
@@ -825,7 +859,7 @@ const html = `<!DOCTYPE html>
               a1 = a0 + span;
             } else {
               // Ancho angular generoso y sin colisiones para espirales coloniales (izq), Chivasso (centro-izq) y Treviso/Véneto (der)
-              const unitSpan = gen <= 7 ? 7.0 : gen <= 9 ? 7.8 : 8.5;
+              const unitSpan = quad === "villarruel" && qList.length > 7 ? Math.min(7.8, 92 / qList.length) : (gen <= 7 ? 7.0 : gen <= 9 ? 7.8 : 8.2);
               const startBase = quad === "villarruel" ? 180.4 : quad === "pogliano" ? 236 : 284;
               a0 = startBase + qi * unitSpan;
               a1 = a0 + unitSpan;
@@ -1148,7 +1182,7 @@ const html = `<!DOCTYPE html>
     });
 
     // INIT
-    renderFan(16);
+    renderFan(18);
     resetFan();
     renderTimeline("all");
     renderPlaces();
