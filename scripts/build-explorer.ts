@@ -41,7 +41,7 @@ const people: ExplorerPerson[] = [
   { id: "I007", ahnen: 7, name: "Yudith (Judit) Rossi", dates: "c. 1935", place: "Inriville / Córdoba", placeId: "inriville", quadrant: "rossi", status: "family", relation: "Abuela materna", bio: "Hija de Jacinto Rossi y María Magdalena Cadó (confirmado en S003). Hermanas: Alma Rossi (propietaria del establecimiento rural 'El Monte', Inriville) y Norma Rossi. Casada con Osvaldo Leoncio Palladino.", sourceRef: "S002 + S003" },
 
   // Gen III (Bisabuelos: 8..15)
-  { id: "I010", ahnen: 8, name: "José Deolindo Villarruel", dates: "c. 22 mar 1894*", place: "Froilán Palacios / Serodino, SF*", placeId: "rosario", quadrant: "villarruel", status: "family", relation: "Bisabuelo paterno", bio: "Nombre confirmado por familia (S002). Candidato de altísima probabilidad en FamilySearch: nacido el 22 mar 1894 en Froilán Palacios, bautizado en Serodino (8 abr 1894) y enrolado en San Lorenzo de Santa Fe.", fsUrl: "https://www.familysearch.org/ark:/61903/1:1:QGX6-T4BN?lang=es", sourceRef: "S002 + FS QGX6-T4BN / 6TH9-GTL8" },
+  { id: "I010", ahnen: 8, name: "José Deolindo Villarruel", dates: "c. 1893–94 – 7 jul 1984", place: "Froilán Palacios / Serodino* → Inriville", placeId: "rosario", quadrant: "villarruel", status: "family", relation: "Bisabuelo paterno", bio: "Fallecido el 7 de julio de 1984 a los 91 años según su lápida (nicho 90, con retrato fotográfico; sugiere n. c. 1893, ±1 año respecto al candidato de Serodino). Candidato único en toda Argentina en FamilySearch: nacido el 22 mar 1894 en Froilán Palacios, bautizado en Serodino (8 abr 1894, QGX6-T4BN) y enrolado en San Lorenzo (6TH9-GTL8). El acta de defunción del 7/7/1984 en CiDi confirma definitivamente si es la misma persona.", fsUrl: "https://www.familysearch.org/ark:/61903/1:1:QGX6-T4BN?lang=es", sourceRef: "Lápida 7 jul 1984 (Nicho 90) + FS QGX6-T4BN / 6TH9-GTL8" },
   { id: "I011", ahnen: 9, name: "Juana Geremia", dates: "c. 24 jun 1904*", place: "Monte Maíz / Bell Ville, Cba.*", placeId: "bellville", quadrant: "villarruel", status: "family", relation: "Bisabuela paterna", bio: "Nombre confirmado por familia (S002). Candidata de altísima probabilidad en FamilySearch: nacida y bautizada el 24 jun 1904 en Monte Maíz (parroquia de Bell Ville), hija de Rafael Geremía y Ángela Mariano.", fsUrl: "https://www.familysearch.org/ark:/61903/1:1:VKMH-HGS?lang=es", sourceRef: "S002 + FS VKMH-HGS" },
   { id: "I008", ahnen: 10, name: "José Isidro Pogliano", dates: "baut. 23 ago 1896", place: "Totoras, SF → Inriville, Cba.", placeId: "cruzalta", quadrant: "pogliano", status: "confirmed", relation: "Bisabuelo paterno", bio: "Confirmado por memoria familiar como padre de Olga, Agustín y Aidé Pogliano (~8 hijos con la línea Daniele). Bautizado el 23 de agosto de 1896 en Totoras, Iriondo, Santa Fe (FS G5T8-1KQ), hijo de Angelo Pogliano (1864, Torino) y Anna Maria Cena (1867, Chivasso).", fsUrl: "https://www.familysearch.org/es/tree/person/details/G5T8-1KQ", sourceRef: "S001 + Memoria familiar + FS G5T8-1KQ" },
   { id: "I009", ahnen: 11, name: "Daniele (¿nombre?)", dates: "s. XIX–XX", place: "Marcos Juárez / Sur Italia", placeId: "cruzalta", quadrant: "pogliano", status: "family", relation: "Bisabuela paterna", bio: "Madre de Olga Pogliano. Apellido con fuerte presencia en Cruz Alta y Marcos Juárez desde 1895.", sourceRef: "S001" },
@@ -369,6 +369,18 @@ const artifacts = [
     citation: "FamilySearch · San Pedro Apóstol, Cañada de Gómez, Bautismos 1902–1904, pág. 450, Im. 232 (ARK 9396-FNLV-2 / XNH2-84G)",
     url: "https://www.familysearch.org/ark:/61903/1:1:XNH2-84G?lang=es",
     linkedIds: ["G4_JUAN_ROSSI", "I014", "I007"],
+  },
+  {
+    id: "DOC09",
+    type: "Fotografía / Lápida",
+    date: "7 jul 1984",
+    title: "Lápida y retrato de José D. Villarruel (Nicho 90)",
+    image: "media/lapida-jose-deolindo-villarruel-1984.jpg",
+    summary: "Fotografía directa de la lápida (con retrato en porcelana) de José Deolindo Villarruel: fija su fecha exacta de fallecimiento (7 de julio de 1984, a los 91 años), dato clave para solicitar el acta de defunción 1984 en CiDi y validar todo el tronco Villarroel–Baigorri–Garay.",
+    facts: ["JOSE D. VILLARRUEL · Q.E.P.D.", "Fallecido: 7 de julio de 1984", "Edad declarada: 91 años (n. c. 1893 ±1 año)", "Nicho 90 · Retrato fotográfico original"],
+    transcription: "JOSE D. VILLARRUEL · Q.E.P.D. · † 7.7.1984 · A LOS 91 AÑOS (Nicho 90).",
+    citation: "Archivo fotográfico familiar (dic 2026) · media/lapida-jose-deolindo-villarruel-1984.jpg",
+    linkedIds: ["I010", "I004", "I002", "G4_CIPRIANO"],
   },
 ];
 
