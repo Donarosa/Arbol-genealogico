@@ -220,6 +220,51 @@ const people: ExplorerPerson[] = [
   { id: "G15_ISAB_CONT", ahnen: 33835, name: "Isabel de Contreras Mendoza", dates: "c. 1512", place: "Mérida / Medellín, Extremadura", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "15.ª generación (FS)", bio: "Hija de Álvaro de Contreras y Carvajal y Juana Carrillo de Mendoza; madre de Isabel de Becerra (quien viajó con ella en la expedición de Mencía Calderón en 1550).", fsUrl: "https://www.familysearch.org/es/tree/person/details/LJ5Z-PWQ", sourceRef: "Real Academia de la Historia (RAH)" },
   { id: "G16_ALV_CONT", ahnen: 67670, name: "Álvaro de Contreras y Carvajal", dates: "c. 1480", place: "Badajoz / Mérida, Extremadura", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "16.ª generación (FS)", bio: "Alcaide de la fortaleza de Mérida (Badajoz); casado con Juana Carrillo de Mendoza; entronca con la Casa extremeña de los Carvajal de Plasencia.", fsUrl: "https://www.familysearch.org/es/tree/person/details/LJ5Z-TVS", sourceRef: "Real Academia de la Historia (RAH)" },
   { id: "G16_JUANA_CARR", ahnen: 67671, name: "Juana Carrillo de Mendoza", dates: "c. 1470", place: "Extremadura, España", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "16.ª generación (FS)", bio: "Esposa de Álvaro de Contreras y Carvajal; abuela materna de Isabel de Becerra (esposa de Juan de Garay) (3 fuentes).", fsUrl: "https://www.familysearch.org/es/tree/person/details/LJ5Z-TVS", sourceRef: "FS LJ5Z-TVS (3 fuentes) · RAH" },
+
+  // Gen XV → Gen XVI · Casa de Saavedra (Sevilla · padres y abuelos de Martín Suárez de Toledo, RAH)
+  { id: "G15_HERN_SAA", ahnen: 33836, name: "Hernando Arias de Saavedra", dates: "c. 1475", place: "Sevilla, Andalucía, España", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "15.ª generación (RAH)", bio: "Correo Mayor de Sevilla; esposo de Beatriz Suárez de Figueroa Moscoso; padre de Martín Suárez de Toledo y abuelo paterno de Hernandarias (que llevó su nombre).", fsUrl: "https://www.familysearch.org/es/tree/person/details/GKP4-9B8", sourceRef: "Real Academia de la Historia (RAH) · FS GKP4-9B8" },
+  { id: "G15_BEAT_FIG", ahnen: 33837, name: "Beatriz Suárez de Figueroa", dates: "c. 1495 – 1550", place: "Sevilla, Andalucía, España", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "15.ª generación (RAH)", bio: "Beatriz Suárez de Figueroa Moscoso; madre de Martín Suárez de Toledo en Sevilla.", fsUrl: "https://www.familysearch.org/es/tree/person/details/G57G-91D", sourceRef: "Real Academia de la Historia (RAH) · FS G57G-91D" },
+  { id: "G16_HERN_ZAH", ahnen: 67672, name: "Hernando Arias, II Sr. de Zahara", dates: "c. 1445", place: "Sevilla / Zahara, Andalucía", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "16.ª generación (RAH)", bio: "Hernando Arias de Saavedra, II Señor de Zahara; casado con Juana de Mendoza Marmolejo en Sevilla.", fsUrl: "https://www.familysearch.org/es/tree/person/details/GKP4-9B8", sourceRef: "RAH · Casa de Saavedra de Sevilla" },
+  { id: "G16_JUANA_MARM", ahnen: 67673, name: "Juana de Mendoza Marmolejo", dates: "c. 1450", place: "Sevilla, Andalucía, España", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "16.ª generación (RAH)", bio: "Esposa de Hernando Arias de Saavedra, II Señor de Zahara (Sevilla).", fsUrl: "https://www.familysearch.org/es/tree/person/details/GKP4-9B8", sourceRef: "RAH · Casa de Saavedra de Sevilla" },
+
+  // Gen XVII → Gen XL · Autopista Medieval Real: Carvajal → Casa de la Cerda → Alfonso X el Sabio & San Luis IX → Condes de Flandes → Carlomagno (742–1450)
+  { id: "G17_GONZ_CONT", ahnen: 135340, name: "Gonzalo de Contreras Carvajal", dates: "c. 1445", place: "Mérida / Plasencia, Extremadura", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "17.ª generación (Crónicas)", bio: "Hijo de Fernán Núñez de Contreras y Sarra González de Carvajal; padre de Álvaro de Contreras y Carvajal (Alcaide de Mérida).", sourceRef: "Genealogía clásica extremeña (Plasencia / Mérida)" },
+  { id: "G18_FERN_CONT", ahnen: 270680, name: "Fernán Núñez de Contreras", dates: "c. 1410", place: "Extremadura, España", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "18.ª generación (Crónicas)", bio: "Esposo de Sarra González de Carvajal.", sourceRef: "Crónicas nobiliarias de Plasencia" },
+  { id: "G18_SARRA_CARV", ahnen: 270681, name: "Sarra González de Carvajal", dates: "c. 1415", place: "Plasencia, Extremadura", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "18.ª generación (Crónicas)", bio: "Hija de Diego González de Carvajal «el Bueno» y Sevilla López de Villalobos y de la Cerda; une a los Contreras con la Casa de Carvajal.", sourceRef: "Crónicas de Plasencia · Salazar y Castro" },
+  { id: "G19_DIEGO_CARV", ahnen: 541362, name: "Diego G. de Carvajal «el Bueno»", dates: "1321 – 1400", place: "Plasencia, Extremadura", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "19.ª generación (Crónicas)", bio: "Diego González de Carvajal y Vargas II «el Bueno», Señor de la Casa de Carvajal en Plasencia; tronco de los Carvajal extremeños.", fsUrl: "https://www.familysearch.org/es/tree/person/details/GZZF-FMY", sourceRef: "FS GZZF-FMY (8 fuentes) · Salazar y Castro" },
+  { id: "G19_SEVILLA_VIL", ahnen: 541363, name: "Sevilla López de Villalobos", dates: "c. 1325", place: "León / Plasencia, España", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "19.ª generación (Crónicas)", bio: "Sevilla López de Villalobos y de la Cerda; hija de Fernán Rodríguez de Villalobos e Inés de la Cerda; esposa de Diego González de Carvajal.", fsUrl: "https://www.familysearch.org/es/tree/person/details/LDK8-S61", sourceRef: "FS LDK8-S61 (3 fuentes) · Casa de la Cerda" },
+  { id: "G20_FERN_VIL", ahnen: 1082726, name: "Fernán Rodríguez de Villalobos", dates: "c. 1300 – 1349", place: "Villalobos, León, España", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "20.ª generación (Crónicas)", bio: "Señor de Villalobos y Autillo; casado con Inés de la Cerda.", sourceRef: "Nobleza de León y Castilla" },
+  { id: "G20_INES_CERDA", ahnen: 1082727, name: "Inés de la Cerda", dates: "c. 1305", place: "Castilla, España", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "20.ª generación (Crónicas)", bio: "Señora de Bembibre; conecta la casa de Villalobos y Carvajal con la Casa Real de la Cerda (rama primogénita de Alfonso X el Sabio).", sourceRef: "Salazar y Castro · Casa de la Cerda" },
+  { id: "G21_ALF_CERDA", ahnen: 2165454, name: "Alfonso de la Cerda", dates: "1270 – 1333", place: "Valladolid / Francia", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "21.ª generación (Real)", bio: "Alfonso de la Cerda «el Desheredado», nieto primogénito de Alfonso X el Sabio y de San Luis IX de Francia; casado con Mafalda de Narbona.", sourceRef: "Historia Real de Castilla" },
+  { id: "G21_MAF_NARB", ahnen: 2165455, name: "Mafalda de Narbona", dates: "c. 1275 – 1348", place: "Narbona, Francia", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "21.ª generación (Real)", bio: "Hija del vizconde Aymeric IV de Narbona; esposa de Alfonso de la Cerda.", sourceRef: "Historia Real de Castilla y Francia" },
+  { id: "G22_FERN_CERDA", ahnen: 4330908, name: "Infante Fernando de la Cerda", dates: "1255 – 1275", place: "Valladolid, Castilla", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "22.ª generación (Real)", bio: "Hijo primogénito y heredero del Rey Alfonso X «el Sabio» de Castilla; casado en 1269 con Blanca de Francia.", sourceRef: "Crónica de Alfonso X" },
+  { id: "G22_BLANCA_FR", ahnen: 4330909, name: "Blanca de Francia", dates: "1253 – 1320", place: "Jaffa / París → Castilla", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "22.ª generación (Real)", bio: "Princesa de Francia, hija del Rey San Luis IX de Francia y Margarita de Provenza; esposa del Infante Fernando de la Cerda.", sourceRef: "Casa Real Capeta de Francia" },
+  { id: "G23_ALFONSO_X", ahnen: 8661816, name: "Rey Alfonso X «el Sabio»", dates: "1221 – 1284", place: "Toledo / Sevilla, Castilla", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "23.ª generación (Real)", bio: "Rey de Castilla y León (1252–1284), impulsor de la Escuela de Traductores de Toledo, las Siete Partidas y la astronomía medieval. Casado con Violante de Aragón.", sourceRef: "Casa Real de Castilla y León" },
+  { id: "G23_VIOL_ARAG", ahnen: 8661817, name: "Violante de Aragón", dates: "1236 – 1301", place: "Zaragoza → Castilla", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "23.ª generación (Real)", bio: "Reina consorte de Castilla; hija del Rey Jaime I «el Conquistador» de Aragón y Violante de Hungría.", sourceRef: "Casa Real de Aragón" },
+  { id: "G23_SAN_LUIS", ahnen: 8661818, name: "Rey San Luis IX de Francia", dates: "1214 – 1270", place: "Poissy / París, Francia", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "23.ª generación (Real)", bio: "Rey de Francia (1226–1270), único monarca francés canonizado; constructor de la Sainte-Chapelle de París. Casado con Margarita de Provenza.", sourceRef: "Casa Real Capeta de Francia" },
+  { id: "G24_FERNANDO_III", ahnen: 17323632, name: "Rey San Fernando III", dates: "1199 – 1252", place: "Castilla y León → Sevilla", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "24.ª generación (Real)", bio: "Rey de Castilla y de León; unificó ambos reinos en 1230 y conquistó Córdoba (1236) y Sevilla (1248); padre de Alfonso X «el Sabio».", sourceRef: "Casa Real de Castilla y León" },
+  { id: "G24_LUIS_VIII", ahnen: 17323636, name: "Rey Luis VIII de Francia", dates: "1187 – 1226", place: "París, Francia", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "24.ª generación (Real)", bio: "Luis VIII «el León», Rey de Francia (1223–1226); esposo de Blanca de Castilla y padre de San Luis IX.", sourceRef: "Casa Real Capeta de Francia" },
+  { id: "G24_BLANCA_CAS", ahnen: 17323637, name: "Blanca de Castilla", dates: "1188 – 1252", place: "Palencia → París, Francia", placeId: "espana", quadrant: "villarruel", status: "candidate", relation: "24.ª generación (Real)", bio: "Reina consorte y regente de Francia; hija de Alfonso VIII de Castilla y Leonor Plantagenet; madre de San Luis IX.", sourceRef: "Casa Real de Castilla / Francia" },
+  { id: "G25_FELIPE_II", ahnen: 34647272, name: "Rey Felipe II Augusto", dates: "1165 – 1223", place: "París, Francia", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "25.ª generación (Real)", bio: "Primer monarca en titularse «Rey de Francia» (1180–1223); vencedor de Bouvines; casado con Isabel de Henao.", sourceRef: "Casa Real Capeta de Francia" },
+  { id: "G25_ISAB_HENAO", ahnen: 34647273, name: "Isabel de Henao", dates: "1170 – 1190", place: "Lille → París, Francia", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "25.ª generación (Real)", bio: "Reina de Francia; descendiente directa de Carlomagno por los Condes de Henao y Flandes, devolvió la sangre carolingia a la dinastía Capeta.", sourceRef: "Crónicas de Henao y Francia" },
+  { id: "G26_BALD_V_HEN", ahnen: 69294546, name: "Balduino V de Henao", dates: "1150 – 1195", place: "Mons, Henao (Bélgica)", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "26.ª generación (Medieval)", bio: "Conde de Henao y de Flandes (Balduino VIII); padre de la Reina Isabel de Henao.", sourceRef: "Casa de Henao y Flandes" },
+  { id: "G27_BALD_IV_HEN", ahnen: 138589092, name: "Balduino IV de Henao", dates: "1108 – 1171", place: "Henao (Bélgica / Francia)", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "27.ª generación (Medieval)", bio: "Conde de Henao («el Constructor»); casado con Alicia de Namur.", sourceRef: "Casa de Henao" },
+  { id: "G28_BALD_III_HEN", ahnen: 277178184, name: "Balduino III de Henao", dates: "1088 – 1120", place: "Henao", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "28.ª generación (Medieval)", bio: "Conde de Henao; hijo de Balduino II e Ida de Lovaina.", sourceRef: "Casa de Henao" },
+  { id: "G29_BALD_II_HEN", ahnen: 554356368, name: "Balduino II de Henao", dates: "1056 – 1098", place: "Henao → Primera Cruzada", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "29.ª generación (Medieval)", bio: "Conde de Henao; participó en la Primera Cruzada junto a Godofredo de Bouillón y desapareció en Anatolia en 1098.", sourceRef: "Casa de Henao" },
+  { id: "G30_BALD_VI_FLA", ahnen: 1108712736, name: "Balduino VI de Flandes", dates: "1030 – 1070", place: "Flandes / Henao", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "30.ª generación (Medieval)", bio: "Conde de Flandes y de Henao; casado con Riquilda de Henao.", sourceRef: "Casa de Flandes" },
+  { id: "G31_BALD_V_FLA", ahnen: 2217425472, name: "Balduino V de Flandes", dates: "1012 – 1067", place: "Brujas / Lille, Flandes", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "31.ª generación (Medieval)", bio: "Conde de Flandes y regente de Francia; casado con Adela de Francia (hija del Rey Roberto II).", sourceRef: "Casa de Flandes" },
+  { id: "G32_BALD_IV_FLA", ahnen: 4434850944, name: "Balduino IV de Flandes", dates: "980 – 1035", place: "Flandes", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "32.ª generación (Medieval)", bio: "Conde de Flandes («el Barbudo»); fortaleció el condado de Flandes en el año 1000.", sourceRef: "Casa de Flandes" },
+  { id: "G33_ARN_II_FLA", ahnen: 8869701888, name: "Arnulfo II de Flandes", dates: "960 – 988", place: "Gante, Flandes", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "33.ª generación (Medieval)", bio: "Conde de Flandes; casado con Rozala de Italia (hija del rey Berengario II de Italia).", sourceRef: "Casa de Flandes" },
+  { id: "G34_BALD_III_FLA", ahnen: 17739403776, name: "Balduino III de Flandes", dates: "940 – 962", place: "Flandes", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "34.ª generación (Medieval)", bio: "Co-conde de Flandes; casado con Matilde de Sajonia.", sourceRef: "Casa de Flandes" },
+  { id: "G35_ARN_I_FLA", ahnen: 35478807552, name: "Arnulfo I «el Grande»", dates: "890 – 965", place: "Flandes", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "35.ª generación (Medieval)", bio: "Conde de Flandes; hijo de Balduino II y Elfrida de Wessex (hija de Alfredo el Grande).", sourceRef: "Casa de Flandes" },
+  { id: "G36_BALD_II_FLA", ahnen: 70957615104, name: "Balduino II de Flandes", dates: "865 – 918", place: "Brujas, Flandes", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "36.ª generación (Medieval)", bio: "Conde de Flandes; casado con Elfrida de Wessex (hija del Rey Alfredo el Grande de Inglaterra).", sourceRef: "Casa de Flandes / Wessex" },
+  { id: "G36_ELFRIDA_WES", ahnen: 70957615105, name: "Elfrida de Wessex", dates: "877 – 929", place: "Wessex, Inglaterra → Flandes", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "36.ª generación (Medieval)", bio: "Princesa anglosajona, hija del Rey Alfredo el Grande de Wessex; esposa de Balduino II de Flandes.", sourceRef: "Casa Real de Wessex" },
+  { id: "G37_BALD_I_FLA", ahnen: 141915230208, name: "Balduino I «Brazo de Hierro»", dates: "c. 830 – 879", place: "Flandes, Imperio Carolingio", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "37.ª generación (Carolingia)", bio: "Primer Conde de Flandes; raptó y desposó en 862 a la princesa Judit de Francia (nieta de Luis el Piadoso).", sourceRef: "Anales de San Bertín" },
+  { id: "G37_JUDIT_FR", ahnen: 141915230209, name: "Judit de Francia", dates: "844 – 870", place: "Francia Occidental → Flandes", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "37.ª generación (Carolingia)", bio: "Princesa carolingia, hija del Emperador Carlos II «el Calvo» y bisnieta de Carlomagno; esposa de Balduino I de Flandes.", sourceRef: "Dinastía Carolingia" },
+  { id: "G38_CARLOS_CALVO", ahnen: 283830460418, name: "Carlos II «el Calvo»", dates: "823 – 877", place: "Fráncfort / Francia Occidental", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "38.ª generación (Carolingia)", bio: "Rey de Francia Occidental (Tratado de Verdún, 843) y Emperador de Occidente (875–877); nieto de Carlomagno.", sourceRef: "Dinastía Carolingia" },
+  { id: "G39_LUIS_PIAD", ahnen: 567660920836, name: "Luis I «el Piadoso»", dates: "778 – 840", place: "Aquisgrán, Imperio Carolingio", placeId: "francia", quadrant: "villarruel", status: "candidate", relation: "39.ª generación (Carolingia)", bio: "Emperador de Occidente (814–840); hijo y sucesor de Carlomagno e Hildegarda; padre de Carlos el Calvo.", sourceRef: "Dinastía Carolingia" },
+  { id: "G40_CARLOMAGNO", ahnen: 1135321841672, name: "Carlomagno", dates: "742 – 814", place: "Aquisgrán, Imperio Carolingio", placeId: "francia", quadrant: "root", status: "candidate", relation: "40.ª generación · Emperador", bio: "Rey de los Francos (768) y Emperador de Occidente (coronado en Roma en la Navidad del año 800). Conectado al archivo vía Isabel de Becerra (esposa de Juan de Garay) → Carvajal → Casa de la Cerda → San Luis IX de Francia → Isabel de Henao → Condes de Flandes → Judit de Francia → Carlos el Calvo → Luis el Piadoso. (Sujeto a validación del puente 1894 de José Deolindo Villarruel y las crónicas medievales de Plasencia).", sourceRef: "Dinastía Carolingia · 40 generaciones hasta Santiago" },
+  { id: "G40_HILDEGARDA", ahnen: 1135321841673, name: "Hildegarda de Anglachgau", dates: "758 – 783", place: "Suabia / Aquisgrán", placeId: "francia", quadrant: "root", status: "candidate", relation: "40.ª generación · Emperatriz", bio: "Reina de los Francos, esposa de Carlomagno y madre del Emperador Luis I «el Piadoso».", sourceRef: "Dinastía Carolingia" },
 ];
 
 const artifacts = [
@@ -344,6 +389,7 @@ const places = [
 ];
 
 const timelineStories = [
+  { year: "742 – 1284", title: "De Carlomagno a San Luis IX de Francia y Alfonso X «el Sabio»", kind: "story", text: "Por la línea medieval documentada de Isabel de Becerra (esposa de Juan de Garay) → Casa de Carvajal → Casa de la Cerda, el abanico asciende hasta el Rey Alfonso X «el Sabio» (1221–1284), San Fernando III (1199–1252) y el Rey San Luis IX de Francia (1214–1270), y de allí a través de Isabel de Henao y los Condes de Flandes hasta el Emperador Carlomagno (742–814) en la 40.ª generación.", ids: ["G40_CARLOMAGNO", "G38_CARLOS_CALVO", "G25_ISAB_HENAO", "G23_SAN_LUIS", "G23_ALFONSO_X", "G19_DIEGO_CARV"] },
   { year: "1456 – 1583", title: "País Vasco, Extremadura y los fundadores (Garay, Tejeda, Suárez de Toledo)", kind: "story", text: "Por la rama Baigorri–Tejeda, el archivo asciende hasta el País Vasco de 1456 (Juana Hernández de Zárate y Lope Ortiz de Mendieta, abuelos de Juan de Garay) y Extremadura (Mencía Calderón «La Adelantada», 1514). En América confluyen Juan de Garay (fundador de Santa Fe 1573 y Buenos Aires 1580), Tristán de Tejeda (co-fundador de Córdoba 1573) y Martín Suárez de Toledo (padre de Hernandarias).", ids: ["G17_JUANA_HDEZ", "G17_LOPE_SR", "G15_MENCIA_CAL", "G14_JUAN_GARAY", "G14_MARTIN_SUA", "G13_TRISTAN_TEJ"] },
   { year: "1500 – 1559", title: "De Toledo, Valladolid y Madeira hacia América", kind: "story", text: "Lorenzo de Ludueña en Ocaña y Miguel de Arroyo en Valladolid aparecen en la licencia de pasajeros a Indias de 1559. En 1573 el capitán Blas de Rosales co-funda la ciudad de Córdoba, y en 1590 Manuel Rodríguez Ravanal (nacido en Madeira) se casa en Córdoba con Juana de Arroyo.", ids: ["G15_LORENZO_LUD", "G14_PEDRO_LUD", "G14_BLAS_ROS", "G12_MANUEL_RAV"] },
   { year: "1665 – 1874", title: "Seis generaciones en la República de Venecia (Treviso)", kind: "story", text: "En Mareno di Piave (Treviso, Véneto) los libros parroquiales documentan a los Scudeller, Dal Bianco, Valeri y De Zotti desde ~1665 (Antonio Scudeller y Franciscus Dal Bianco) hasta el matrimonio de Pietro Dezzotti × Andreanna Margarita Scudeller el 11 de febrero de 1874, antes de emigrar a San José de la Esquina (Santa Fe).", ids: ["G11_ANT_SCUD", "G10_CARLO_SCUD", "G6_BERN_SCUD", "G5_ADRIANNA", "G5_PIETRO_DEZ"] },
@@ -360,7 +406,7 @@ const html = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=4.0" />
-  <title>Explorar (16 Generaciones) — Archivo Villarruel Palladino</title>
+  <title>Explorar (41 Generaciones · 742–2026) — Archivo Villarruel Palladino</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
@@ -601,8 +647,9 @@ const html = `<!DOCTYPE html>
     <div class="fan-controls">
       <select id="fan-depth" class="pill-btn" aria-label="Generaciones visibles">
         <option value="6">6 gen · 1800</option>
-        <option value="10">10 gen · 1650</option>
-        <option value="18" selected>18 gen · 1456</option>
+        <option value="12">12 gen · 1590</option>
+        <option value="18">18 gen · 1456</option>
+        <option value="41" selected>41 gen · Carlomagno (742)</option>
       </select>
       <button type="button" id="fan-reset" class="pill-btn" title="Centrar abanico">⊙</button>
     </div>
@@ -800,10 +847,16 @@ const html = `<!DOCTYPE html>
       return \`M \${x0} \${y0} A \${rOut} \${rOut} 0 \${large} 1 \${x1} \${y1} L \${x2} \${y2} A \${rIn} \${rIn} 0 \${large} 0 \${x3} \${y3} Z\`;
     }
 
+    let fanW = 1800, fanH = 1040;
     function renderFan(maxGen) {
-      const cx = 900, cy = 945;
-      const baseR = maxGen <= 6 ? 115 : maxGen <= 10 ? 90 : 62;
-      const ringW = maxGen <= 6 ? 132 : maxGen <= 10 ? 84 : 48;
+      const isDeep = maxGen > 18;
+      fanW = isDeep ? 3100 : 1800;
+      fanH = isDeep ? 1680 : 1040;
+      fanSvg.setAttribute("viewBox", \`0 0 \${fanW} \${fanH}\`);
+      const cx = fanW / 2;
+      const cy = isDeep ? 1590 : 945;
+      const baseR = maxGen <= 6 ? 115 : maxGen <= 12 ? 86 : maxGen <= 18 ? 62 : 52;
+      const ringW = maxGen <= 6 ? 132 : maxGen <= 12 ? 72 : maxGen <= 18 ? 48 : 36;
       let out = "";
 
       // Anillos guía sutiles + marcas de siglo en el borde derecho
@@ -813,14 +866,18 @@ const html = `<!DOCTYPE html>
         9: "Gen IX · 1690",
         12: "Gen XII · 1590",
         15: "Gen XV · 1500",
-        17: "Gen XVII · 1456",
+        18: "Gen XVIII · 1410",
+        23: "Gen XXIII · 1220 (Reyes)",
+        30: "Gen XXX · 1030 (Flandes)",
+        37: "Gen XXXVII · 840",
+        40: "Gen XL · 742 (Carlomagno)",
       };
       for (let g = 1; g < maxGen; g++) {
         const r = baseR + g * ringW;
         out += \`<path d="M \${cx - r} \${cy} A \${r} \${r} 0 0 1 \${cx + r} \${cy}" fill="none" stroke="#e4ddd0" stroke-width="1" stroke-dasharray="3 3" />\`;
         if (genEras[g]) {
-          const [tx, ty] = polar(cx, cy, r - ringW * 0.45, 355);
-          out += \`<text x="\${tx}" y="\${ty}" text-anchor="end" font-size="10.5" fill="#9a9284" font-weight="600">\${genEras[g]}</text>\`;
+          const [tx, ty] = polar(cx, cy, r - ringW * 0.35, 356);
+          out += \`<text x="\${tx}" y="\${ty}" text-anchor="end" font-size="\${isDeep ? 12 : 10.5}" fill="#9a9284" font-weight="600">\${genEras[g]}</text>\`;
         }
       }
 
@@ -870,6 +927,12 @@ const html = `<!DOCTYPE html>
               const span = 180 / slots;
               a0 = 180 + idx * span;
               a1 = a0 + span;
+            } else if (gen >= 18) {
+              // Espiral medieval real (Gen 18..40 hasta Carlomagno): centrada arriba a la izquierda con arcos amplios y muy legibles
+              const unitSpan = qList.length === 1 ? 18 : qList.length === 2 ? 14 : 11;
+              const startBase = 192;
+              a0 = startBase + qi * unitSpan;
+              a1 = a0 + unitSpan;
             } else {
               // Ancho angular generoso y sin colisiones para espirales coloniales (izq), Chivasso (centro-izq) y Treviso/Véneto (der)
               const unitSpan = quad === "villarruel" && qList.length > 7 ? Math.min(7.8, 92 / qList.length) : (gen <= 7 ? 7.0 : gen <= 9 ? 7.8 : 8.2);
@@ -946,10 +1009,10 @@ const html = `<!DOCTYPE html>
     function resetFan() {
       const vw = fanViewport.clientWidth;
       const vh = fanViewport.clientHeight;
-      fScale = Math.min((vw - 16) / 1780, (vh - 110) / 1000);
-      fScale = Math.max(0.22, Math.min(1.0, fScale));
-      fTx = (vw - 1800 * fScale) / 2;
-      fTy = (vh - 1020 * fScale) / 2 + 10;
+      fScale = Math.min((vw - 16) / (fanW - 20), (vh - 110) / (fanH - 40));
+      fScale = Math.max(0.14, Math.min(1.0, fScale));
+      fTx = (vw - fanW * fScale) / 2;
+      fTy = (vh - (fanH - 20) * fScale) / 2 + 10;
       applyFan(true);
     }
     fanDepthSel.addEventListener("change", () => { renderFan(Number(fanDepthSel.value)); resetFan(); });
@@ -1195,7 +1258,7 @@ const html = `<!DOCTYPE html>
     });
 
     // INIT
-    renderFan(18);
+    renderFan(41);
     resetFan();
     renderTimeline("all");
     renderPlaces();
