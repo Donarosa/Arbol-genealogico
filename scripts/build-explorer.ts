@@ -132,8 +132,11 @@ const people: ExplorerPerson[] = [
   { id: "G12_BORT_BALD", ahnen: 7088, name: "Bortolamio Baldissin", dates: "c. 1650", place: "Treviso, Rep. de Venecia", placeId: "treviso", quadrant: "palladino", status: "candidate", relation: "12.ª generación (FS)", bio: "Padre de Antonio Baldissin (1678) en Treviso, República de Venecia.", fsUrl: "https://www.familysearch.org/es/tree/pedigree/fanchart/L1J1-TX5", sourceRef: "FS L1J1-TX5" },
   { id: "G12_JDOM_BIA", ahnen: 7104, name: "Joannes D. De Bianco", dates: "c. 1638", place: "Treviso, Rep. de Venecia", placeId: "treviso", quadrant: "palladino", status: "candidate", relation: "12.ª generación (FS)", bio: "Padre de Franciscus Dal Bianco (1665–1741) en Treviso, República de Venecia.", fsUrl: "https://www.familysearch.org/es/tree/pedigree/fanchart/L1K4-BP3", sourceRef: "FS L1K4-BP3" },
   { id: "G12_DOM_BIA", ahnen: 7105, name: "Dominica (De Bianco)", dates: "c. 1640", place: "Treviso, Rep. de Venecia", placeId: "treviso", quadrant: "palladino", status: "candidate", relation: "12.ª generación (FS)", bio: "Esposa de Joannes Dominicus De Bianco en Treviso.", fsUrl: "https://www.familysearch.org/es/tree/pedigree/fanchart/L1K4-BP3", sourceRef: "FS L1K4-BP3" },
-  { id: "G12_ANG_SIE", ahnen: 7106, name: "Angelus De Siè", dates: "c. 1642", place: "Treviso, Rep. de Venecia", placeId: "treviso", quadrant: "palladino", status: "candidate", relation: "12.ª generación (FS)", bio: "Padre de Lucia De Siè (1671–1741) en Treviso, República de Venecia.", fsUrl: "https://www.familysearch.org/es/tree/pedigree/fanchart/L1K4-BP3", sourceRef: "FS L1K4-BP3" },
+  { id: "G12_ANG_SIE", ahnen: 7106, name: "Angelus De Siè", dates: "c. 1642", place: "Treviso, Rep. de Venecia", placeId: "treviso", quadrant: "palladino", status: "candidate", relation: "12.ª generación (FS)", bio: "Padre de Lucia De Siè (1671–1741) en Treviso, República de Venecia; hijo de Pasqualino De Siè (c. 1607).", fsUrl: "https://www.familysearch.org/es/tree/pedigree/fanchart/L1K4-BP3", sourceRef: "FS L1K4-BP3" },
   { id: "G12_MARG_SIE", ahnen: 7107, name: "Margarita (De Siè)", dates: "c. 1645", place: "Treviso, Rep. de Venecia", placeId: "treviso", quadrant: "palladino", status: "candidate", relation: "12.ª generación (FS)", bio: "Esposa de Angelus De Siè en Treviso.", fsUrl: "https://www.familysearch.org/es/tree/pedigree/fanchart/L1K4-BP3", sourceRef: "FS L1K4-BP3" },
+  // Gen XIII · Rama Véneta (c. 1607–1613 · República de Venecia — ancestros italianos más antiguos del archivo)
+  { id: "G13_FRANC_BIA", ahnen: 14208, name: "Franciscus De Bianco", dates: "c. 1613", place: "Treviso, Rep. de Venecia", placeId: "treviso", quadrant: "palladino", status: "candidate", relation: "13.ª generación (FS)", bio: "Padre de Joannes Dominicus De Bianco (1637) en Treviso, República de Venecia (FS LDHK-FR1).", fsUrl: "https://www.familysearch.org/es/tree/person/details/LDHK-FR1", sourceRef: "FS LDHK-FR1 (Treviso)" },
+  { id: "G13_PASQ_SIE", ahnen: 14212, name: "Pasqualino De Siè", dates: "c. 1607", place: "Treviso, Rep. de Venecia", placeId: "treviso", quadrant: "palladino", status: "candidate", relation: "13.ª generación (FS)", bio: "Padre de Angelus De Siè (1643) en Treviso, República de Venecia; ancestro italiano más antiguo documentado del archivo (c. 1607, FS LDHL-88R).", fsUrl: "https://www.familysearch.org/es/tree/person/details/LDHL-88R", sourceRef: "FS LDHL-88R (Treviso, 1607)" },
 
   // Gen VI (64..87)
   { id: "G6_CIPRIANO_1799", ahnen: 64, name: "Cipriano Villarroel", dates: "1799 – 1841", place: "Rosario, Santa Fe", placeId: "rosario", quadrant: "villarruel", status: "confirmed", relation: "6.ª generación (FS)", bio: "Bautizado el 24 oct 1799 en Ntra. Sra. del Rosario; casado el 5 ago 1830 con María Hilaria Medina; fallecido el 22 jul 1841.", fsUrl: "https://www.familysearch.org/es/tree/person/details/LDB1-334", sourceRef: "FS LDB1-334 (13 fuentes)" },
@@ -444,6 +447,19 @@ const artifacts = [
     transcription: "Registro Civil de Inriville, Dpto. Marcos Juárez, Córdoba, 8 de julio de 1984 (Tomo 1, Acta 29): Defunción de José Deolindo VILLARRUEL, argentino, masculino, casado c/ Juana GEREMIA, jubilado, Doc. Ident. 2.824.357, domicilio Hipólito Irigoyen 762 - Inriville, hijo de Cipriano VILLARRUEL (fdo.) y de Irinea FERREYRA (fda.), nacido en San Lorenzo (S. Fe) el 15 de octubre de 1894. Fallecido el 07 de julio de 1984 en Inriville.",
     citation: "Registro del Estado Civil y Capacidad de las Personas de Córdoba · Oficina N.º 766 Inriville · Tomo 1, Acta 29, Folio 29, Año 1984 (Solicitud CiDi 3733119)",
     linkedIds: ["I010", "I011", "G4_CIPRIANO", "G4_IRENEA", "G14_JUAN_GARAY", "G13_TRISTAN_TEJ", "G14_BLAS_ROS"],
+  },
+  {
+    id: "DOC14",
+    type: "Retrato histórico",
+    date: "c. 1890–1910",
+    title: "Retrato de Agostino Massimo Daniele (1858–1942 · Torrazza Piemonte → Camilo Aldao)",
+    image: "media/retrato-agostino-massimo-daniele-1858-1942.jpg",
+    summary: "Fotografía histórica original del tatarabuelo piamontés Agostino Massimo Daniele (n. 28 nov 1858 Torrazza Piemonte / Verolengo, Torino – f. 24 jun 1942 Camilo Aldao), esposo de Domenica (Teresa) Meinardi y padre de María Daniele (1900–1952).",
+    facts: ["Agostino Massimo Daniele (1858–1942)", "Nacido en Torrazza Piemonte (a 8 km de Chivasso)", "Esposo de Domenica (Teresa) Meinardi (m. 1888 Verolengo)", "Fallecido en Camilo Aldao, Marcos Juárez, Córdoba"],
+    transcription: "Retrato ovalado de estudio de Agostino Massimo Daniele (abuelo materno de Olga Pogliano), conservado en Recuerdos de FamilySearch (27PT-993).",
+    citation: "FamilySearch Memories · Persona 27PT-993 (Agostino Massimo Daniele) · media/retrato-agostino-massimo-daniele-1858-1942.jpg",
+    url: "https://www.familysearch.org/es/tree/person/details/27PT-993",
+    linkedIds: ["G4_DANIELE_SR", "G4_TERESA_MEIN", "I009", "I005"],
   },
 ];
 
